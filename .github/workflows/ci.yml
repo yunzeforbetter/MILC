@@ -1,5 +1,13 @@
 name: CI
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos_arm64:
+        description: Run macOS tests natively on Apple Silicon instead of Intel
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -9,8 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # Keep routine runs independent of the ARM64 queue. Both hosts build both slices.
+        os:
+          - windows-latest
+          - ${{ inputs.macos_arm64 && 'macos-26' || 'macos-26-intel' }}
     runs-on: ${{ matrix.os }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ matrix.os }}
+      cancel-in-progress: true
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -18,8 +32,29 @@ jobs:
           persist-credentials: false
       - name: Show toolchain
         run: rustc -Vv
+      - name: Reuse the native target directory for macOS tests and packaging
+        if: runner.os == 'macOS'
+        run: |
+          echo "CARGO_BUILD_TARGET=$(rustc -vV | sed -n 's/^host: //p')" >> "$GITHUB_ENV"
+          echo "MACOSX_DEPLOYMENT_TARGET=11.0" >> "$GITHUB_ENV"
       - name: Test library, GUI, CLI and archive round trip
         run: cargo test --locked --release --all-targets
+      - name: Build and verify universal macOS app and CLI
+        if: runner.os == 'macOS'
+        run: |
+          sh build_macos.sh
+          app=dist/macos/MILC.app
+          plutil -lint "$app/Contents/Info.plist"
+          lipo "$app/Contents/MacOS/milc-gui" -verify_arch x86_64 arm64
+          lipo dist/macos/milc-cli -verify_arch x86_64 arm64
+          codesign --verify --strict "$app"
+          codesign --verify --strict dist/macos/milc-cli
+      - name: Round-trip the bundled assets with the packaged macOS CLI
+        if: runner.os == 'macOS'
+        run: |
+          dist/macos/milc-cli compress assets "$RUNNER_TEMP/sample.imgp" --level bytes --speed balanced
+          dist/macos/milc-cli decompress "$RUNNER_TEMP/sample.imgp" "$RUNNER_TEMP/restored"
+          diff -r assets "$RUNNER_TEMP/restored"
       - name: Validate Windows build and benchmark data
         if: runner.os == 'Windows'
         shell: cmd

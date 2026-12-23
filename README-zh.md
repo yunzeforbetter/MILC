@@ -27,6 +27,8 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 
 Windows 可运行 `build_windows.cmd` 生成 `dist\windows`。macOS 可在安装 rustup 和 Xcode 命令行工具后运行 `sh build_macos.sh`。基础构建包含 WebP。可选的 Windows 完整构建通过 `tools/build_native_windows.ps1` 生成 `dist\windows-full`，另需 VS 2022、CMake、NASM、Perl 以及脚本指定的本机库源码。它增加 AVIF、JPEG XL 和 SSIMULACRA2 支持。本文新数据均在 Windows x64 测得。
 
+**macOS 持续集成。** 推送和拉取请求默认在 Intel 主机（`macos-26-intel`）上运行原生测试。要在 Apple Silicon 上运行原生测试，请进入 **Actions → CI → Run workflow**，选择分支并勾选 `macos_arm64`。两种方式都会构建 `dist/macos/MILC.app` 和 `dist/macos/milc-cli`，检查两个程序是否包含 x86_64 和 arm64 架构，验证本地临时签名，再用打包后的命令行程序压缩、解压 `assets`，逐文件比对字节。
+
 <a id="modes"></a>
 ## 先选还原范围，再选搜索成本
 

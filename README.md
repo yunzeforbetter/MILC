@@ -27,6 +27,8 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 
 `build_windows.cmd` writes to `dist\windows`. On macOS, install rustup and the Xcode command line tools, then run `sh build_macos.sh`. The standard build includes WebP. The optional Windows build uses `tools/build_native_windows.ps1` and writes to `dist\windows-full`. It needs VS 2022, CMake, NASM, Perl and the native sources specified by the script. It adds AVIF, JPEG XL and SSIMULACRA2 support. The new measurements below were made on Windows x64.
 
+**macOS CI.** Pushes and pull requests run native tests on Intel (`macos-26-intel`). For native Apple Silicon tests, go to **Actions → CI → Run workflow**, enable `macos_arm64` and select the branch. Both paths build `dist/macos/MILC.app` and `dist/macos/milc-cli`, verify the x86_64 and arm64 slices and ad hoc signatures, then use the packaged CLI to round-trip `assets` and compare every file byte for byte.
+
 <a id="modes"></a>
 ## Choose what must survive, then choose a search budget
 
