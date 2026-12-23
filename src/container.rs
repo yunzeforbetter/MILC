@@ -312,7 +312,7 @@ struct Sections<'a> {
     structure: Vec<Vec<u8>>,
     tokens: Vec<&'a [u8]>,
     raw: Vec<u8>,
-    plane_png: bool,
+    plane: Option<&'a [u8]>,
     exact_graphics: bool,
 }
 
@@ -329,6 +329,16 @@ fn unpack_shards<'a>(body: &'a [u8]) -> Result<Vec<&'a [u8]>, String> {
 }
 
 fn parse_archive(data: &[u8]) -> Result<Sections<'_>, String> {
+    let mut s = parse_sections(data)?;
+    if let Some(plane) = s.plane {
+        s.raw = crate::pngbytes::planes::unpack(plane, s.table[0].size).ok_or("P16Z 恢复校验失败")?;
+    }
+    Ok(s)
+}
+
+// The streaming extractor can schedule the expensive replay after validating
+// the table and reserving the original path on the reader thread.
+fn parse_sections(data: &[u8]) -> Result<Sections<'_>, String> {
     let legacy = data.starts_with(b"MILC1");
     if data.len() < 8 || (!legacy && !data.starts_with(MAGIC)) {
         return Err("不是 MILC 归档文件".into());
@@ -342,7 +352,7 @@ fn parse_archive(data: &[u8]) -> Result<Sections<'_>, String> {
         structure: Vec::new(),
         tokens: Vec::new(),
         raw: Vec::new(),
-        plane_png: false,
+        plane: None,
         exact_graphics: false,
     };
     let mut c = Cursor {
@@ -353,7 +363,7 @@ fn parse_archive(data: &[u8]) -> Result<Sections<'_>, String> {
         let tag: [u8; 4] = c.take(4)?.try_into().unwrap();
         let len = usize::try_from(c.u64()?).map_err(|_| "段长度过大")?;
         let body = c.take(len)?;
-        if s.plane_png {
+        if s.plane.is_some() {
             return Err("P16Z 尾部异常".into());
         }
         match &tag {
@@ -396,11 +406,14 @@ fn parse_archive(data: &[u8]) -> Result<Sections<'_>, String> {
             }
             b"TOKN" => s.tokens = if legacy { vec![body] } else { unpack_shards(body)? },
             b"P16Z" => {
-                if s.level != Level::Bytes || s.table.len() != 1 || s.table[0].coded || !s.raw.is_empty() {
+                if legacy || s.table.len() != 1 || s.table[0].coded || !s.raw.is_empty()
+                    || !s.shards.is_empty() || !s.tokens.is_empty() || !s.structure.is_empty()
+                    || s.textures.is_some() || !s.profiles.is_empty() || data[6..8] != [0, 0]
+                {
                     return Err("P16Z 文件表错误".into());
                 }
-                s.raw = crate::pngbytes::planes::unpack(body, s.table[0].size).ok_or("P16Z 恢复校验失败")?;
-                s.plane_png = true;
+                // Exact original-file fallback, also valid for visual/pixel/lossy.
+                s.plane = Some(body);
             }
             b"JXLR" => {
                 // A lossy block may also contain a final colour profile

@@ -905,7 +905,7 @@ impl App {
                 egui::Grid::new("result_grid").num_columns(2).spacing([18.0, 5.0]).show(ui, |ui| {
                     kv(ui, "压缩方式", &s.level.label());
                     ui.end_row();
-                    kv(ui, "文件数", &format!("{}（像素编码 {}，原样保存 {}）", s.files, s.coded, s.raw));
+                    kv(ui, "文件数", &format!("{}（编码 {}，原样保存 {}）", s.files, s.coded, s.raw));
                     ui.end_row();
                     if s.level == Level::Bytes {
                         kv(
@@ -913,6 +913,10 @@ impl App {
                             "PNG 压缩流",
                             &format!("zlib 参数重建 {}，token 建模 {}，原样 {}", s.png.zlib, s.png.modeled, s.png.raw_zlib),
                         );
+                        ui.end_row();
+                    }
+                    if s.level != Level::Bytes && s.png.zlib > 0 {
+                        kv(ui, "16 位 PNG", &format!("{} 张按原文件精确还原，质量设置不影响这些文件", s.png.zlib));
                         ui.end_row();
                     }
                     kv(

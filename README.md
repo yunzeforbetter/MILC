@@ -39,9 +39,11 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 | `visual` · visible pixels | Alpha and colors at every pixel with nonzero alpha. RGB under zero alpha may become zero. | Composited display. Prefer `pixel` if later filtering, resizing or editing uses hidden colors. |
 | `lossy` | Dimensions and, by default, exact alpha. Color changes are allowed. | Previews and size-limited delivery. Defaults to WebP at quality 80. Even quality 100 allows loss. |
 
-The last three modes primarily process static PNG, BMP and TGA images that decode to 8-bit samples. APNG, 16-bit inputs and unsupported files can use the original-file path. File mode also has dedicated handling for some 16-bit PNGs. Use `bytes` to preserve ICC, EXIF, text chunks and animation. Archives do not provide encryption.
+The last three modes primarily process static PNG, BMP and TGA images that decode to 8-bit samples. APNG, 16-bit inputs and unsupported files can use the original-file path. All four modes can process eligible 16-bit RGBA PNGs in parallel. Use `bytes` to preserve ICC, EXIF, text chunks and animation. Archives do not provide encryption.
 
-**Large 16-bit RGBA PNG batches.** Choose file lossless and balanced speed. MILC can split compatible PNGs into high and low bytes, replay each original PNG independently and process multiple files in parallel. On [162 data-carrying PNGs](docs/bulk-png.md), this reduced 3,457,723,050 B to 2,719,873,940 B (21.34% saved). This result is specific to the input layout. Use the default block size so that an entire PNG fits in a frame. The fast preset skips this analysis.
+**Large 16-bit RGBA PNG batches.** For data-carrying PNGs, choose file lossless at balanced speed with verification and the default block size. All modes can separate the two byte lanes, replay the original stream in parallel and verify it byte for byte. Even in lossy mode, eligible 16-bit files stay exact. The quality slider only affects images eligible for lossy encoding. On [162 data-carrying PNGs](docs/bulk-png.md), this reduced 3,457,723,050 B to 2,719,873,940 B (21.34% saved). This result is specific to the input layout. The fast preset in file mode skips this analysis.
+
+**Compatibility.** The new reader accepts previous archives. Older readers reject P16Z outside file mode. Choose file lossless for these images if the recipient uses an older reader. Extraction automatically limits parallel PNG replays by memory budget. To reduce concurrency on a low-memory machine, use `--memory-mib 512`.
 
 | `--speed` | Search strategy | Use case |
 |---|---|---|

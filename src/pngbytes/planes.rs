@@ -67,7 +67,7 @@ pub(crate) struct HighCache(OnceLock<([u8; 32], Vec<u8>)>);
 
 enum Replay<'a> {
     CompareIdat,
-    VerifyFrame(&'a HighCache),
+    VerifyFrame(&'a HighCache, [u8; 32]),
 }
 
 pub(crate) fn pack(f: &[u8]) -> Option<Vec<u8>> {
@@ -76,8 +76,8 @@ pub(crate) fn pack(f: &[u8]) -> Option<Vec<u8>> {
 
 /// Only for the streaming writer, which replays the serialized frame and
 /// compares it to the source before accepting it, even with --no-verify.
-pub(crate) fn trial(f: &[u8], cache: &HighCache) -> Option<Vec<u8>> {
-    encode(f, Replay::VerifyFrame(cache))
+pub(crate) fn trial(f: &[u8], digest: [u8; 32], cache: &HighCache) -> Option<Vec<u8>> {
+    encode(f, Replay::VerifyFrame(cache, digest))
 }
 
 fn compress_high(high: &[u8], cache: Option<&HighCache>) -> Option<Vec<u8>> {
@@ -145,14 +145,14 @@ fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
     }
     let mut high = vec![0; low_len + h];
     let mut low = vec![0; low_len];
-    let cache = match replay {
+    let (cache, digest) = match replay {
         Replay::CompareIdat => {
             let scan = exact_inflate(&z, row * h)?;
             zlib_run(&scan, PARAMS, &[], Some(&z))?;
             split_rows(&scan, row, &mut high, &mut low)?;
-            None
+            (None, Sha256::digest(f).into())
         }
-        Replay::VerifyFrame(cache) => {
+        Replay::VerifyFrame(cache, digest) => {
             // The streaming writer will verify the complete serialized frame.
             // Inflate just a few rows at a time instead of holding a third plane.
             let rows = (128 * 1024 / row).clamp(1, h);
@@ -169,7 +169,7 @@ fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
             if decoder.read(&mut [0]).ok()? != 0 || decoder.total_in() != z.len() as u64 {
                 return None;
             }
-            Some(cache)
+            (Some(cache), digest)
         }
     };
     drop(z);
@@ -181,12 +181,24 @@ fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
     }
     let mut out = Vec::with_capacity(size);
     out.extend_from_slice(header);
-    out.extend_from_slice(&Sha256::digest(f));
+    out.extend_from_slice(&digest);
     out.extend_from_slice(&((lengths.len() / 4) as u32).to_be_bytes());
     out.extend_from_slice(&lengths);
     out.extend_from_slice(&packed);
     out.extend_from_slice(&low);
     Some(out)
+}
+
+// Charge the frame separately in the stream reader. During reconstruction
+// the live buffers are scan + high, scan + IDAT, or IDAT + complete PNG.
+pub(crate) fn replay_memory(input: &[u8], expected: u64) -> Option<u64> {
+    let (row, h) = shape(input.get(..33)?)?;
+    if expected > LIMIT as u64 {
+        return None;
+    }
+    let scan = (row * h) as u64;
+    let high = ((row / 2 + 1) * h) as u64;
+    Some((scan + high.max(expected)).max(2 * expected) + (4 << 20))
 }
 
 pub(crate) fn unpack(mut input: &[u8], expected: u64) -> Option<Vec<u8>> {
@@ -311,12 +323,15 @@ mod tests {
         for seed in [31, 42, 99] {
             let f = make_png(seed, PARAMS);
             assert!(working_set(&f[..43], f.len() as u64).is_some());
-            assert_eq!(trial(&f, &cache).unwrap(), pack(&f).unwrap());
+            assert_eq!(
+                trial(&f, Sha256::digest(&f).into(), &cache).unwrap(),
+                pack(&f).unwrap()
+            );
         }
         let other = make_png(17, [1, 8, 2, 15]);
         assert!(working_set(&other[..43], other.len() as u64).is_some());
         assert!(pack(&other).is_none());
-        let body = trial(&other, &cache).unwrap();
+        let body = trial(&other, Sha256::digest(&other).into(), &cache).unwrap();
         assert!(unpack(&body, other.len() as u64).is_none());
         assert!(working_set(&other[..41], other.len() as u64).is_none());
         assert!(working_set(&other, LIMIT as u64 + 1).is_none());
@@ -369,6 +384,110 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn exact_fallback_modes_resume_and_guard_quality_targets() {
+        use crate::container::{compress, compress_with_target, decompress, peek_level, Level};
+        use crate::job::{Job, Speed};
+        use std::fs;
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("in");
+        let out = dir.path().join("out");
+        let arc = dir.path().join("result.imgp");
+        let partial = dir.path().join("result.imgp.partial");
+        fs::create_dir(&src).unwrap();
+        let mut job = Job::new();
+        job.speed = Speed::Balanced;
+        job.memory_mib = 512;
+        let originals = [fixture(), make_png(110, PARAMS), make_png(45, PARAMS)];
+        for (i, raw) in originals.iter().enumerate() {
+            fs::write(src.join(format!("{i}.png")), raw).unwrap();
+        }
+        let mut baseline = None;
+        for level in [
+            Level::Bytes,
+            Level::Pixel,
+            Level::Visual,
+            Level::Lossy(1),
+            Level::Lossy(99),
+        ] {
+            let info = compress(&src, &arc, level, true, 3, &job).unwrap();
+            assert_eq!(info.coded, originals.len());
+            assert_eq!(info.png.zlib, originals.len());
+            assert_eq!(
+                info.output_bytes,
+                *baseline.get_or_insert(info.output_bytes)
+            );
+            assert_eq!(peek_level(&arc).unwrap(), level);
+            let data = fs::read(&arc).unwrap();
+            fs::write(&partial, &data[..data.len() / 2]).unwrap();
+            compress(&src, &arc, level, true, 3, &job).unwrap();
+            assert_eq!(fs::read(&arc).unwrap(), data);
+            let result = decompress(&arc, &out, &job).unwrap();
+            assert_eq!(result.level, level);
+            assert_eq!(result.files, originals.len());
+            for (i, raw) in originals.iter().enumerate() {
+                assert_eq!(fs::read(out.join(format!("{i}.png"))).unwrap(), *raw);
+            }
+            let mut bad = data;
+            let mid = bad.len() / 2;
+            bad[mid] ^= 1;
+            fs::write(&arc, bad).unwrap();
+            assert!(decompress(&arc, &out, &job).is_err());
+        }
+        let mode = Level::Lossy(80);
+        let info = compress_with_target(&src, &arc, mode, true, 2, Some(100), &job).unwrap();
+        let before = fs::read(&arc).unwrap();
+        assert_eq!(info.level, Level::Lossy(100));
+        assert_eq!(info.output_bytes, before.len() as u64);
+        assert_eq!(Some(info.output_bytes), baseline);
+        job.target_bytes = Some(info.output_bytes - 1);
+        let err = compress_with_target(&src, &arc, mode, true, 2, None, &job).unwrap_err();
+        assert!(err.contains("16 位 PNG"));
+        assert_eq!(fs::read(&arc).unwrap(), before);
+        assert!(!partial.exists());
+        job.target_bytes = Some(info.output_bytes);
+        compress_with_target(&src, &arc, mode, true, 2, None, &job).unwrap();
+        assert_eq!(fs::read(&arc).unwrap(), before);
+    }
+
+    #[test]
+    fn deferred_conversion_reserves_future_png_and_preserves_raw_fallback() {
+        use crate::container::{compress, decompress, Level};
+        use crate::job::{Job, Speed};
+        use std::fs;
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("in");
+        let out = dir.path().join("out");
+        let arc = dir.path().join("batch.imgp");
+        fs::create_dir(&src).unwrap();
+        let mut job = Job::new();
+        job.speed = Speed::Balanced;
+        let original = fixture();
+        let other = make_png(17, [1, 8, 2, 15]);
+        fs::write(src.join("a.png"), &original).unwrap();
+        image::RgbImage::from_pixel(16, 8, image::Rgb([12, 34, 56]))
+            .save(src.join("b.bmp"))
+            .unwrap();
+        fs::write(src.join("b.png"), &original).unwrap();
+        fs::write(src.join("b_1.png"), &other).unwrap();
+        fs::write(src.join("c.txt"), b"testing").unwrap();
+        for mode in [Level::Pixel, Level::Visual, Level::Lossy(80)] {
+            let summary = compress(&src, &arc, mode, true, 2, &job).unwrap();
+            assert_eq!(summary.png.zlib, 2);
+            let result = decompress(&arc, &out, &job).unwrap();
+            assert_eq!(result.files, 5);
+            assert_eq!(fs::read(out.join("a.png")).unwrap(), original);
+            assert_eq!(fs::read(out.join("b.png")).unwrap(), original);
+            assert_eq!(fs::read(out.join("b_1.png")).unwrap(), other);
+            assert_eq!(fs::read(out.join("c.txt")).unwrap(), b"testing");
+            let converted = image::open(out.join("b_2.png")).unwrap().to_rgb8();
+            assert_eq!(converted.dimensions(), (16, 8));
+            if mode.quality().is_none() {
+                assert!(converted.pixels().all(|p| p.0 == [12, 34, 56]));
+            }
+        }
+    }
+
     #[test]
     fn rejects_extra_data_invalid_crc_and_unbounded_shapes() {
         let f = fixture();

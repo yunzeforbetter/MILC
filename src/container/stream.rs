@@ -406,13 +406,16 @@ struct Layout {
     threads: usize,
     budget: u64,
 }
-pub(super) fn decode_limit(job: &Job, heavy: bool, b15: bool) -> usize {
-    let budget = if job.memory_mib == 0 {
+fn memory_budget(job: &Job) -> u64 {
+    if job.memory_mib == 0 {
         (available() / 2).clamp(512, 4096)
     } else {
-        job.memory_mib as u64
-    };
-    (budget / if heavy { 240 } else if b15 { 128 } else { 64 })
+        (job.memory_mib as u64).min(65536)
+    }
+}
+
+pub(super) fn decode_limit(job: &Job, heavy: bool, b15: bool) -> usize {
+    (memory_budget(job) / if heavy { 240 } else if b15 { 128 } else { 64 })
         .max(1)
         .min(max_threads() as u64) as usize
 }
@@ -427,11 +430,7 @@ fn layout(
     if job.block_mib > 256 || (job.memory_mib != 0 && !(512..=65536).contains(&job.memory_mib)) {
         return Err("块大小应为 1–256 MiB，内存预算为 512–65536 MiB，0 表示自动".into());
     }
-    let budget = if job.memory_mib == 0 {
-        (available() / 2).clamp(512, 4096)
-    } else {
-        job.memory_mib as u64
-    };
+    let budget = memory_budget(job);
     let heavy = !job.speed.quick() && level.quality().is_none();
     let per = if job.min_s2.is_some() || job.joint_rd || job.photo_rd || (job.local_quality && crate::NATIVE_CODECS) {
         512
@@ -476,7 +475,7 @@ fn layout(
             None => 0,
             Some(f) => match peek_header(&path).and_then(|(head, len)| {
                 let bytes = &head[..len];
-                if level == Level::Bytes && f == image::ImageFormat::Png {
+                if f == image::ImageFormat::Png {
                     plane_memory = crate::pngbytes::planes::working_set(bytes, n)
                         .filter(|&cost| cost <= budget * MIB && n <= limit)
                         .unwrap_or(0);
@@ -596,7 +595,13 @@ pub(super) fn run(
         layout,
         job,
     };
-    let level = if let Some(p) = target {
+    // All these plans are exact P16Z or raw fallbacks. Q cannot change
+    // their size. Write and check one complete archive instead of 6–7 probes.
+    let fixed = target.is_some() && session.layout.plans.iter().all(|p| p.plane_memory > 0);
+    let level = if fixed {
+        job.log("全部为需完整保留的 16 位 PNG，跳过重复质量搜索");
+        Level::Lossy(100)
+    } else if let Some(p) = target {
         // The budget includes the actual index, all raw data and every frame.
         search_quality(p, job, |q| {
             let mut tmp = NamedTempFile::new_in(parent(output)).map_err(err)?;
@@ -610,7 +615,9 @@ pub(super) fn run(
     };
     let path = partial(output);
     let mut temp = None;
-    let mut file = if job.no_resume {
+    // As with ordinary target probes, discard a failed fixed-size candidate
+    // rather than leaving a full, over-budget .partial beside the input.
+    let mut file = if job.no_resume || fixed {
         let t = NamedTempFile::new_in(parent(output)).map_err(err)?;
         let f = t.reopen().map_err(err)?;
         temp = Some(t);
@@ -631,9 +638,13 @@ pub(super) fn run(
     };
     file.try_lock()
         .map_err(|e| format!("无法独占续压文件：{e}"))?;
-    let mut summary = session.write(&mut file, level, verify, !job.no_resume)?;
+    let mut summary = session.write(&mut file, level, verify, temp.is_none())?;
     if let Some(p) = target {
-        if summary.output_bytes > job.target_bytes.unwrap_or((summary.input_bytes as u128 * p as u128 / 100)as u64) {
+        let budget = job.target_bytes.unwrap_or((summary.input_bytes as u128 * p as u128 / 100) as u64);
+        if summary.output_bytes > budget {
+            if fixed {
+                return Err(format!("16 位 PNG 需要保留完整数据，归档 {} B 超出目标 {budget} B，降低质量不会缩小这些文件", summary.output_bytes));
+            }
             return Err("输入发生变化，归档超出目标体积".into());
         }
     }
@@ -731,7 +742,8 @@ fn slice(root: &Path, n: &str, plan: &Plan) -> Result<Vec<u8>, String> {
 }
 
 impl Session<'_> {
-    fn source(&self, plan: &Plan, level: Level, dict: &mut Templates) -> Result<Input, String> {
+    fn source(&self, plan: &Plan, level: Level, dict: &mut Templates, loaded: Option<Hash>) -> Result<Input, String> {
+        debug_assert!(loaded.is_none() || (plan.plane_memory != 0 && plan.files.len() == 1 && !plan.slice));
         let mut digest = Sha256::new();
         let mut names = vec![];
         let mut refs = vec![];
@@ -790,7 +802,10 @@ impl Session<'_> {
                 names.push(n.clone());
                 break;
             }
-            let (len, hash) = hash_file(&self.root.join(n), self.job)?;
+            let (len, hash) = match loaded {
+                Some(hash) => (plan.bytes, hash),
+                None => hash_file(&self.root.join(n), self.job)?,
+            };
             size += len;
             digest.update(len.to_le_bytes());
             digest.update(hash);
@@ -823,7 +838,7 @@ impl Session<'_> {
     }
 }
 
-fn raw_batch(root: &Path, names: &[String], job: &Job) -> Result<Vec<u8>, String> {
+fn raw_batch(root: &Path, names: &[String], level: Level, job: &Job) -> Result<Vec<u8>, String> {
     let mut entries = Vec::new();
     let mut data = vec![];
     for n in names {
@@ -846,11 +861,11 @@ fn raw_batch(root: &Path, names: &[String], job: &Job) -> Result<Vec<u8>, String
             shard: 0,
         });
     }
-    let mut out = archive_header(Level::Bytes, 0, &entries)?;
+    let mut out = archive_header(level, 0, &entries)?;
     let packed = lz4_flex::block::compress_prepend_size(&data);
     let mut best=if packed.len()<data.len(){(b"LZ4F",packed)}else{(b"STOR",Vec::new())};
     let mut limit=if best.0==b"STOR"{data.len()}else{best.1.len()};
-    if job.shared_bases && job.speed == Speed::Balanced && tga::eligible(&entries) {
+    if level == Level::Bytes && job.shared_bases && job.speed == Speed::Balanced && tga::eligible(&entries) {
         let xz = xz_compress(&data)?;
         job.log(format!("TGA 分离前 XZ {} B，原候选 {} B", xz.len(), limit));
         if xz.len()<limit {limit=xz.len();best=(b"RAWF",xz)}
@@ -859,7 +874,7 @@ fn raw_batch(root: &Path, names: &[String], job: &Job) -> Result<Vec<u8>, String
             best=(b"TGRP",body);
         }
     }
-    if jpeg::eligible(&entries, Level::Bytes, job) {
+    if level == Level::Bytes && jpeg::eligible(&entries, level, job) {
         if let Some(body) = jpeg::pack(&data, &entries, limit, job)? {
             best=(b"JXLR",body);
         }
@@ -869,29 +884,34 @@ fn raw_batch(root: &Path, names: &[String], job: &Job) -> Result<Vec<u8>, String
 }
 
 fn payload(input: &Input, plan: &Plan, inner: &[u8], stats: &SplitStats) -> Vec<u8> {
+    if !plan.slice {
+        return batch_payload(input, inner, stats);
+    }
     let mut out = vec![];
-    if plan.slice {
+    out.push(1);
+    put_name(&mut out, &input.names[0]);
+    out.extend_from_slice(&plan.total.to_le_bytes());
+    out.extend_from_slice(&plan.offset.to_le_bytes());
+    let packed = lz4_flex::block::compress_prepend_size(&input.chunk);
+    if packed.len() < input.chunk.len() {
         out.push(1);
-        put_name(&mut out, &input.names[0]);
-        out.extend_from_slice(&plan.total.to_le_bytes());
-        out.extend_from_slice(&plan.offset.to_le_bytes());
-        let packed = lz4_flex::block::compress_prepend_size(&input.chunk);
-        if packed.len() < input.chunk.len() {
-            out.push(1);
-            out.extend_from_slice(&packed);
-        } else {
-            out.push(0);
-            out.extend_from_slice(&input.chunk);
-        }
+        out.extend_from_slice(&packed);
     } else {
         out.push(0);
-        for n in [stats.zlib, stats.modeled, stats.raw_zlib] {
-            out.extend_from_slice(&(n as u32).to_le_bytes());
-        }
-        out.extend_from_slice(&input.count.to_le_bytes());
-        out.extend_from_slice(&input.refs);
-        out.extend_from_slice(inner);
+        out.extend_from_slice(&input.chunk);
     }
+    out
+}
+
+fn batch_payload(input: &Input, inner: &[u8], stats: &SplitStats) -> Vec<u8> {
+    let mut out = Vec::with_capacity(17 + input.refs.len() + inner.len());
+    out.push(0);
+    for n in [stats.zlib, stats.modeled, stats.raw_zlib] {
+        out.extend_from_slice(&(n as u32).to_le_bytes());
+    }
+    out.extend_from_slice(&input.count.to_le_bytes());
+    out.extend_from_slice(&input.refs);
+    out.extend_from_slice(inner);
     out
 }
 
@@ -1014,8 +1034,10 @@ impl Session<'_> {
                     .names
                     .iter()
                     .all(|name| pixel_format(name) != Some(image::ImageFormat::Png)));
-        if level == Level::Bytes && passthrough {
-            let data = raw_batch(self.root, &input.names, job)?;
+        // A 16-bit fallback never enters the 8-bit quality search. Retain
+        // the ordinary byte-mode search for non-replayable byte archives.
+        if (level == Level::Bytes && passthrough) || (level != Level::Bytes && plan.plane_memory > 0) {
+            let data = raw_batch(self.root, &input.names, level, job)?;
             return Ok(payload(input, plan, &data, &SplitStats::default()));
         }
         let best = search::block(self.root, &mut input.names, level, self.layout.threads, job)?;
@@ -1086,21 +1108,34 @@ impl Session<'_> {
             job.block(format!("块 {}/{} · ", i + 1, self.layout.plans.len()));
             job.begin("计算源文件摘要", 1);
             let pos = f.stream_position().map_err(err)?;
-            // Existing frames are always read and verified in order. Do not
-            // prefetch past the resume cursor or mutate the dictionary twice.
-            if ready.is_empty() && plan.plane_memory > 0 && (!reuse || pos >= len) {
-                ready = self.plane_window(i, &mut dict, &high_cache, &mut summary.verify)?;
-            }
-            let (mut src, prepared) = match ready.pop_front() {
-                Some(pair) => pair,
-                None => (self.source(plan, level, &mut dict)?, None),
-            };
-            let checked_plane = prepared.is_some();
+            // Check the resume cursor before prefetch. A torn or stale first
+            // frame still gets the same encoder as a clean run. Keep its
+            // manifest so that we never register a source twice.
+            let mut first = None;
             let cached = if reuse && pos < len {
-                read_frame(f, Some(&src.key)).ok()
+                let src = self.source(plan, level, &mut dict, None)?;
+                let frame = read_frame(f, Some(&src.key)).ok();
+                first = Some(src);
+                if frame.is_none() {
+                    f.seek(SeekFrom::Start(pos)).map_err(err)?;
+                    f.set_len(pos).map_err(err)?;
+                    reuse = false;
+                }
+                frame
             } else {
                 None
             };
+            if ready.is_empty() && plan.plane_memory > 0 && cached.is_none() {
+                ready = self.plane_window(i, level, &mut dict, first.take(), &high_cache, &mut summary.verify)?;
+            }
+            let (mut src, prepared) = match ready.pop_front() {
+                Some(pair) => pair,
+                None => (match first {
+                    Some(src) => src,
+                    None => self.source(plan, level, &mut dict, None)?,
+                }, None),
+            };
+            let checked_plane = prepared.is_some();
             let (data, hash) = match (cached, prepared) {
                 (Some(v), _) => {
                     resumed += 1;
@@ -1113,8 +1148,6 @@ impl Session<'_> {
                 }
                 (None, None) => {
                     reuse = false;
-                    f.seek(SeekFrom::Start(pos)).map_err(err)?;
-                    f.set_len(pos).map_err(err)?;
                     let bytes = self.encode(&mut src, plan, level)?;
                     if bytes.len() as u64 > LIMIT {
                         return Err("编码块过大，请降低块大小".into());
@@ -1155,7 +1188,7 @@ impl Session<'_> {
                             return Err("块文件表不匹配".into());
                         }
                         summary.shards = summary.shards.max(s.shards.len());
-                        summary.coded += s.table.iter().filter(|e| e.coded).count() + usize::from(s.plane_png);
+                        summary.coded += s.table.iter().filter(|e| e.coded).count() + usize::from(s.plane.is_some());
                         if verify {
                             verify_sections(s, self.root, job)?;
                         }
@@ -1188,6 +1221,9 @@ impl Session<'_> {
         summary.raw = summary.files - summary.coded;
         if planes != 0 {
             job.log(format!("P16Z 已逐字节回放 {planes} 个独立 16 位 PNG 文件"));
+            if level != Level::Bytes {
+                job.log("这些 16 位 PNG 按原文件保留，质量设置不影响其体积");
+            }
         }
         job.log(format!("共 {} 块，复用 {resumed} 块，跨块复用 {duplicates} 个文件，原文件分段 {segments} 块，预算 {} MiB",index.len(),self.layout.budget));
         Ok(summary)
@@ -1249,6 +1285,44 @@ fn reserve(used: &mut HashSet<String>, n: &str) -> Result<(), String> {
     Ok(())
 }
 
+// Only a conversion (e.g. BMP -> PNG) can collide with a later original.
+// Until then, collect original names on the normal authenticated read. A
+// conversion scans the remaining frames once and restores the reader cursor.
+fn reserve_remaining(
+    f: &mut File,
+    idx: &[(u64, Hash)],
+    allocated: &mut HashSet<String>,
+    job: &Job,
+) -> Result<(), String> {
+    let resume = f.stream_position().map_err(err)?;
+    for pair in idx.windows(2) {
+        job.check()?;
+        let (data, h) = read_frame(f, None)?;
+        if h != pair[0].1 || f.stream_position().map_err(err)? != pair[1].0 {
+            return Err("块索引不匹配".into());
+        }
+        match body(&data)? {
+            Body::Segment(n, _, _, _) => {
+                allocated.insert(n.to_ascii_lowercase());
+            }
+            Body::Batch(_, _, inner) => {
+                let mut c = Cursor { d: inner, p: 8 };
+                if c.take(4)? != b"TABL" {
+                    return Err("缺少块文件表".into());
+                }
+                let size = c.u64()? as usize;
+                for e in decode_table(&xz_decompress(c.take(size)?)?, false)? {
+                    if !e.coded || e.name.to_ascii_lowercase().ends_with(".png") {
+                        allocated.insert(e.name.to_ascii_lowercase());
+                    }
+                }
+            }
+        }
+    }
+    f.seek(SeekFrom::Start(resume)).map_err(err)?;
+    Ok(())
+}
+
 pub(super) fn extract(
     mut f: File,
     out: &Path,
@@ -1268,37 +1342,12 @@ pub(super) fn extract(
     let mut allocated = HashSet::new();
     let bytes = AtomicU64::new(0);
     let mut pending: Option<(String, u64, u64, NamedTempFile)> = None;
-    // Reserve original names globally before assigning converted PNG names.
-    if level != Level::Bytes {
-        for pair in idx.windows(2) {
-            job.check()?;
-            let (data, h) = read_frame(&mut f, None)?;
-            if h != pair[0].1 || f.stream_position().map_err(err)? != pair[1].0 {
-                return Err("块索引不匹配".into());
-            }
-            match body(&data)? {
-                Body::Segment(n, _, _, _) => {
-                    allocated.insert(n.to_ascii_lowercase());
-                }
-                Body::Batch(_, _, inner) => {
-                    let mut c = Cursor { d: inner, p: 8 };
-                    if c.take(4)? != b"TABL" {
-                        return Err("缺少块文件表".into());
-                    }
-                    let size = c.u64()? as usize;
-                    for e in decode_table(&xz_decompress(c.take(size)?)?, false)? {
-                        if !e.coded || e.name.to_ascii_lowercase().ends_with(".png") {
-                            allocated.insert(e.name.to_ascii_lowercase());
-                        }
-                    }
-                }
-            }
-        }
-        f.seek(SeekFrom::Start(HEADER as u64)).map_err(err)?;
-    }
+    let mut planes = planes::ReplayQueue::new(job);
+    let mut names_ready = level == Level::Bytes;
     for (i, pair) in idx.windows(2).enumerate() {
         job.check()?;
         job.block(format!("块 {}/{} · ", i + 1, idx.len() - 1));
+        planes.make_room(pair[1].0 - pair[0].0, job)?;
         job.begin("读取并核验", 1);
         let (data, h) = read_frame(&mut f, None)?;
         if h != pair[0].1 || f.stream_position().map_err(err)? != pair[1].0 {
@@ -1306,6 +1355,10 @@ pub(super) fn extract(
         }
         match body(&data)? {
             Body::Segment(n, total, offset, raw) => {
+                planes.flush(job)?;
+                if !names_ready {
+                    allocated.insert(n.to_ascii_lowercase());
+                }
                 if pending.is_none() {
                     reserve(&mut used, &n)?;
                     let path = dest(out, &n)?;
@@ -1332,6 +1385,9 @@ pub(super) fn extract(
                 if pending.is_some() {
                     return Err("分段文件不完整".into());
                 }
+                if !refs.is_empty() {
+                    planes.flush(job)?;
+                }
                 for (base, n, hash) in refs {
                     job.check()?;
                     if level != Level::Bytes || !used.contains(&base.to_lowercase()) {
@@ -1352,9 +1408,38 @@ pub(super) fn extract(
                 if inner.is_empty() {
                     continue;
                 }
-                let s = parse_archive(inner)?;
+                let s = parse_sections(inner)?;
                 if s.level != level || s.shards.len() > 64 {
                     return Err("块档位或码流数不符".into());
+                }
+                if s.plane.is_none() {
+                    planes.flush(job)?;
+                }
+                if !names_ready {
+                    let mut convert = false;
+                    for e in &s.table {
+                        if e.coded && !e.name.to_ascii_lowercase().ends_with(".png") {
+                            convert = true;
+                        } else {
+                            allocated.insert(e.name.to_ascii_lowercase());
+                        }
+                    }
+                    if convert {
+                        reserve_remaining(&mut f, &idx[i + 1..], &mut allocated, job)?;
+                        names_ready = true;
+                    }
+                }
+                if let Some(plane) = s.plane {
+                    // parse_sections requires P16Z to be the final section.
+                    let offset = data.len() - plane.len();
+                    let e = &s.table[0];
+                    reserve(&mut used, &e.name)?;
+                    let path = dest(out, &e.name)?;
+                    let size = e.size;
+                    drop(s);
+                    planes.push(data, offset, size, path, job)?;
+                    bytes.fetch_add(size, Ordering::Relaxed);
+                    continue;
                 }
                 let mut paths = Vec::new();
                 for e in &s.table {
@@ -1382,6 +1467,7 @@ pub(super) fn extract(
         }
         job.advance(1);
     }
+    planes.finish(job)?;
     if pending.is_some() {
         return Err("末尾文件不完整".into());
     }
