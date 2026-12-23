@@ -1,4 +1,4 @@
-//! MILC3. Only one independently checksummed frame is live at a time.
+//! MILC3. Independent 16-bit PNG frames can share a bounded worker window.
 //! Each record is length, SHA-256 of source manifest, SHA-256 of record, payload.
 //! The footer binds record offsets and digests in order, including the header.
 use super::*;
@@ -8,6 +8,8 @@ use std::fs::{File, OpenOptions};
 use std::io::{Seek, SeekFrom};
 use std::ops::Range;
 use tempfile::NamedTempFile;
+
+mod planes;
 
 pub(super) const MAGIC3: &[u8; 5] = b"MILC3";
 const MIB: u64 = 1 << 20;
@@ -385,6 +387,7 @@ struct Plan {
     bytes: u64,
     total: u64,
     slice: bool,
+    plane_memory: u64,
 }
 impl Plan {
     fn batch(files: Range<usize>, bytes: u64) -> Self {
@@ -394,6 +397,7 @@ impl Plan {
             bytes,
             total: bytes,
             slice: false,
+            plane_memory: 0,
         }
     }
 }
@@ -467,9 +471,18 @@ fn layout(
         let n = fs::metadata(&path).map_err(err)?.len();
         let fmt = pixel_format(name)
             .filter(|f| !raw && (level != Level::Bytes || *f == image::ImageFormat::Png));
+        let mut plane_memory = 0;
         let p = match fmt {
             None => 0,
-            Some(f) => match peek_dim(&path, f) {
+            Some(f) => match peek_header(&path).and_then(|(head, len)| {
+                let bytes = &head[..len];
+                if level == Level::Bytes && f == image::ImageFormat::Png {
+                    plane_memory = crate::pngbytes::planes::working_set(bytes, n)
+                        .filter(|&cost| cost <= budget * MIB && n <= limit)
+                        .unwrap_or(0);
+                }
+                peek_dims(bytes, f)
+            }) {
                 Some((w, h)) if w <= 4 * 1024 * 1024 && h <= 4 * 1024 * 1024 && w > 0 && h > 0 => {
                     w as u64 * h as u64
                 }
@@ -477,7 +490,8 @@ fn layout(
             },
         };
         if i > start
-            && (n > limit - bytes
+            && (plane_memory > 0
+                || n > limit - bytes
                 || p > pixels - px
                 || i - start >= 4096
                 || paths + name.len() > 1024 * 1024)
@@ -485,7 +499,14 @@ fn layout(
             plans.push(Plan::batch(start..i, bytes));
             (start, bytes, px, paths) = (i, 0, 0, 0);
         }
-        if n > limit || p > pixels {
+        if plane_memory > 0 {
+            // Each P16Z section is a single-file archive. Keep the existing
+            // wire format and let the stream writer schedule adjacent frames.
+            let mut plan = Plan::batch(i..i + 1, n);
+            plan.plane_memory = plane_memory;
+            plans.push(plan);
+            start = i + 1;
+        } else if n > limit || p > pixels {
             let mut offset = 0;
             loop {
                 let len = (n - offset).min(limit.min(16 * MIB));
@@ -495,6 +516,7 @@ fn layout(
                     bytes: len,
                     total: n,
                     slice: true,
+                    plane_memory: 0,
                 });
                 offset += len;
                 if offset == n {
@@ -552,6 +574,7 @@ pub(super) fn run(
     let layout = layout(root, names, level, threads, job)?;
     if layout.plans.len() == 1
         && !layout.plans[0].slice
+        && layout.plans[0].plane_memory == 0
         && (job.speed == Speed::Max || level.quality().is_some())
     {
         return legacy(
@@ -751,6 +774,9 @@ impl Session<'_> {
         if self.job.detail_pixels { digest.update(b"balanced-detail-pixels"); }
         if self.job.source_textures { digest.update(b"exact-source-rgba-dictionary"); }
         digest.update([plan.slice as u8]);
+        if plan.plane_memory != 0 {
+            digest.update(b"independent-p16z");
+        }
         digest.update(plan.offset.to_le_bytes());
         digest.update(plan.total.to_le_bytes());
         for n in &self.names[plan.files.clone()] {
@@ -1052,23 +1078,40 @@ impl Session<'_> {
         let mut dict = Templates::default();
         let mut index = Vec::new();
         let (mut resumed, mut duplicates, mut segments) = (0, 0, 0);
+        let mut ready = VecDeque::new();
+        let high_cache = crate::pngbytes::planes::HighCache::default();
+        let mut planes = 0;
         for (i, plan) in self.layout.plans.iter().enumerate() {
             job.check()?;
             job.block(format!("块 {}/{} · ", i + 1, self.layout.plans.len()));
             job.begin("计算源文件摘要", 1);
-            let mut src = self.source(plan, level, &mut dict)?;
             let pos = f.stream_position().map_err(err)?;
+            // Existing frames are always read and verified in order. Do not
+            // prefetch past the resume cursor or mutate the dictionary twice.
+            if ready.is_empty() && plan.plane_memory > 0 && (!reuse || pos >= len) {
+                ready = self.plane_window(i, &mut dict, &high_cache, &mut summary.verify)?;
+            }
+            let (mut src, prepared) = match ready.pop_front() {
+                Some(pair) => pair,
+                None => (self.source(plan, level, &mut dict)?, None),
+            };
+            let checked_plane = prepared.is_some();
             let cached = if reuse && pos < len {
                 read_frame(f, Some(&src.key)).ok()
             } else {
                 None
             };
-            let (data, hash) = match cached {
-                Some(v) => {
+            let (data, hash) = match (cached, prepared) {
+                (Some(v), _) => {
                     resumed += 1;
                     v
                 }
-                None => {
+                (None, Some(v)) => {
+                    reuse = false;
+                    planes += 1;
+                    v
+                }
+                (None, None) => {
                     reuse = false;
                     f.seek(SeekFrom::Start(pos)).map_err(err)?;
                     f.set_len(pos).map_err(err)?;
@@ -1104,7 +1147,9 @@ impl Session<'_> {
                             }
                         }
                     }
-                    if !inner.is_empty() {
+                    if checked_plane {
+                        summary.coded += 1;
+                    } else if !inner.is_empty() {
                         let s = parse_archive(inner)?;
                         if s.level != level || s.table.len() != src.names.len() {
                             return Err("块文件表不匹配".into());
@@ -1141,6 +1186,9 @@ impl Session<'_> {
         summary.output_bytes = f.stream_position().map_err(err)?;
         f.set_len(summary.output_bytes).map_err(err)?;
         summary.raw = summary.files - summary.coded;
+        if planes != 0 {
+            job.log(format!("P16Z 已逐字节回放 {planes} 个独立 16 位 PNG 文件"));
+        }
         job.log(format!("共 {} 块，复用 {resumed} 块，跨块复用 {duplicates} 个文件，原文件分段 {segments} 块，预算 {} MiB",index.len(),self.layout.budget));
         Ok(summary)
     }

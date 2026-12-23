@@ -41,6 +41,8 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 
 The last three modes primarily process static PNG, BMP and TGA images that decode to 8-bit samples. APNG, 16-bit inputs and unsupported files can use the original-file path. File mode also has dedicated handling for some 16-bit PNGs. Use `bytes` to preserve ICC, EXIF, text chunks and animation. Archives do not provide encryption.
 
+**Large 16-bit RGBA PNG batches.** Choose file lossless and balanced speed. MILC can split compatible PNGs into high and low bytes, replay each original PNG independently and process multiple files in parallel. On [162 data-carrying PNGs](docs/bulk-png.md), this reduced 3,457,723,050 B to 2,719,873,940 B (21.34% saved). This result is specific to the input layout. Use the default block size so that an entire PNG fits in a frame. The fast preset skips this analysis.
+
 | `--speed` | Search strategy | Use case |
 |---|---|---|
 | `fast` | Prioritizes packing existing bytes in file mode, with less image analysis. | Fast packaging or already compressed inputs |

@@ -635,6 +635,11 @@ fn group_templates(root: &Path, names: &mut [String], level: Level, job: &Job) -
 
 /// 只读文件头拿尺寸，失败返回 None（交给分片 0 自行解码后再定位）。
 fn peek_dim(path: &Path, format: image::ImageFormat) -> Option<(u32, u32)> {
+    let (buf, n) = peek_header(path)?;
+    peek_dims(&buf[..n], format)
+}
+
+fn peek_header(path: &Path) -> Option<([u8; 512], usize)> {
     let mut buf = [0u8; 512];
     let mut f = fs::File::open(path).ok()?;
     let mut n = 0usize;
@@ -645,7 +650,7 @@ fn peek_dim(path: &Path, format: image::ImageFormat) -> Option<(u32, u32)> {
             Err(_) => return None,
         }
     }
-    peek_dims(&buf[..n], format)
+    Some((buf, n))
 }
 
 // ---------------- 压缩 ----------------

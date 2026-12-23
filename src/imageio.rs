@@ -18,6 +18,10 @@ pub fn pixel_format(name: &str) -> Option<ImageFormat> {
 /// 解码为 RGBA8；16 位/浮点等非 8 位图像返回 None（转 8 位会丢信息）。
 pub fn decode_8bit(bytes: &[u8], format: ImageFormat) -> Option<RgbaImage> {
     let img = if format == ImageFormat::Png {
+        // Avoid inflating an entire 16-bit image only to discard it below.
+        if bytes.get(24) == Some(&16) && peek_dims(bytes, format).is_some() {
+            return None;
+        }
         let decoder = PngDecoder::with_limits(std::io::Cursor::new(bytes), image::Limits::default()).ok()?;
         // 静态像素编码无法表示后续帧，将 APNG 交给原文件通道。
         if decoder.is_apng().ok()? {

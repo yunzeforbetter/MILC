@@ -5,6 +5,7 @@ use super::zlib_run;
 use flate2::read::ZlibDecoder;
 use sha2::{Digest, Sha256};
 use std::io::Read;
+use std::sync::OnceLock;
 
 const PREFIX: &[u8] = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR";
 const END: &[u8] = b"\0\0\0\0IEND\xaeB\x60\x82";
@@ -45,7 +46,79 @@ fn word(p: &mut &[u8]) -> Option<usize> {
     Some(u32::from_be_bytes(take(p, 4)?.try_into().ok()?) as usize)
 }
 
+/// A scheduling hint only. Bound the live file, IDATs, scanlines, split planes
+/// and verification buffers before allocating parallel workers.
+pub(crate) fn working_set(head: &[u8], len: u64) -> Option<u64> {
+    let (row, h) = shape(head.get(..33)?)?;
+    if len > LIMIT as u64
+        || len <= (row / 2 * h) as u64 + 64
+        || head.get(37..43)? != b"IDAT\x78\x01"
+        || u32::from_be_bytes(head[33..37].try_into().ok()?) < 2
+    {
+        return None;
+    }
+    Some(4 * len + 2 * (row * h) as u64 + (32 << 20))
+}
+
+/// Keep at most one small compressed high plane per job. Sharing affects
+/// encoder CPU cost only. Each frame still carries a complete independent copy.
+#[derive(Default)]
+pub(crate) struct HighCache(OnceLock<([u8; 32], Vec<u8>)>);
+
+enum Replay<'a> {
+    CompareIdat,
+    VerifyFrame(&'a HighCache),
+}
+
 pub(crate) fn pack(f: &[u8]) -> Option<Vec<u8>> {
+    encode(f, Replay::CompareIdat)
+}
+
+/// Only for the streaming writer, which replays the serialized frame and
+/// compares it to the source before accepting it, even with --no-verify.
+pub(crate) fn trial(f: &[u8], cache: &HighCache) -> Option<Vec<u8>> {
+    encode(f, Replay::VerifyFrame(cache))
+}
+
+fn compress_high(high: &[u8], cache: Option<&HighCache>) -> Option<Vec<u8>> {
+    let compress = || zlib_run(high, [6, 9, 0, 15], &[], None);
+    let Some(cache) = cache else {
+        return compress();
+    };
+    let key: [u8; 32] = Sha256::digest(high).into();
+    if let Some((known, data)) = cache.0.get() {
+        return if key == *known {
+            Some(data.clone())
+        } else {
+            compress()
+        };
+    }
+    let data = compress()?;
+    if data.len() <= 256 * 1024 {
+        let _ = cache.0.set((key, data.clone()));
+    }
+    Some(data)
+}
+
+fn split_rows(scan: &[u8], row: usize, high: &mut [u8], low: &mut [u8]) -> Option<()> {
+    for ((s, a), b) in scan
+        .chunks_exact(row)
+        .zip(high.chunks_exact_mut(row / 2 + 1))
+        .zip(low.chunks_exact_mut(row / 2))
+    {
+        if s[0] > 4 {
+            return None;
+        }
+        a[0] = s[0];
+        for ((x, y), pair) in a[1..].iter_mut().zip(b).zip(s[1..].chunks_exact(2)) {
+            *x = pair[0];
+            *y = pair[1];
+        }
+    }
+    Some(())
+}
+
+fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
     let header = f.get(..33)?;
     let (row, h) = shape(header)?;
     let low_len = (row / 2) * h;
@@ -70,24 +143,38 @@ pub(crate) fn pack(f: &[u8]) -> Option<Vec<u8>> {
     if !z.starts_with(&[0x78, 0x01]) {
         return None;
     }
-    let scan = exact_inflate(&z, row * h)?;
-    // Byte comparison also covers all DEFLATE choices, padding and Adler-32.
-    zlib_run(&scan, PARAMS, &[], Some(&z))?;
+    let mut high = vec![0; low_len + h];
+    let mut low = vec![0; low_len];
+    let cache = match replay {
+        Replay::CompareIdat => {
+            let scan = exact_inflate(&z, row * h)?;
+            zlib_run(&scan, PARAMS, &[], Some(&z))?;
+            split_rows(&scan, row, &mut high, &mut low)?;
+            None
+        }
+        Replay::VerifyFrame(cache) => {
+            // The streaming writer will verify the complete serialized frame.
+            // Inflate just a few rows at a time instead of holding a third plane.
+            let rows = (128 * 1024 / row).clamp(1, h);
+            let mut buf = vec![0; rows * row];
+            let mut decoder = ZlibDecoder::new(z.as_slice());
+            for (a, b) in high
+                .chunks_mut(rows * (row / 2 + 1))
+                .zip(low.chunks_mut(rows * (row / 2)))
+            {
+                let scan = &mut buf[..a.len() + b.len()];
+                decoder.read_exact(scan).ok()?;
+                split_rows(scan, row, a, b)?;
+            }
+            if decoder.read(&mut [0]).ok()? != 0 || decoder.total_in() != z.len() as u64 {
+                return None;
+            }
+            Some(cache)
+        }
+    };
     drop(z);
-    let mut high = Vec::with_capacity(low_len + h);
-    let mut low = Vec::with_capacity(low_len);
-    for s in scan.chunks_exact(row) {
-        if s[0] > 4 {
-            return None;
-        }
-        high.push(s[0]);
-        for pair in s[1..].chunks_exact(2) {
-            high.push(pair[0]);
-            low.push(pair[1]);
-        }
-    }
-    drop(scan);
-    let packed = zlib_run(&high, [6, 9, 0, 15], &[], None)?;
+    let packed = compress_high(&high, cache)?;
+    drop(high);
     let size = 33 + 32 + 4 + lengths.len() + packed.len() + low.len();
     if size + 64 >= f.len() {
         return None;
@@ -115,23 +202,33 @@ pub(crate) fn unpack(mut input: &[u8], expected: u64) -> Option<Vec<u8>> {
     let hi_len = input.len().checked_sub(low_len)?;
     let hi = take(&mut input, hi_len)?;
     let high = exact_inflate(hi, low_len + h)?;
-    let mut scan = Vec::with_capacity(row * h);
-    for (a, b) in high
-        .chunks_exact(row / 2 + 1)
+    let mut scan = vec![0; row * h];
+    for ((s, a), b) in scan
+        .chunks_exact_mut(row)
+        .zip(high.chunks_exact(row / 2 + 1))
         .zip(input.chunks_exact(row / 2))
     {
         if a[0] > 4 {
             return None;
         }
-        scan.push(a[0]);
-        for (&x, &y) in a[1..].iter().zip(b) {
-            scan.extend_from_slice(&[x, y]);
+        s[0] = a[0];
+        for ((pair, &x), &y) in s[1..].chunks_exact_mut(2).zip(&a[1..]).zip(b) {
+            pair[0] = x;
+            pair[1] = y;
         }
     }
     drop(high);
-    let z = zlib_run(&scan, PARAMS, &[], None)?;
+    let z_len = (expected as usize).checked_sub(33 + 12 * count + END.len())?;
+    let mut z = Vec::with_capacity(z_len);
+    super::zlib_chunks(&scan, PARAMS, &[], |bytes| {
+        if bytes.len() > z_len - z.len() {
+            return false;
+        }
+        z.extend_from_slice(bytes);
+        true
+    })?;
     drop(scan);
-    if 33 + 12 * count + z.len() + END.len() != expected as usize {
+    if z.len() != z_len {
         return None;
     }
     let mut stream = z.as_slice();
@@ -166,6 +263,9 @@ mod tests {
         f.extend_from_slice(&crc32fast::hash(&f[at..]).to_be_bytes());
     }
     fn fixture() -> Vec<u8> {
+        make_png(31, PARAMS)
+    }
+    fn make_png(mut seed: u32, params: [u8; 4]) -> Vec<u8> {
         let mut f = PREFIX[..8].to_vec();
         let mut hdr = vec![];
         hdr.extend_from_slice(&97u32.to_be_bytes());
@@ -173,7 +273,6 @@ mod tests {
         hdr.extend_from_slice(&[16, 6, 0, 0, 0]);
         chunk(&mut f, b"IHDR", &hdr);
         let mut src = Vec::new();
-        let mut seed = 31u32;
         for y in 0..51 {
             src.push(y % 5);
             for _ in 0..97 * 4 {
@@ -181,7 +280,7 @@ mod tests {
                 src.extend_from_slice(&[y / 31, (seed >> 24) as u8]);
             }
         }
-        let z = zlib_run(&src, PARAMS, &[], None).unwrap();
+        let z = zlib_run(&src, params, &[], None).unwrap();
         chunk(&mut f, b"IDAT", &z[..2]);
         chunk(&mut f, b"IDAT", &[]);
         for b in z[2..].chunks(1247) {
@@ -205,6 +304,70 @@ mod tests {
             assert!(unpack(&packed[..end], f.len() as u64).is_none());
         }
         assert!(unpack(&packed, f.len() as u64 + 1).is_none());
+    }
+    #[test]
+    fn streamed_planes_match_single_file_and_reject_wrong_replay() {
+        let cache = HighCache::default();
+        for seed in [31, 42, 99] {
+            let f = make_png(seed, PARAMS);
+            assert!(working_set(&f[..43], f.len() as u64).is_some());
+            assert_eq!(trial(&f, &cache).unwrap(), pack(&f).unwrap());
+        }
+        let other = make_png(17, [1, 8, 2, 15]);
+        assert!(working_set(&other[..43], other.len() as u64).is_some());
+        assert!(pack(&other).is_none());
+        let body = trial(&other, &cache).unwrap();
+        assert!(unpack(&body, other.len() as u64).is_none());
+        assert!(working_set(&other[..41], other.len() as u64).is_none());
+        assert!(working_set(&other, LIMIT as u64 + 1).is_none());
+    }
+
+    #[test]
+    fn batch_planes_mixed_fallback_duplicates_and_resume() {
+        use crate::container::{compress, decompress, Level};
+        use crate::job::{Job, Speed};
+        use std::fs;
+        let root = tempfile::tempdir().unwrap();
+        let source = root.path().join("source");
+        let archive = root.path().join("batch.imgp");
+        let partial = root.path().join("batch.imgp.partial");
+        let restored = root.path().join("restored");
+        fs::create_dir(&source).unwrap();
+        let images = [
+            ("a.txt", b"ordinary data".to_vec()),
+            ("b.png", fixture()),
+            ("c.png", make_png(42, PARAMS)),
+            ("d.png", fixture()),
+            ("e.png", make_png(17, [1, 8, 2, 15])),
+            ("f.png", make_png(99, PARAMS)),
+            ("g.png", include_bytes!("../../assets/icon.png").to_vec()),
+        ];
+        for (name, bytes) in &images {
+            fs::write(source.join(name), bytes).unwrap();
+        }
+        let mut job = Job::new();
+        job.speed = Speed::Balanced;
+        job.memory_mib = 2048;
+        for verify in [false, true] {
+            let info = compress(&source, &archive, Level::Bytes, verify, 4, &job).unwrap();
+            assert_eq!(info.files, images.len());
+            let data = fs::read(&archive).unwrap();
+            assert_eq!(data.windows(4).filter(|s| *s == b"P16Z").count(), 3);
+            assert!(job
+                .take_logs()
+                .iter()
+                .any(|line| line.contains("跨块复用 1 个文件")));
+            fs::write(&partial, &data[..data.len() / 2]).unwrap();
+            compress(&source, &archive, Level::Bytes, verify, 4, &job).unwrap();
+            assert_eq!(fs::read(&archive).unwrap(), data);
+            assert_eq!(
+                decompress(&archive, &restored, &job).unwrap().files,
+                images.len()
+            );
+            for (name, bytes) in &images {
+                assert_eq!(&fs::read(restored.join(name)).unwrap(), bytes);
+            }
+        }
     }
     #[test]
     fn rejects_extra_data_invalid_crc_and_unbounded_shapes() {
