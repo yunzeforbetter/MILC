@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-19",
+  "platform": "Windows x64",
+  "level": "bytes",
+  "speed": "max",
+  "threads": 1,
+  "memory_mib": 2048,
+  "gpu": false,
+  "no_resume": true,
+  "built_in_verify": false,
+  "post_decode": "relative path, size, SHA-256 and independent byte scan on current archives",
+  "timing": "Single runs. Several processes overlapped. Previous icons and game archives retained from the previous measurement.",
+  "previous_sha256": "99cabc464aa3d63c1554c4583b9e5370c33596ec19a53cec467a91941c89eafd",
+  "current_sha256": "405906c3184d81cabbc1d853ac213a17d5569e9e9ad398fe701ff4a8eefba19b",
+  "gui_sha256": "a3d17ff361ecc6eea42d394e8c12bcf700dd4e307e1512f628fdda606769ad2c",
+  "groups": [
+    {
+      "dataset": "icons",
+      "previous_sha256": "8215efa874c6aa6e040780c60d6714e2dbb4090a1e3bc3916f35d5987f44d1f4",
+      "current_sha256": "a388883679b6e09b4aa2f7cfe84099862b9e654c7a66ccce87441281876db230",
+      "previous_bytes": 4026844,
+      "current_bytes": 3793395,
+      "previous_pixels": 4009011,
+      "current_pixels": 3775562,
+      "previous_tag": "4d4c430c",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 13615,
+      "token_bytes": 1098,
+      "saved_bytes": 233449,
+      "side_streams_identical": true,
+      "files": 283,
+      "source_bytes": 8589529,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "byte_equal": true,
+      "shared_bases": true,
+      "old_encode_s": 505.279,
+      "new_encode_s": 559.599,
+      "old_decode_s": 115.328,
+      "new_decode_s": 131.498,
+      "diagnostics": [
+        "纹理预测 3775552 B，原像素流 4009001 B",
+        "极限择优，跨图共享 4235803 B，原候选 3793395 B"
+      ]
+    },
+    {
+      "dataset": "game",
+      "previous_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "current_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "previous_bytes": 84672,
+      "current_bytes": 84672,
+      "previous_pixels": 54728,
+      "current_pixels": 54728,
+      "previous_tag": "42464143",
+      "current_tag": "42464143",
+      "structure_bytes": 23769,
+      "token_bytes": 1295,
+      "saved_bytes": 0,
+      "side_streams_identical": true,
+      "files": 447,
+      "source_bytes": 159436,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "byte_equal": true,
+      "shared_bases": true,
+      "old_encode_s": 54.947,
+      "new_encode_s": 49.208,
+      "old_decode_s": 1.163,
+      "new_decode_s": 1.009,
+      "diagnostics": [
+        "纹理预测 27408 B，原像素流 27740 B",
+        "纹理预测 59233 B，原像素流 59697 B",
+        "纹理预测 65627 B，原像素流 66149 B",
+        "纹理预测 63818 B，原像素流 64127 B",
+        "极限择优，跨图共享 84672 B，原候选 89224 B"
+      ]
+    },
+    {
+      "dataset": "kodak",
+      "previous_sha256": "ba182cfd4d27dd24209bed8afebbb284fc213cce515e0fc2f8042257ac502c3a",
+      "current_sha256": "42dc3624ea0e3f2ea087bbd5cf62bf2ff63928208ec6774d402477603465e348",
+      "previous_bytes": 2527622,
+      "current_bytes": 2390362,
+      "previous_pixels": 2488857,
+      "current_pixels": 2351597,
+      "previous_tag": "4d4c4309",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 9056,
+      "token_bytes": 29517,
+      "saved_bytes": 137260,
+      "side_streams_identical": true,
+      "files": 6,
+      "source_bytes": 4620637,
+      "manifest_sha256": "449769d53fbeb61a4c7b5e25fb725ccffa4ce45f09a38932c12edc71a8529d70",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 66.074,
+      "new_encode_s": 86.517,
+      "old_decode_s": 47.629,
+      "new_decode_s": 76.144,
+      "diagnostics": [
+        "纹理预测 2351587 B，原像素流 2488847 B"
+      ]
+    },
+    {
+      "dataset": "heldout",
+      "previous_sha256": "ba5c55d9cf7a6533cf7c99823dd38f185f1769aa24cce60abcd4ee4a8dbc0748",
+      "current_sha256": "b6c2c726484fc0883274db9ca35c0da27623e2fe0c1b78788b1c4a2b1cb70ab8",
+      "previous_bytes": 6101394,
+      "current_bytes": 5798954,
+      "previous_pixels": 5560832,
+      "current_pixels": 5258392,
+      "previous_tag": "4d4c4309",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 18738,
+      "token_bytes": 521564,
+      "saved_bytes": 302440,
+      "side_streams_identical": true,
+      "files": 18,
+      "source_bytes": 10773668,
+      "manifest_sha256": "26c6e66ec67f68e939eaadad1c39aaa2381aaad8964173c85a837be73b85c844",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 294.363,
+      "new_encode_s": 334.495,
+      "old_decode_s": 143.163,
+      "new_decode_s": 183.525,
+      "diagnostics": [
+        "纹理预测 5258382 B，原像素流 5560822 B"
+      ]
+    },
+    {
+      "dataset": "noise6",
+      "previous_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "current_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "previous_bytes": 270771,
+      "current_bytes": 270771,
+      "previous_pixels": 270415,
+      "current_pixels": 270415,
+      "previous_tag": "4d4c4304",
+      "current_tag": "4d4c4304",
+      "structure_bytes": 158,
+      "token_bytes": 14,
+      "saved_bytes": 0,
+      "side_streams_identical": true,
+      "files": 6,
+      "source_bytes": 271500,
+      "manifest_sha256": "94013987330511228923177598cc306525737dca11795f96377eed3e245523cb",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 1.662,
+      "new_encode_s": 2.343,
+      "old_decode_s": 0.022,
+      "new_decode_s": 0.023,
+      "diagnostics": [
+        "纹理预测 272662 B，原像素流 270995 B"
+      ]
+    },
+    {
+      "dataset": "subset",
+      "previous_sha256": "8f11359cc9efc85faaa6796db7590acc3329e960215bfdfbfc5220171ab4ec87",
+      "current_sha256": "ec8a52193a951480b42eef1a2ceb9e95baa9f6584f1b2c5998c9696b2a86050e",
+      "previous_bytes": 435860,
+      "current_bytes": 411167,
+      "previous_pixels": 432786,
+      "current_pixels": 408093,
+      "previous_tag": "4d4c430c",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 2456,
+      "token_bytes": 14,
+      "saved_bytes": 24693,
+      "side_streams_identical": true,
+      "files": 29,
+      "source_bytes": 841446,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 19.81,
+      "new_encode_s": 25.201,
+      "old_decode_s": 10.227,
+      "new_decode_s": 12.852,
+      "diagnostics": [
+        "纹理预测 408083 B，原像素流 432776 B"
+      ]
+    },
+    {
+      "dataset": "dense",
+      "previous_sha256": "6f042417aae6337ed08f2533ca944b2ec214fd33486f35bb36956ee4191f203e",
+      "current_sha256": "d3e07f2f1a3122cd3d76e421625c0d65dc318ec2fd23c7ab5af97565cb058705",
+      "previous_bytes": 634607,
+      "current_bytes": 602662,
+      "previous_pixels": 630489,
+      "current_pixels": 598544,
+      "previous_tag": "4d4c430c",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 3102,
+      "token_bytes": 444,
+      "saved_bytes": 31945,
+      "side_streams_identical": true,
+      "files": 32,
+      "source_bytes": 1300489,
+      "manifest_sha256": "5a46a6118fe427b1f5166e330cb8af52264feeb608e04fca65c4b3b01d31104a",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 36.346,
+      "new_encode_s": 46.372,
+      "old_decode_s": 13.983,
+      "new_decode_s": 18.293,
+      "diagnostics": [
+        "纹理预测 598534 B，原像素流 630479 B"
+      ]
+    },
+    {
+      "dataset": "sparse",
+      "previous_sha256": "57ffd0d335bd6e769c763748742aabbd11ea6b6f0c0e41bf82084c099795525c",
+      "current_sha256": "69cd0b0311a91768c01761ef9f97a0ac2562267178b0ff678ac92d24af37d9c2",
+      "previous_bytes": 275816,
+      "current_bytes": 259362,
+      "previous_pixels": 273024,
+      "current_pixels": 256570,
+      "previous_tag": "4d4c430c",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 2198,
+      "token_bytes": 14,
+      "saved_bytes": 16454,
+      "side_streams_identical": true,
+      "files": 32,
+      "source_bytes": 617356,
+      "manifest_sha256": "a0bc0a5e8127f90e8ba5a1188f085f12d9f2ff10f5b2d820907c45acfbe6290b",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 33.84,
+      "new_encode_s": 40.188,
+      "old_decode_s": 11.191,
+      "new_decode_s": 13.583,
+      "diagnostics": [
+        "纹理预测 256560 B，原像素流 273014 B"
+      ]
+    },
+    {
+      "dataset": "single",
+      "previous_sha256": "5fa9c42b438186628ada6d8d72056852e72c3d52d6eeca92ee5f32c8d7a0103b",
+      "current_sha256": "20bb6fa16a184479c5d121bfea6870c9ee2b8d099959a6472728e6e13ed5a546",
+      "previous_bytes": 494234,
+      "current_bytes": 471337,
+      "previous_pixels": 482452,
+      "current_pixels": 459555,
+      "previous_tag": "4d4c4309",
+      "current_tag": "4d4c430d",
+      "structure_bytes": 3282,
+      "token_bytes": 8348,
+      "saved_bytes": 22897,
+      "side_streams_identical": true,
+      "files": 1,
+      "source_bytes": 822712,
+      "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 8.544,
+      "new_encode_s": 11.232,
+      "old_decode_s": 7.876,
+      "new_decode_s": 11.084,
+      "diagnostics": [
+        "纹理预测 459545 B，原像素流 482442 B"
+      ]
+    }
+  ],
+  "balanced_photos": [
+    {
+      "dataset": "kodak",
+      "files": 6,
+      "source_bytes": 4620637,
+      "manifest_sha256": "449769d53fbeb61a4c7b5e25fb725ccffa4ce45f09a38932c12edc71a8529d70",
+      "archive_bytes": 2761952,
+      "encode_s": 14.202,
+      "decode_s": 10.91,
+      "verified": true,
+      "diagnostics": []
+    },
+    {
+      "dataset": "heldout",
+      "files": 18,
+      "source_bytes": 10773668,
+      "manifest_sha256": "26c6e66ec67f68e939eaadad1c39aaa2381aaad8964173c85a837be73b85c844",
+      "archive_bytes": 6776807,
+      "encode_s": 37.698,
+      "decode_s": 27.298,
+      "verified": true,
+      "diagnostics": []
+    }
+  ],
+  "old_archives_read_by_current": [
+    {
+      "dataset": "icons",
+      "archive_sha256": "8215efa874c6aa6e040780c60d6714e2dbb4090a1e3bc3916f35d5987f44d1f4",
+      "files": 283,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "source_bytes": 8589529,
+      "byte_equal": true
+    },
+    {
+      "dataset": "game",
+      "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "source_bytes": 159436,
+      "byte_equal": true
+    }
+  ],
+  "boundary": {
+    "cases": [
+      {
+        "case": "single",
+        "files": 1,
+        "archive_bytes": 526,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "fast",
+        "files": 11,
+        "archive_bytes": 2812,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "mixed",
+        "files": 11,
+        "archive_bytes": 1768,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "balanced",
+        "files": 11,
+        "archive_bytes": 2476,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "high",
+        "files": 1,
+        "archive_bytes": 510,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "max",
+        "files": 1,
+        "archive_bytes": 323,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "pixel",
+        "files": 1,
+        "archive_bytes": 354,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "visual",
+        "files": 1,
+        "archive_bytes": 327,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-zero",
+        "files": 1,
+        "archive_bytes": 240,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-full",
+        "files": 1,
+        "archive_bytes": 296,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      }
+    ],
+    "constructed_legacy_containers": [
+      "MILC1",
+      "MILC2"
+    ],
+    "clean_rejections": 8,
+    "previous_sha256": "99cabc464aa3d63c1554c4583b9e5370c33596ec19a53cec467a91941c89eafd",
+    "current_sha256": "405906c3184d81cabbc1d853ac213a17d5569e9e9ad398fe701ff4a8eefba19b"
+  },
+  "blocks": {
+    "dataset": "blocks",
+    "archive_sha256": "724d9b1fb35154aab75a40d99c48d7532d4e05c04fc3fdd1b04971577345ba17",
+    "files": 55,
+    "manifest_sha256": "e87a888361caba5f583a27c59ea80fcd8a0c55a92421cb57b7347deac4a84f8a",
+    "source_bytes": 2157132,
+    "byte_equal": true,
+    "executable_sha256": "405906c3184d81cabbc1d853ac213a17d5569e9e9ad398fe701ff4a8eefba19b",
+    "choices": [
+      "极限择优，跨图共享 721828 B，原候选 722087 B",
+      "极限择优，跨图共享 717953 B，原候选 718273 B"
+    ],
+    "archive_bytes": 2150522,
+    "rejected": [
+      "changed",
+      "truncated"
+    ]
+  },
+  "older_reader_rejected_detail_tag": true,
+  "pilot": [
+    {
+      "binary_sha256": "b55b5eedd94e5ef20f5f67acbbe83b64e16e2d6b1fb8844c89a9b64db34041c3",
+      "groups": [
+        {
+          "dataset": "subset",
+          "archive_bytes": 419974,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "binary_sha256": "b55b5eedd94e5ef20f5f67acbbe83b64e16e2d6b1fb8844c89a9b64db34041c3",
+      "groups": [
+        {
+          "dataset": "kodak",
+          "archive_bytes": 2523541,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "binary_sha256": "11289afd944908db686d8b60944513beb7ecf0bc4d7f996c4d23036ec6a8bb6f",
+      "groups": [
+        {
+          "dataset": "subset",
+          "archive_bytes": 411851,
+          "verified": true
+        },
+        {
+          "dataset": "kodak",
+          "archive_bytes": 2482318,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "photos": {
+    "suite": "Kodak Lossless True Color Image Suite",
+    "source": "https://r0k.us/graphics/kodak/",
+    "development": [
+      "01",
+      "05",
+      "08",
+      "13",
+      "18",
+      "24"
+    ],
+    "held_out": "remaining 18 files of the same suite. Different archives for each group."
+  }
+}

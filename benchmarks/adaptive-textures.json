@@ -1,0 +1,2029 @@
+{
+  "date": "2026-12-22",
+  "cpu": "Intel Core i5-14600K",
+  "build": "Windows x64 release native-codecs static CRT",
+  "old_cli": "58bb89cf40eec9c189a60050ea0491f057312fba3d4687bb880cb3b21b74ccc0",
+  "new_cli": "9811ea01da942b0cdd7ac835fbaac2448085e5f20cd1d91444c9b1de81865d01",
+  "source_hashes": {
+    "src/container/textures.rs": "5ecb141739974d03a38d030b80e07f7238af1915ad79c6f421eb9f739131acf7",
+    "src/container/textures/rgb.rs": "f1a9afb8f963755446f6b3e4e7ded90bd1abdb3ff08539caf51dac7ca28e30f6",
+    "src/container/textures/refine.rs": "74880f33b5e51185069c833da3eb5466a4e2b8448d14b6f891ee788d9ca3991a",
+    "src/container/textures/masks.rs": "86691b7327e45ed1de4198464d76071ceffbfc6df37a14dac481f345110a8b89",
+    "src/container/search.rs": "e1c573c5a60e11186d5fc760604ab346dc6a337a6885703b02c2913eab1b3e8c",
+    "src/container.rs": "fd29bf3e064efe5e5391a94f8efbd9b262bcff073bc62d09290519c1377c3974",
+    "src/container/stream.rs": "9572c9f83df80099fdb5570cc5583b78bb33bc32652e634a0d6ca986cbe5f606",
+    "src/ac.rs": "9d14b681a095b4824474b38b1423bb806b8f344738e52bc38e484a2d0f5ef78c",
+    "src/job.rs": "91303d2fcf39d25cc2a1ab29e432c6243341ce6a069e9c1de822e8f316c55f99",
+    "src/bin/gui.rs": "46211c8194725a460bd91170430f10e1be5b9fbb58e5212cd04e918f0cf580cb",
+    "src/bin/cli.rs": "7659c50cf0e995ee8a6d5390cb690113731f682b0cde3204838a5b5a909da0b8",
+    "Cargo.lock": "ba1a7dd46275b06872d5fcd5b2d337ceb3f9c6cd898206d46b919c5ba714c84d",
+    "benchmarks/local_rate.py": "f1f74ce0e8622ad917f20a931c01a301b47e6f0bd5fc6c112d52a850abf10d0b",
+    "src/lossy.rs": "aee9d7fb0fbea97294e91c8d15d9432199bfb688f717325bac9f043dd0b36c3f",
+    "src/lossy/local.rs": "ac89270b79792c601d896e8f7e93b7cc36debc983b9cac0063158211959a4c04",
+    "src/lossy/alpha.rs": "671c9bda79d098ebb31517de2bb3057f314aa6abd13aa8fa51d5f0e75467fbc9"
+  },
+  "settings": {
+    "args": [
+      "--level",
+      "lossy",
+      "--quality",
+      "80",
+      "--threads",
+      "2",
+      "--memory-mib",
+      "4096",
+      "--no-resume",
+      "--local-quality",
+      "--rgb-textures"
+    ],
+    "time": "seconds, wall clock including startup and compression verification; decode includes PNG writes. Peak process working sets in bytes on Windows. Per group medians. First round separately then interleaved reversed pairs. SSIMULACRA2 scores are from prior independent measurements of SHA-identical inputs and outputs.",
+    "ablation": "Rust replay of frozen VP8L colour frames only, after subset selection including retained frame bytes. Raw parsing and search timed without WebP, masks or PNG. Exhaustive disables only prefix pruning. no_palette disables rank model, palette_only_8 omits 4x4 references and split flags.",
+    "files": "CSV contains overlapping configurations; filter main_set=1 for 6355. The complete OpenMoji repeat is excluded from totals and CSV."
+  },
+  "tests": {
+    "native": {
+      "passed": 226,
+      "failed": 0,
+      "ignored": 4
+    },
+    "default": {
+      "passed": 223,
+      "failed": 0,
+      "ignored": 4
+    }
+  },
+  "totals": {
+    "main": {
+      "ids": [
+        0,
+        14,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "images": 6355,
+      "source_bytes": 31515662,
+      "saved": 562993,
+      "alpha_equal_to_source": 6355,
+      "rgba_equal_to_source": 2336,
+      "visible_equal_to_source": 5410,
+      "file_equal_to_source": 0,
+      "old": {
+        "size": 6281907,
+        "enc": 226.79343,
+        "dec": 6.83762,
+        "highest_group_median_peak": 185573376,
+        "highest_group_median_dpeak": 71688192,
+        "highest_observed_peak": 185581568
+      },
+      "new": {
+        "size": 5718914,
+        "enc": 171.72116,
+        "dec": 6.72606,
+        "highest_group_median_peak": 142917632,
+        "highest_group_median_dpeak": 41648128,
+        "highest_observed_peak": 143306752
+      },
+      "size_reduction_pct": 8.96213522422411,
+      "enc_reduction_pct": 24.28300943285703,
+      "dec_reduction_pct": 1.6315618592434245,
+      "highest_group_median_peak_reduction_pct": 22.985917979958504,
+      "highest_group_median_dpeak_reduction_pct": 41.90378242486573
+    },
+    "strict": {
+      "ids": [
+        10,
+        11,
+        12
+      ],
+      "images": 1418,
+      "source_bytes": 1857053,
+      "saved": 174714,
+      "alpha_equal_to_source": 1418,
+      "rgba_equal_to_source": 509,
+      "visible_equal_to_source": 1228,
+      "file_equal_to_source": 0,
+      "old": {
+        "size": 1142610,
+        "enc": 62.45718,
+        "dec": 0.90866,
+        "highest_group_median_peak": 37523456,
+        "highest_group_median_dpeak": 16965632,
+        "highest_observed_peak": 37535744
+      },
+      "new": {
+        "size": 967896,
+        "enc": 34.47246,
+        "dec": 0.93688,
+        "highest_group_median_peak": 21118976,
+        "highest_group_median_dpeak": 11804672,
+        "highest_observed_peak": 21172224
+      },
+      "size_reduction_pct": 15.290781631527818,
+      "enc_reduction_pct": 44.80624965776553,
+      "dec_reduction_pct": -3.1056720885699773,
+      "highest_group_median_peak_reduction_pct": 43.71793472328348,
+      "highest_group_median_dpeak_reduction_pct": 30.42008691453404
+    }
+  },
+  "groups": [
+    {
+      "group": "units",
+      "images": 394,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 484561,
+      "source_manifest_sha256": "5a6510e790f60e5d51c68dc4e545403a849209b695e190089b726bdd5c69ab2d",
+      "decoded_manifest_sha256": "0c381b55ee81ad380ab544c82bb84e43580ff289c4b58f2b20bb434fd86a9cd9",
+      "alpha_equal_to_source": 394,
+      "rgba_equal_to_source": 356,
+      "visible_equal_to_source": 362,
+      "file_equal_to_source": 0,
+      "id": 0,
+      "repeats": 3,
+      "old": {
+        "size": 191770,
+        "archive_sha256": "1fc5f63a059302092ac1e35d322f00ecfcd0f0130782d4ebca738763bdcc2a0d",
+        "details": [
+          "RGBD 356 张，匹配 2741 块，稀疏 1776 块，修正 8747 像素，预测/精确/稀疏 219613/170350/139675 B，选择 2",
+          "RGBD 完整纹理段 318867 → 189552 B，净节省 129315 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944096.1985645,
+            "enc": 6.55971,
+            "dec": 0.23437,
+            "peak": 30519296,
+            "dpeak": 16523264
+          },
+          {
+            "run": 2,
+            "start": 1797945986.5652134,
+            "enc": 5.62569,
+            "dec": 0.24099,
+            "peak": 30560256,
+            "dpeak": 16424960
+          },
+          {
+            "run": 3,
+            "start": 1797946296.702484,
+            "enc": 5.26455,
+            "dec": 0.2258,
+            "peak": 29990912,
+            "dpeak": 16531456
+          }
+        ],
+        "enc": 5.62569,
+        "dec": 0.23437,
+        "peak": 30519296,
+        "dpeak": 16523264
+      },
+      "new": {
+        "size": 152278,
+        "archive_sha256": "17bf3aae832aad52225a9e01c6cfe9f995e118206ce6e37460efa3b5281613e9",
+        "details": [
+          "RGBD 356 张，索引 356，匹配 2741 块，稀疏 1776 块，修正 8747 像素，细分 1896 块，小块命中 3216，非对齐 2443，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/100183 B，选择 3",
+          "RGBD 完整纹理段 318867 → 150060 B，净节省 168807 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945649.237361,
+            "enc": 4.9172,
+            "dec": 0.23574,
+            "peak": 17039360,
+            "dpeak": 10489856
+          },
+          {
+            "run": 2,
+            "start": 1797945992.8238652,
+            "enc": 4.53192,
+            "dec": 0.24514,
+            "peak": 16961536,
+            "dpeak": 10469376
+          },
+          {
+            "run": 3,
+            "start": 1797946291.9807763,
+            "enc": 4.18928,
+            "dec": 0.23364,
+            "peak": 16646144,
+            "dpeak": 10412032
+          }
+        ],
+        "enc": 4.53192,
+        "dec": 0.23574,
+        "peak": 16961536,
+        "dpeak": 10469376
+      },
+      "saved": 39492,
+      "percent_saved": 20.59341920008343,
+      "encode_time_reduction_pct": 19.442415063752172
+    },
+    {
+      "group": "emoji512",
+      "images": 512,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 465772,
+      "source_manifest_sha256": "95d38492b7d892a2516aee4897fc0bc9ab48c8429e707f341570a8cd23bc3dc6",
+      "decoded_manifest_sha256": "c7b653e776c7f2d42c0a27a3d4cf32209cf57d2769fe9d8e4f4fe263240a2f59",
+      "alpha_equal_to_source": 512,
+      "rgba_equal_to_source": 81,
+      "visible_equal_to_source": 491,
+      "file_equal_to_source": 0,
+      "id": 1,
+      "repeats": 3,
+      "old": {
+        "size": 369466,
+        "archive_sha256": "952cc13dfb6542c62d8c343f5193a6f2a33cccf3312889280430680c91de93c4",
+        "details": [
+          "RGBD 490 张，匹配 795 块，稀疏 1072 块，修正 5131 像素，预测/精确/稀疏 372312/368389/362872 B，选择 2",
+          "RGBD 367 张，匹配 758 块，稀疏 879 块，修正 4020 像素，预测/精确/稀疏 236588/232967/228700 B，选择 2",
+          "RGBD 全选 362872 B / 筛选含保留帧 346632 B",
+          "RGBD 完整纹理段 411140 → 366686 B，净节省 44454 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944361.0033243,
+            "enc": 16.60109,
+            "dec": 0.31945,
+            "peak": 35946496,
+            "dpeak": 16138240
+          },
+          {
+            "run": 2,
+            "start": 1797946009.619168,
+            "enc": 14.02313,
+            "dec": 0.34885,
+            "peak": 35766272,
+            "dpeak": 16080896
+          },
+          {
+            "run": 3,
+            "start": 1797946302.4948974,
+            "enc": 13.19606,
+            "dec": 0.30496,
+            "peak": 35786752,
+            "dpeak": 16027648
+          }
+        ],
+        "enc": 14.02313,
+        "dec": 0.31945,
+        "peak": 35786752,
+        "dpeak": 16080896
+      },
+      "new": {
+        "size": 293826,
+        "archive_sha256": "288d5f5571b198de97b8671ff92b4c8df5af88ec935478b0f7caf9da16e534b7",
+        "details": [
+          "RGBD 490 张，索引 490，匹配 795 块，稀疏 1072 块，修正 5131 像素，细分 459 块，小块命中 522，非对齐 61，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/270992 B，选择 3",
+          "RGBD 完整纹理段 411140 → 291046 B，净节省 120094 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945834.3303514,
+            "enc": 10.36848,
+            "dec": 0.3254,
+            "peak": 16527360,
+            "dpeak": 11030528
+          },
+          {
+            "run": 2,
+            "start": 1797945998.0120506,
+            "enc": 10.78497,
+            "dec": 0.35486,
+            "peak": 17145856,
+            "dpeak": 11014144
+          },
+          {
+            "run": 3,
+            "start": 1797946316.422113,
+            "enc": 10.11656,
+            "dec": 0.33787,
+            "peak": 17240064,
+            "dpeak": 11149312
+          }
+        ],
+        "enc": 10.36848,
+        "dec": 0.33787,
+        "peak": 17145856,
+        "dpeak": 11030528
+      },
+      "saved": 75640,
+      "percent_saved": 20.472790459744605,
+      "encode_time_reduction_pct": 26.061585394986707
+    },
+    {
+      "group": "open512",
+      "images": 512,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 906720,
+      "source_manifest_sha256": "8436130c428dc95fff4101a5fe24557a486598ad2e493eb95820abb1c6cdadee",
+      "decoded_manifest_sha256": "e28a58e0d3f47aaba7e7df14ae9dd37a723ad6a3e499d88b3339325084970e99",
+      "alpha_equal_to_source": 512,
+      "rgba_equal_to_source": 3,
+      "visible_equal_to_source": 71,
+      "file_equal_to_source": 0,
+      "id": 2,
+      "repeats": 3,
+      "old": {
+        "size": 555775,
+        "archive_sha256": "090bb6cd43bc54611cdad74088b583eb5b4893ebc97c57e35805cca3bb62f205",
+        "details": [
+          "RGBD 71 张，匹配 310 块，稀疏 73 块，修正 326 像素，预测/精确/稀疏 46022/45791/45744 B，选择 2",
+          "RGBD 48 张，匹配 271 块，稀疏 62 块，修正 233 像素，预测/精确/稀疏 8912/8941/9015 B，选择 0",
+          "RGBD 全选 45744 B / 筛选含保留帧 38088 B",
+          "RGBD 完整纹理段 556037 → 552795 B，净节省 3242 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944229.0443504,
+            "enc": 16.28875,
+            "dec": 0.34448,
+            "peak": 23547904,
+            "dpeak": 11780096
+          },
+          {
+            "run": 2,
+            "start": 1797946024.4859858,
+            "enc": 14.78096,
+            "dec": 0.34545,
+            "peak": 24219648,
+            "dpeak": 11980800
+          },
+          {
+            "run": 3,
+            "start": 1797946341.1670563,
+            "enc": 14.06703,
+            "dec": 0.32966,
+            "peak": 23711744,
+            "dpeak": 11931648
+          }
+        ],
+        "enc": 14.78096,
+        "dec": 0.34448,
+        "peak": 23711744,
+        "dpeak": 11931648
+      },
+      "new": {
+        "size": 554341,
+        "archive_sha256": "72353db8022583be9355c5f7174bd230f11eef22575a732bcb36a94eb2c1f000",
+        "details": [
+          "RGBD 71 张，索引 71，匹配 310 块，稀疏 73 块，修正 326 像素，细分 55 块，小块命中 69，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/36726 B，选择 3",
+          "RGBD 59 张，索引 59，匹配 292 块，稀疏 64 块，修正 230 像素，细分 39 块，小块命中 49，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/24598 B，选择 3",
+          "RGBD 全选 36726 B / 筛选含保留帧 36654 B",
+          "RGBD 完整纹理段 556037 → 551361 B，净节省 4676 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945731.7340853,
+            "enc": 13.23465,
+            "dec": 0.35986,
+            "peak": 23605248,
+            "dpeak": 11276288
+          },
+          {
+            "run": 2,
+            "start": 1797946040.113445,
+            "enc": 13.75098,
+            "dec": 0.36144,
+            "peak": 23306240,
+            "dpeak": 11337728
+          },
+          {
+            "run": 3,
+            "start": 1797946327.262033,
+            "enc": 13.11898,
+            "dec": 0.34012,
+            "peak": 24047616,
+            "dpeak": 11513856
+          }
+        ],
+        "enc": 13.23465,
+        "dec": 0.35986,
+        "peak": 23605248,
+        "dpeak": 11337728
+      },
+      "saved": 1434,
+      "percent_saved": 0.2580180828572714,
+      "encode_time_reduction_pct": 10.461499117783957
+    },
+    {
+      "group": "game",
+      "images": 447,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 159436,
+      "source_manifest_sha256": "cdb63b2cf93bb591bdbedb0cf8a4e7fb21a4eb1fb9ed8208aeadde39d38673d6",
+      "decoded_manifest_sha256": "5ef1fecaf41337ae11aab38dbc6891dd022a9984242bcd06a8efce784174fe9a",
+      "alpha_equal_to_source": 447,
+      "rgba_equal_to_source": 447,
+      "visible_equal_to_source": 447,
+      "file_equal_to_source": 0,
+      "id": 3,
+      "repeats": 3,
+      "old": {
+        "size": 79491,
+        "archive_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+        "details": [
+          "RGBD 447 张，匹配 179 块，稀疏 242 块，修正 1398 像素，预测/精确/稀疏 125283/122101/117500 B，选择 2",
+          "RGBD 完整纹理段 75551 → 122898 B，净节省 0 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944246.14719,
+            "enc": 3.39846,
+            "dec": 0.66294,
+            "peak": 44957696,
+            "dpeak": 38940672
+          },
+          {
+            "run": 2,
+            "start": 1797946058.0617285,
+            "enc": 3.19226,
+            "dec": 0.55777,
+            "peak": 45006848,
+            "dpeak": 38936576
+          },
+          {
+            "run": 3,
+            "start": 1797946355.9734812,
+            "enc": 2.83319,
+            "dec": 0.52724,
+            "peak": 45096960,
+            "dpeak": 39038976
+          }
+        ],
+        "enc": 3.19226,
+        "dec": 0.55777,
+        "peak": 45006848,
+        "dpeak": 38940672
+      },
+      "new": {
+        "size": 79491,
+        "archive_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+        "details": [
+          "RGBD 已有纹理段更小，提前停止 4 项试压"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945745.7753384,
+            "enc": 2.49588,
+            "dec": 0.53878,
+            "peak": 44896256,
+            "dpeak": 38961152
+          },
+          {
+            "run": 2,
+            "start": 1797946054.6799276,
+            "enc": 2.53891,
+            "dec": 0.52452,
+            "peak": 43868160,
+            "dpeak": 39006208
+          },
+          {
+            "run": 3,
+            "start": 1797946359.6511714,
+            "enc": 2.3573,
+            "dec": 0.51903,
+            "peak": 44232704,
+            "dpeak": 39006208
+          }
+        ],
+        "enc": 2.49588,
+        "dec": 0.52452,
+        "peak": 44232704,
+        "dpeak": 39006208
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 21.814639158464534
+    },
+    {
+      "group": "silk",
+      "images": 1001,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 1046786,
+      "source_manifest_sha256": "b185a6aba5e21599edf2334f8b42ea77df933415b3ef40fdbbea4f0257908313",
+      "decoded_manifest_sha256": "dded1abd4e4e4d95fadde1ec26b7d159e6397d4218091bd44ddd6385c6532f63",
+      "alpha_equal_to_source": 1001,
+      "rgba_equal_to_source": 1001,
+      "visible_equal_to_source": 1001,
+      "file_equal_to_source": 0,
+      "id": 4,
+      "repeats": 3,
+      "old": {
+        "size": 160046,
+        "archive_sha256": "1edab914e10981fb538ae7ee29f93ba22089a620b2b1638544799147b8b96145",
+        "details": [
+          "RGBD 1001 张，匹配 1280 块，稀疏 1900 块，修正 13187 像素，预测/精确/稀疏 332330/304108/254387 B，选择 2",
+          "RGBD 完整纹理段 153130 → 266433 B，净节省 0 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944250.6719463,
+            "enc": 26.12028,
+            "dec": 1.29836,
+            "peak": 47861760,
+            "dpeak": 41668608
+          },
+          {
+            "run": 2,
+            "start": 1797946062.128189,
+            "enc": 27.54934,
+            "dec": 1.08459,
+            "peak": 47800320,
+            "dpeak": 41668608
+          },
+          {
+            "run": 3,
+            "start": 1797946377.8106368,
+            "enc": 23.89458,
+            "dec": 1.06865,
+            "peak": 47583232,
+            "dpeak": 41656320
+          }
+        ],
+        "enc": 26.12028,
+        "dec": 1.08459,
+        "peak": 47800320,
+        "dpeak": 41668608
+      },
+      "new": {
+        "size": 160046,
+        "archive_sha256": "1edab914e10981fb538ae7ee29f93ba22089a620b2b1638544799147b8b96145",
+        "details": [
+          "RGBD 已有纹理段更小，提前停止 4 项试压"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945749.2064476,
+            "enc": 14.89443,
+            "dec": 1.0664,
+            "peak": 48136192,
+            "dpeak": 41648128
+          },
+          {
+            "run": 2,
+            "start": 1797946091.6886177,
+            "enc": 15.00255,
+            "dec": 1.10198,
+            "peak": 48017408,
+            "dpeak": 41648128
+          },
+          {
+            "run": 3,
+            "start": 1797946362.8300636,
+            "enc": 12.90193,
+            "dec": 1.24637,
+            "peak": 47833088,
+            "dpeak": 41648128
+          }
+        ],
+        "enc": 14.89443,
+        "dec": 1.10198,
+        "peak": 48017408,
+        "dpeak": 41648128
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 42.977525508914916
+    },
+    {
+      "group": "icons",
+      "images": 283,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 8589529,
+      "source_manifest_sha256": "ea1458dc70ca603d0abcd4f80985ed7aae430eb0179a617a76cd70ee7d18f4c8",
+      "decoded_manifest_sha256": "d5d7a45e7677008beccdb7c5dfab3faa67cd780b2a96b1f92955d4792f797aba",
+      "alpha_equal_to_source": 283,
+      "rgba_equal_to_source": 1,
+      "visible_equal_to_source": 3,
+      "file_equal_to_source": 0,
+      "id": 5,
+      "repeats": 3,
+      "old": {
+        "size": 1327305,
+        "archive_sha256": "06d345565dd329f251a1cc8989e59241326f862d02f918224a54bde5b497b5be",
+        "details": [
+          "RGBD 3 张，匹配 0 块，稀疏 0 块，修正 0 像素，预测/精确/稀疏 66639/0/0 B，选择 0",
+          "RGBD 2 张，匹配 0 块，稀疏 0 块，修正 0 像素，预测/精确/稀疏 40916/0/0 B，选择 0",
+          "RGBD 全选 66639 B / 筛选含保留帧 66090 B",
+          "RGBD 完整纹理段 1324385 → 1324349 B，净节省 36 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944279.3634317,
+            "enc": 60.38341,
+            "dec": 1.05751,
+            "peak": 31240192,
+            "dpeak": 16334848
+          },
+          {
+            "run": 2,
+            "start": 1797946638.583455,
+            "enc": 53.30279,
+            "dec": 0.84413,
+            "peak": 31707136,
+            "dpeak": 16388096
+          },
+          {
+            "run": 3,
+            "start": 1797946724.8389482,
+            "enc": 61.03173,
+            "dec": 0.85386,
+            "peak": 32104448,
+            "dpeak": 16384000
+          }
+        ],
+        "enc": 60.38341,
+        "dec": 0.85386,
+        "peak": 31707136,
+        "dpeak": 16384000
+      },
+      "new": {
+        "size": 1327305,
+        "archive_sha256": "06d345565dd329f251a1cc8989e59241326f862d02f918224a54bde5b497b5be",
+        "details": [
+          "RGBD 3 张，索引 0，匹配 0 块，稀疏 0 块，修正 0 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 0 项，预测/精确/稀疏/自适应 66639/0/0/0 B，选择 0",
+          "RGBD 2 张，索引 0，匹配 0 块，稀疏 0 块，修正 0 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 0 项，预测/精确/稀疏/自适应 40916/0/0/0 B，选择 0",
+          "RGBD 全选 66639 B / 筛选含保留帧 66090 B",
+          "RGBD 完整纹理段 1324385 → 1324349 B，净节省 36 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945766.1411803,
+            "enc": 51.26994,
+            "dec": 0.83864,
+            "peak": 30097408,
+            "dpeak": 16359424
+          },
+          {
+            "run": 2,
+            "start": 1797946588.6152172,
+            "enc": 48.84011,
+            "dec": 0.86601,
+            "peak": 31440896,
+            "dpeak": 16322560
+          },
+          {
+            "run": 3,
+            "start": 1797946786.9953883,
+            "enc": 50.26913,
+            "dec": 0.85488,
+            "peak": 32227328,
+            "dpeak": 16396288
+          }
+        ],
+        "enc": 50.26913,
+        "dec": 0.85488,
+        "peak": 31440896,
+        "dpeak": 16359424
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 16.75009741914212
+    },
+    {
+      "group": "kodak",
+      "images": 6,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 4620637,
+      "source_manifest_sha256": "f8edf530e2a328fe6dd355c38ffe81fe8b7905c5381c10ed5dd39b310b5c2f6b",
+      "decoded_manifest_sha256": "078ea1a9cb8517913a6f3976e88150e81c7afe4e5b87d1e899cf15bd93829261",
+      "alpha_equal_to_source": 6,
+      "rgba_equal_to_source": 0,
+      "visible_equal_to_source": 0,
+      "file_equal_to_source": 0,
+      "id": 6,
+      "repeats": 3,
+      "old": {
+        "size": 552958,
+        "archive_sha256": "a0ec9fdea00f8d4bbf96f0f8eece77a2cb3673a1f6db947cf1b74c03ef70ef62",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944341.204532,
+            "enc": 3.75594,
+            "dec": 0.31174,
+            "peak": 123650048,
+            "dpeak": 15740928
+          },
+          {
+            "run": 2,
+            "start": 1797946692.98366,
+            "enc": 2.95225,
+            "dec": 0.26486,
+            "peak": 141172736,
+            "dpeak": 15446016
+          },
+          {
+            "run": 3,
+            "start": 1797946841.6194131,
+            "enc": 2.92055,
+            "dec": 0.26835,
+            "peak": 141684736,
+            "dpeak": 15466496
+          }
+        ],
+        "enc": 2.95225,
+        "dec": 0.26835,
+        "peak": 141172736,
+        "dpeak": 15466496
+      },
+      "new": {
+        "size": 552958,
+        "archive_sha256": "a0ec9fdea00f8d4bbf96f0f8eece77a2cb3673a1f6db947cf1b74c03ef70ef62",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945818.5183709,
+            "enc": 2.82929,
+            "dec": 0.26339,
+            "peak": 141201408,
+            "dpeak": 15486976
+          },
+          {
+            "run": 2,
+            "start": 1797946696.2290008,
+            "enc": 2.90979,
+            "dec": 0.25921,
+            "peak": 142917632,
+            "dpeak": 15917056
+          },
+          {
+            "run": 3,
+            "start": 1797946838.3886223,
+            "enc": 2.93433,
+            "dec": 0.26256,
+            "peak": 143306752,
+            "dpeak": 15859712
+          }
+        ],
+        "enc": 2.90979,
+        "dec": 0.26256,
+        "peak": 142917632,
+        "dpeak": 15859712
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 1.4382250825641374
+    },
+    {
+      "group": "heldout",
+      "images": 18,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 10773668,
+      "source_manifest_sha256": "dd665adde42dab2a6c45266e79fdf3d6e8028b09859f85dd49f3786ae4c8284f",
+      "decoded_manifest_sha256": "8b68933452d057e998387900b285259bcb9480065b83f69b5bfe2f3d3a962987",
+      "alpha_equal_to_source": 18,
+      "rgba_equal_to_source": 0,
+      "visible_equal_to_source": 0,
+      "file_equal_to_source": 0,
+      "id": 7,
+      "repeats": 3,
+      "old": {
+        "size": 822976,
+        "archive_sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944345.3047073,
+            "enc": 12.14336,
+            "dec": 1.41546,
+            "peak": 133509120,
+            "dpeak": 15106048
+          },
+          {
+            "run": 2,
+            "start": 1797946710.5408247,
+            "enc": 9.89151,
+            "dec": 1.21962,
+            "peak": 141578240,
+            "dpeak": 15130624
+          },
+          {
+            "run": 3,
+            "start": 1797946844.837773,
+            "enc": 9.94737,
+            "dec": 1.21672,
+            "peak": 133320704,
+            "dpeak": 15093760
+          }
+        ],
+        "enc": 9.94737,
+        "dec": 1.21962,
+        "peak": 133509120,
+        "dpeak": 15106048
+      },
+      "new": {
+        "size": 822976,
+        "archive_sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945821.6385183,
+            "enc": 9.8376,
+            "dec": 1.23375,
+            "peak": 142635008,
+            "dpeak": 15151104
+          },
+          {
+            "run": 2,
+            "start": 1797946699.424852,
+            "enc": 9.8687,
+            "dec": 1.21242,
+            "peak": 141713408,
+            "dpeak": 15142912
+          },
+          {
+            "run": 3,
+            "start": 1797946856.0408525,
+            "enc": 9.99829,
+            "dec": 1.22456,
+            "peak": 141774848,
+            "dpeak": 15183872
+          }
+        ],
+        "enc": 9.8687,
+        "dec": 1.22456,
+        "peak": 141774848,
+        "dpeak": 15151104
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 0.7908623083287214
+    },
+    {
+      "group": "skimage",
+      "images": 3,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 1498773,
+      "source_manifest_sha256": "fce4a9a9a105812b6fd3206760950704b6c8795d058f2fbc9e915796639248ae",
+      "decoded_manifest_sha256": "04887704335d6df2f495e64c6956f18748a276e68c4762fbb165cf38c1bc65d6",
+      "alpha_equal_to_source": 3,
+      "rgba_equal_to_source": 0,
+      "visible_equal_to_source": 0,
+      "file_equal_to_source": 0,
+      "id": 8,
+      "repeats": 3,
+      "old": {
+        "size": 101348,
+        "archive_sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944358.9175956,
+            "enc": 1.45972,
+            "dec": 0.18657,
+            "peak": 57724928,
+            "dpeak": 11124736
+          },
+          {
+            "run": 2,
+            "start": 1797946721.6866112,
+            "enc": 1.1112,
+            "dec": 0.11905,
+            "peak": 57352192,
+            "dpeak": 11227136
+          },
+          {
+            "run": 3,
+            "start": 1797946868.5557942,
+            "enc": 1.10774,
+            "dec": 0.12066,
+            "peak": 57810944,
+            "dpeak": 11198464
+          }
+        ],
+        "enc": 1.1112,
+        "dec": 0.12066,
+        "peak": 57724928,
+        "dpeak": 11198464
+      },
+      "new": {
+        "size": 101348,
+        "archive_sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945832.7464886,
+            "enc": 1.11775,
+            "dec": 0.12096,
+            "peak": 57237504,
+            "dpeak": 11321344
+          },
+          {
+            "run": 2,
+            "start": 1797946722.9432802,
+            "enc": 1.1033,
+            "dec": 0.12097,
+            "peak": 57368576,
+            "dpeak": 11223040
+          },
+          {
+            "run": 3,
+            "start": 1797946867.3044477,
+            "enc": 1.10312,
+            "dec": 0.12251,
+            "peak": 57511936,
+            "dpeak": 11214848
+          }
+        ],
+        "enc": 1.1033,
+        "dec": 0.12097,
+        "peak": 57368576,
+        "dpeak": 11223040
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 0.7109431245500342
+    },
+    {
+      "group": "text",
+      "images": 2,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 90383,
+      "source_manifest_sha256": "9925c50ea63e52026dc8adba1ec3068fd7ec6d7eb7d2a39394183f0bfdd15de7",
+      "decoded_manifest_sha256": "e16b6f558b8216441c2b474c6c50dc23f79bf58bd153079a313de9e71871548d",
+      "alpha_equal_to_source": 2,
+      "rgba_equal_to_source": 0,
+      "visible_equal_to_source": 0,
+      "file_equal_to_source": 0,
+      "id": 9,
+      "repeats": 3,
+      "old": {
+        "size": 23260,
+        "archive_sha256": "a60d655fa644a2b3eeb19caf1c36fb532761247cdabf115430f3aa39f167f945",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944360.5887823,
+            "enc": 0.32215,
+            "dec": 0.05611,
+            "peak": 22163456,
+            "dpeak": 7917568
+          },
+          {
+            "run": 2,
+            "start": 1797946724.5131857,
+            "enc": 0.25308,
+            "dec": 0.0459,
+            "peak": 22552576,
+            "dpeak": 7913472
+          },
+          {
+            "run": 3,
+            "start": 1797946869.8125477,
+            "enc": 0.24731,
+            "dec": 0.04649,
+            "peak": 22487040,
+            "dpeak": 7921664
+          }
+        ],
+        "enc": 0.25308,
+        "dec": 0.04649,
+        "peak": 22487040,
+        "dpeak": 7917568
+      },
+      "new": {
+        "size": 23260,
+        "archive_sha256": "a60d655fa644a2b3eeb19caf1c36fb532761247cdabf115430f3aa39f167f945",
+        "details": [],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945834.0085108,
+            "enc": 0.25145,
+            "dec": 0.0476,
+            "peak": 22601728,
+            "dpeak": 7933952
+          },
+          {
+            "run": 2,
+            "start": 1797946724.1950731,
+            "enc": 0.24857,
+            "dec": 0.0448,
+            "peak": 22552576,
+            "dpeak": 7933952
+          },
+          {
+            "run": 3,
+            "start": 1797946870.1314983,
+            "enc": 0.25129,
+            "dec": 0.04916,
+            "peak": 22769664,
+            "dpeak": 7929856
+          }
+        ],
+        "enc": 0.25129,
+        "dec": 0.0476,
+        "peak": 22601728,
+        "dpeak": 7933952
+      },
+      "saved": 0,
+      "percent_saved": 0.0,
+      "encode_time_reduction_pct": 0.7072862336020336
+    },
+    {
+      "group": "units",
+      "images": 394,
+      "min_s2": 85,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 484561,
+      "source_manifest_sha256": "5a6510e790f60e5d51c68dc4e545403a849209b695e190089b726bdd5c69ab2d",
+      "decoded_manifest_sha256": "c666f33ad800933aa4831bd516a723c1ba11a4c3daa73958687cb5a1560fc79f",
+      "alpha_equal_to_source": 394,
+      "rgba_equal_to_source": 387,
+      "visible_equal_to_source": 394,
+      "file_equal_to_source": 0,
+      "id": 10,
+      "repeats": 3,
+      "external_file_s2": {
+        "images": 394,
+        "min": 100.0,
+        "mean": 100.0,
+        "below_85": 0
+      },
+      "old": {
+        "size": 159070,
+        "archive_sha256": "53a4131697338fbddb2f671bfa741a973e5b5ba60ae4563e3f497b2be8e52f44",
+        "details": [
+          "RGBD 388 张，匹配 3007 块，稀疏 1984 块，修正 9838 像素，预测/精确/稀疏 239169/185827/151789 B，选择 2",
+          "RGBD 完整纹理段 298699 → 156852 B，净节省 141847 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944378.4177015,
+            "enc": 9.89291,
+            "dec": 0.24167,
+            "peak": 32915456,
+            "dpeak": 16936960
+          },
+          {
+            "run": 2,
+            "start": 1797947510.6234758,
+            "enc": 9.92035,
+            "dec": 0.23886,
+            "peak": 33665024,
+            "dpeak": 16965632
+          },
+          {
+            "run": 3,
+            "start": 1797947613.814633,
+            "enc": 10.06136,
+            "dec": 0.22407,
+            "peak": 32845824,
+            "dpeak": 16982016
+          }
+        ],
+        "enc": 9.92035,
+        "dec": 0.23886,
+        "peak": 32915456,
+        "dpeak": 16965632
+      },
+      "new": {
+        "size": 116321,
+        "archive_sha256": "3ff32e192242861a5c8b43be22d2bc6ddd9553aef6ec50e411a752606a06317a",
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 2110 块，小块命中 3555，非对齐 2702，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/109040 B，选择 3",
+          "RGBD 完整纹理段 298699 → 114103 B，净节省 184596 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945845.4468112,
+            "enc": 5.28971,
+            "dec": 0.23943,
+            "peak": 18395136,
+            "dpeak": 10358784
+          },
+          {
+            "run": 2,
+            "start": 1797947521.1109352,
+            "enc": 5.23628,
+            "dec": 0.23787,
+            "peak": 19988480,
+            "dpeak": 10326016
+          },
+          {
+            "run": 3,
+            "start": 1797947608.0508401,
+            "enc": 5.23975,
+            "dec": 0.22813,
+            "peak": 18026496,
+            "dpeak": 10391552
+          }
+        ],
+        "enc": 5.23975,
+        "dec": 0.23787,
+        "peak": 18395136,
+        "dpeak": 10358784
+      },
+      "saved": 42749,
+      "percent_saved": 26.874332055070095,
+      "encode_time_reduction_pct": 47.18180306138392
+    },
+    {
+      "group": "emoji512",
+      "images": 512,
+      "min_s2": 85,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 465772,
+      "source_manifest_sha256": "95d38492b7d892a2516aee4897fc0bc9ab48c8429e707f341570a8cd23bc3dc6",
+      "decoded_manifest_sha256": "2c54fa885c376c6eee34f054355ad0c2eb6cb716adecd944a6c5a5c38e1156e0",
+      "alpha_equal_to_source": 512,
+      "rgba_equal_to_source": 85,
+      "visible_equal_to_source": 508,
+      "file_equal_to_source": 0,
+      "id": 11,
+      "repeats": 3,
+      "external_file_s2": {
+        "images": 512,
+        "min": 85.05509655,
+        "mean": 99.88523789015625,
+        "below_85": 0
+      },
+      "old": {
+        "size": 370929,
+        "archive_sha256": "3bb238f352f0420e1cc45111014b70a9160bd52b12cdc8ba91300d455101435e",
+        "details": [
+          "RGBD 508 张，匹配 845 块，稀疏 1094 块，修正 5229 像素，预测/精确/稀疏 385109/380728/375096 B，选择 2",
+          "RGBD 381 张，匹配 815 块，稀疏 893 块，修正 4068 像素，预测/精确/稀疏 245630/241505/237193 B，选择 2",
+          "RGBD 全选 375096 B / 筛选含保留帧 358525 B",
+          "RGBD 完整纹理段 412864 → 368149 B，净节省 44715 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944388.876123,
+            "enc": 27.91486,
+            "dec": 0.39433,
+            "peak": 37281792,
+            "dpeak": 16199680
+          },
+          {
+            "run": 2,
+            "start": 1797947540.9131486,
+            "enc": 24.31248,
+            "dec": 0.30729,
+            "peak": 37535744,
+            "dpeak": 16224256
+          },
+          {
+            "run": 3,
+            "start": 1797947624.3901093,
+            "enc": 24.04647,
+            "dec": 0.31053,
+            "peak": 37523456,
+            "dpeak": 16154624
+          }
+        ],
+        "enc": 24.31248,
+        "dec": 0.31053,
+        "peak": 37523456,
+        "dpeak": 16199680
+      },
+      "new": {
+        "size": 293009,
+        "archive_sha256": "b6017b9a7185a1708a14133b217d12321df695b1ad3ef999cd38e328f2454440",
+        "details": [
+          "RGBD 508 张，索引 508，匹配 845 块，稀疏 1094 块，修正 5229 像素，细分 476 块，小块命中 543，非对齐 62，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/280605 B，选择 3",
+          "RGBD 完整纹理段 412864 → 290229 B，净节省 122635 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945851.322454,
+            "enc": 14.88198,
+            "dec": 0.3927,
+            "peak": 18407424,
+            "dpeak": 11198464
+          },
+          {
+            "run": 2,
+            "start": 1797947526.8829224,
+            "enc": 13.29699,
+            "dec": 0.3347,
+            "peak": 18423808,
+            "dpeak": 10997760
+          },
+          {
+            "run": 3,
+            "start": 1797947649.170792,
+            "enc": 13.37759,
+            "dec": 0.3247,
+            "peak": 17940480,
+            "dpeak": 11251712
+          }
+        ],
+        "enc": 13.37759,
+        "dec": 0.3347,
+        "peak": 18407424,
+        "dpeak": 11198464
+      },
+      "saved": 77920,
+      "percent_saved": 21.006715570904404,
+      "encode_time_reduction_pct": 44.97644830967471
+    },
+    {
+      "group": "open512",
+      "images": 512,
+      "min_s2": 85,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 906720,
+      "source_manifest_sha256": "8436130c428dc95fff4101a5fe24557a486598ad2e493eb95820abb1c6cdadee",
+      "decoded_manifest_sha256": "671e9dee94cbc1fdf615f62732ae0b848a719af458812eb671a384e25d3240d0",
+      "alpha_equal_to_source": 512,
+      "rgba_equal_to_source": 37,
+      "visible_equal_to_source": 326,
+      "file_equal_to_source": 0,
+      "id": 12,
+      "repeats": 3,
+      "external_file_s2": {
+        "images": 512,
+        "min": 85.02704495,
+        "mean": 95.99928639164062,
+        "below_85": 0
+      },
+      "old": {
+        "size": 612611,
+        "archive_sha256": "703eab69d1f86dd2d84c597964e984d637773755e47899f56bd10655492781c3",
+        "details": [
+          "RGBD 323 张，匹配 658 块，稀疏 1009 块，修正 6255 像素，预测/精确/稀疏 424381/422828/408299 B，选择 2",
+          "RGBD 182 张，匹配 456 块，稀疏 766 块，修正 4660 像素，预测/精确/稀疏 195348/194228/182682 B，选择 2",
+          "RGBD 全选 408299 B / 筛选含保留帧 386142 B",
+          "RGBD 完整纹理段 636017 → 609631 B，净节省 26386 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944417.6815262,
+            "enc": 33.68858,
+            "dec": 0.43287,
+            "peak": 30089216,
+            "dpeak": 13246464
+          },
+          {
+            "run": 2,
+            "start": 1797947565.9067736,
+            "enc": 24.95193,
+            "dec": 0.31974,
+            "peak": 29663232,
+            "dpeak": 13565952
+          },
+          {
+            "run": 3,
+            "start": 1797947679.9306593,
+            "enc": 28.22435,
+            "dec": 0.35927,
+            "peak": 29487104,
+            "dpeak": 13438976
+          }
+        ],
+        "enc": 28.22435,
+        "dec": 0.35927,
+        "peak": 29663232,
+        "dpeak": 13438976
+      },
+      "new": {
+        "size": 558566,
+        "archive_sha256": "d1efcf79730dd73545e07fb4d54f0da0f6dc8a9e4070af11a988b02bdcd8fa17",
+        "details": [
+          "RGBD 323 张，索引 323，匹配 658 块，稀疏 1009 块，修正 6255 像素，细分 579 块，小块命中 763，非对齐 71，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/332097 B，选择 3",
+          "RGBD 完整纹理段 636017 → 555586 B，净节省 80431 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945867.112168,
+            "enc": 22.49968,
+            "dec": 0.70442,
+            "peak": 21118976,
+            "dpeak": 11804672
+          },
+          {
+            "run": 2,
+            "start": 1797947591.5520625,
+            "enc": 15.76709,
+            "dec": 0.35446,
+            "peak": 20770816,
+            "dpeak": 11730944
+          },
+          {
+            "run": 3,
+            "start": 1797947663.2681682,
+            "enc": 15.85512,
+            "dec": 0.36431,
+            "peak": 21172224,
+            "dpeak": 11878400
+          }
+        ],
+        "enc": 15.85512,
+        "dec": 0.36431,
+        "peak": 21118976,
+        "dpeak": 11804672
+      },
+      "saved": 54045,
+      "percent_saved": 8.822074693402502,
+      "encode_time_reduction_pct": 43.82467621043532
+    },
+    {
+      "group": "units",
+      "images": 394,
+      "min_s2": 85,
+      "block_mib": 128,
+      "joint_rd": true,
+      "source_bytes": 484561,
+      "source_manifest_sha256": "5a6510e790f60e5d51c68dc4e545403a849209b695e190089b726bdd5c69ab2d",
+      "decoded_manifest_sha256": "c666f33ad800933aa4831bd516a723c1ba11a4c3daa73958687cb5a1560fc79f",
+      "alpha_equal_to_source": 394,
+      "rgba_equal_to_source": 387,
+      "visible_equal_to_source": 394,
+      "file_equal_to_source": 0,
+      "id": 13,
+      "repeats": 1,
+      "old": {
+        "size": 159070,
+        "archive_sha256": "53a4131697338fbddb2f671bfa741a973e5b5ba60ae4563e3f497b2be8e52f44",
+        "details": [
+          "RGBD 388 张，匹配 3007 块，稀疏 1984 块，修正 9838 像素，预测/精确/稀疏 239169/185827/151789 B，选择 2",
+          "RGBD 完整纹理段 298699 → 156852 B，净节省 141847 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944452.450593,
+            "enc": 13.22982,
+            "dec": 0.30484,
+            "peak": 33132544,
+            "dpeak": 16941056
+          }
+        ],
+        "enc": 13.22982,
+        "dec": 0.30484,
+        "peak": 33132544,
+        "dpeak": 16941056
+      },
+      "new": {
+        "size": 116321,
+        "archive_sha256": "3ff32e192242861a5c8b43be22d2bc6ddd9553aef6ec50e411a752606a06317a",
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 2110 块，小块命中 3555，非对齐 2702，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/109040 B，选择 3",
+          "RGBD 完整纹理段 298699 → 114103 B，净节省 184596 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945891.6180484,
+            "enc": 5.84887,
+            "dec": 0.24914,
+            "peak": 18001920,
+            "dpeak": 10375168
+          }
+        ],
+        "enc": 5.84887,
+        "dec": 0.24914,
+        "peak": 18001920,
+        "dpeak": 10375168
+      },
+      "saved": 42749,
+      "percent_saved": 26.874332055070095,
+      "encode_time_reduction_pct": 55.79025262626401
+    },
+    {
+      "group": "all_emoji",
+      "images": 3689,
+      "min_s2": 0,
+      "block_mib": 128,
+      "joint_rd": false,
+      "source_bytes": 3345169,
+      "source_manifest_sha256": "e2f1c1e51b3bc9f8e68a749b6c4d1f573ba855b3603e15ed2a5582d75ad5e24a",
+      "decoded_manifest_sha256": "19e4f3b2bfda1d0085369000288ba8b2c6e98707ce92796a9d22c03d640fd281",
+      "alpha_equal_to_source": 3689,
+      "rgba_equal_to_source": 528,
+      "visible_equal_to_source": 3526,
+      "file_equal_to_source": 0,
+      "id": 14,
+      "repeats": 3,
+      "old": {
+        "size": 2466978,
+        "archive_sha256": "7b98fe9ebc0d8183179ea38b7802d7bc4a013eea471867e8671a3e634042a752",
+        "details": [
+          "RGBD 3506 张，匹配 13229 块，稀疏 19400 块，修正 91637 像素，预测/精确/稀疏 2593324/2513472/2388916 B，选择 2",
+          "RGBD 2826 张，匹配 12621 块，稀疏 17169 块，修正 78497 像素，预测/精确/稀疏 1859857/1784704/1676566 B，选择 2",
+          "RGBD 全选 2388916 B / 筛选含保留帧 2303984 B",
+          "RGBD 完整纹理段 2928968 → 2456214 B，净节省 472754 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944103.39194,
+            "enc": 119.43211,
+            "dec": 2.21473,
+            "peak": 185573376,
+            "dpeak": 71688192
+          },
+          {
+            "run": 2,
+            "start": 1797946188.0501893,
+            "enc": 98.77824,
+            "dec": 1.99946,
+            "peak": 185581568,
+            "dpeak": 71835648
+          },
+          {
+            "run": 3,
+            "start": 1797946403.592724,
+            "enc": 102.42693,
+            "dec": 2.10743,
+            "peak": 184795136,
+            "dpeak": 71618560
+          }
+        ],
+        "enc": 102.42693,
+        "dec": 2.10743,
+        "peak": 185573376,
+        "dpeak": 71688192
+      },
+      "new": {
+        "size": 1944911,
+        "archive_sha256": "8d6b67c5e2abdaabbb9e26153ccff4b7ff7c550bbf2ca0490c519b9e554873fe",
+        "details": [
+          "RGBD 3506 张，索引 3506，匹配 13229 块，稀疏 19400 块，修正 91637 像素，细分 6936 块，小块命中 8157，非对齐 1348，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/1781917 B，选择 3",
+          "RGBD 完整纹理段 2928968 → 1934147 B，净节省 994821 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945654.706803,
+            "enc": 71.78238,
+            "dec": 1.99339,
+            "peak": 43794432,
+            "dpeak": 32624640
+          },
+          {
+            "run": 2,
+            "start": 1797946108.7360947,
+            "enc": 73.79136,
+            "dec": 1.96365,
+            "peak": 44261376,
+            "dpeak": 32509952
+          },
+          {
+            "run": 3,
+            "start": 1797946511.0423572,
+            "enc": 72.16207,
+            "dec": 2.02892,
+            "peak": 44470272,
+            "dpeak": 32595968
+          }
+        ],
+        "enc": 72.16207,
+        "dec": 1.99339,
+        "peak": 44261376,
+        "dpeak": 32595968
+      },
+      "saved": 522067,
+      "percent_saved": 21.162207364638032,
+      "encode_time_reduction_pct": 29.547756630019073
+    },
+    {
+      "group": "all_emoji",
+      "images": 3689,
+      "min_s2": 0,
+      "block_mib": 1,
+      "joint_rd": false,
+      "source_bytes": 3345169,
+      "source_manifest_sha256": "e2f1c1e51b3bc9f8e68a749b6c4d1f573ba855b3603e15ed2a5582d75ad5e24a",
+      "decoded_manifest_sha256": "19e4f3b2bfda1d0085369000288ba8b2c6e98707ce92796a9d22c03d640fd281",
+      "alpha_equal_to_source": 3689,
+      "rgba_equal_to_source": 528,
+      "visible_equal_to_source": 3526,
+      "file_equal_to_source": 0,
+      "id": 15,
+      "repeats": 1,
+      "old": {
+        "size": 2486335,
+        "archive_sha256": "c4ea3680b319d04fe1d222500a1534adf115826f3e05f7f89372ce73ae9196cf",
+        "details": [
+          "RGBD 1146 张，匹配 7673 块，稀疏 8016 块，修正 36177 像素，预测/精确/稀疏 787176/739732/687512 B，选择 2",
+          "RGBD 1029 张，匹配 7499 块，稀疏 7363 块，修正 32336 像素，预测/精确/稀疏 662524/616253/568845 B，选择 2",
+          "RGBD 全选 687512 B / 筛选含保留帧 677099 B",
+          "RGBD 完整纹理段 920582 → 714201 B，净节省 206381 B",
+          "RGBD 939 张，匹配 1835 块，稀疏 5506 块，修正 27034 像素，预测/精确/稀疏 832838/822686/785511 B，选择 2",
+          "RGBD 747 张，匹配 1795 块，稀疏 4905 块，修正 23810 像素，预测/精确/稀疏 601598/591702/558612 B，选择 2",
+          "RGBD 全选 785511 B / 筛选含保留帧 762826 B",
+          "RGBD 完整纹理段 936078 → 824632 B，净节省 111446 B",
+          "RGBD 259 张，匹配 736 块，稀疏 535 块，修正 2344 像素，预测/精确/稀疏 143538/138717/135982 B，选择 2",
+          "RGBD 194 张，匹配 611 块，稀疏 272 块，修正 870 像素，预测/精确/稀疏 73202/69362/68779 B，选择 2",
+          "RGBD 全选 135982 B / 筛选含保留帧 126047 B",
+          "RGBD 完整纹理段 167219 → 144144 B，净节省 23075 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797944466.4928312,
+            "enc": 122.26581,
+            "dec": 3.45132,
+            "peak": 70651904,
+            "dpeak": 32145408
+          }
+        ],
+        "enc": 122.26581,
+        "dec": 3.45132,
+        "peak": 70651904,
+        "dpeak": 32145408
+      },
+      "new": {
+        "size": 1960297,
+        "archive_sha256": "eb081525acc5a7d18b6ccf78c46baa6c70a8cd25c772b072eb019614b15f8afb",
+        "details": [
+          "RGBD 1146 张，索引 1146，匹配 7673 块，稀疏 8016 块，修正 36177 像素，细分 2806 块，小块命中 3276，非对齐 558，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/528993 B，选择 3",
+          "RGBD 完整纹理段 920582 → 566095 B，净节省 354487 B",
+          "RGBD 939 张，索引 939，匹配 1835 块，稀疏 5506 块，修正 27034 像素，细分 1829 块，小块命中 2144，非对齐 201，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/575085 B，选择 3",
+          "RGBD 完整纹理段 936078 → 636891 B，净节省 299187 B",
+          "RGBD 259 张，索引 259，匹配 736 块，稀疏 535 块，修正 2344 像素，细分 348 块，小块命中 403，非对齐 176，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/101540 B，选择 3",
+          "RGBD 完整纹理段 167219 → 119637 B，净节省 47582 B"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "start": 1797945898.0820389,
+            "enc": 81.23517,
+            "dec": 3.1405,
+            "peak": 23773184,
+            "dpeak": 17256448
+          }
+        ],
+        "enc": 81.23517,
+        "dec": 3.1405,
+        "peak": 23773184,
+        "dpeak": 17256448
+      },
+      "saved": 526038,
+      "percent_saved": 21.15716506424114,
+      "encode_time_reduction_pct": 33.55855574015336
+    }
+  ],
+  "openmoji_full": {
+    "input_sha256": "749461f3155a62497e504284fe6d078142354665d6f95587f9d3ed9cd57a18ea",
+    "files": 4284,
+    "source_bytes": 7644511,
+    "quality": 80,
+    "min_s2": null,
+    "methods": {
+      "previous": {
+        "cli_sha256": "58bb89cf40eec9c189a60050ea0491f057312fba3d4687bb880cb3b21b74ccc0",
+        "archive_bytes": 4341321,
+        "decoded_sha256": "3bab9dd480e68a70dd10f908298295540a169eabbbaa4eaee1c9cc35cf070089",
+        "archive_sha256": "7e8701f791ba8260394e6ba0e96f4d22f83a200798b193bc37309dc2bef99e18",
+        "encode_s": [
+          130.27277
+        ],
+        "decode_s": [
+          3.90577
+        ],
+        "encode_peak_bytes": [
+          51281920
+        ],
+        "decode_peak_bytes": [
+          39313408
+        ],
+        "median_encode_s": 130.27277,
+        "median_decode_s": 3.90577,
+        "median_encode_peak_bytes": 51281920,
+        "median_decode_peak_bytes": 39313408
+      },
+      "rgb": {
+        "cli_sha256": "9811ea01da942b0cdd7ac835fbaac2448085e5f20cd1d91444c9b1de81865d01",
+        "archive_bytes": 4320799,
+        "decoded_sha256": "3bab9dd480e68a70dd10f908298295540a169eabbbaa4eaee1c9cc35cf070089",
+        "archive_sha256": "1c8f73386407eda21fc4c760298a4a4a35a93e1a5c0a350c6d595c9f0d9317cf",
+        "encode_s": [
+          121.31016
+        ],
+        "decode_s": [
+          4.12468
+        ],
+        "encode_peak_bytes": [
+          51576832
+        ],
+        "decode_peak_bytes": [
+          35115008
+        ],
+        "median_encode_s": 121.31016,
+        "median_decode_s": 4.12468,
+        "median_encode_peak_bytes": 51576832,
+        "median_decode_peak_bytes": 35115008,
+        "compared_with": "previous",
+        "saved_bytes": 20522,
+        "saved_percent": 0.47271325939731246,
+        "encode_time_percent_change": -6.879879809111311,
+        "same_decoded_pngs": true,
+        "peak_bytes_saved": -294912
+      }
+    }
+  },
+  "ablation": {
+    "production": {
+      "units": {
+        "colour_bytes": 100183,
+        "frames_sha256": "3fc520189f50f3c69e6619df8a645d4e22f1e879b5f9fb7c6a30d3a93636129c",
+        "seconds": [
+          0.0568407,
+          0.0551608,
+          0.0575894
+        ],
+        "details": [
+          "RGBD 356 张，索引 356，匹配 2741 块，稀疏 1776 块，修正 8747 像素，细分 1896 块，小块命中 3216，非对齐 2443，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/100183 B，选择 3"
+        ]
+      },
+      "emoji512": {
+        "colour_bytes": 270992,
+        "frames_sha256": "c7468661d648335dd8495b65b403d6b52894ee50e1705bb3c26a84381dfba52c",
+        "seconds": [
+          0.0913008,
+          0.0904302,
+          0.09093040000000001
+        ],
+        "details": [
+          "RGBD 490 张，索引 490，匹配 795 块，稀疏 1072 块，修正 5131 像素，细分 459 块，小块命中 522，非对齐 61，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/270992 B，选择 3"
+        ]
+      },
+      "open512": {
+        "colour_bytes": 36654,
+        "frames_sha256": "148ab2d78551acee95cd8e6a9895b575ce27c76d565d5de65e9c9943e69e8129",
+        "seconds": [
+          0.049131799999999996,
+          0.0469993,
+          0.0472682
+        ],
+        "details": [
+          "RGBD 71 张，索引 71，匹配 310 块，稀疏 73 块，修正 326 像素，细分 55 块，小块命中 69，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/36726 B，选择 3",
+          "RGBD 59 张，索引 59，匹配 292 块，稀疏 64 块，修正 230 像素，细分 39 块，小块命中 49，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/24598 B，选择 3"
+        ]
+      },
+      "all_emoji": {
+        "colour_bytes": 1781917,
+        "frames_sha256": "571349cad402de7da2a1340dec4a1d79ea9d70fc6700ecd28e59fe52de413979",
+        "seconds": [
+          0.5508798,
+          0.5537564,
+          0.5578655
+        ],
+        "details": [
+          "RGBD 3506 张，索引 3506，匹配 13229 块，稀疏 19400 块，修正 91637 像素，细分 6936 块，小块命中 8157，非对齐 1348，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/1781917 B，选择 3"
+        ]
+      },
+      "units85": {
+        "colour_bytes": 109040,
+        "frames_sha256": "2ea86bb5693f3af17c1e05c210adcdc42de9289a7288f36d9db02748996bcee3",
+        "seconds": [
+          0.0610697,
+          0.0596169,
+          0.059916
+        ],
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 2110 块，小块命中 3555，非对齐 2702，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/109040 B，选择 3"
+        ]
+      },
+      "open51285": {
+        "colour_bytes": 332097,
+        "frames_sha256": "99efd6982c25c201156bc29c1c43b612c8f1e68c6287132cc9fc10824f20831b",
+        "seconds": [
+          0.0873845,
+          0.0855935,
+          0.08501940000000001
+        ],
+        "details": [
+          "RGBD 323 张，索引 323，匹配 658 块，稀疏 1009 块，修正 6255 像素，细分 579 块，小块命中 763，非对齐 71，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/332097 B，选择 3"
+        ]
+      },
+      "emoji51285": {
+        "colour_bytes": 280605,
+        "frames_sha256": "8d2b489fb065e1dae558f29d638b07318367740fabac63e20b2797ca02537601",
+        "seconds": [
+          0.0944852,
+          0.0934083,
+          0.0958013
+        ],
+        "details": [
+          "RGBD 508 张，索引 508，匹配 845 块，稀疏 1094 块，修正 5229 像素，细分 476 块，小块命中 543，非对齐 62，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/280605 B，选择 3"
+        ]
+      }
+    },
+    "exhaustive": {
+      "units": {
+        "colour_bytes": 100183,
+        "frames_sha256": "3fc520189f50f3c69e6619df8a645d4e22f1e879b5f9fb7c6a30d3a93636129c",
+        "seconds": [
+          0.1057987,
+          0.10099670000000001,
+          0.10218290000000001
+        ],
+        "details": [
+          "RGBD 356 张，索引 356，匹配 2741 块，稀疏 1776 块，修正 8747 像素，细分 1896 块，小块命中 3216，非对齐 2443，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/100183 B，选择 3"
+        ]
+      },
+      "emoji512": {
+        "colour_bytes": 270992,
+        "frames_sha256": "c7468661d648335dd8495b65b403d6b52894ee50e1705bb3c26a84381dfba52c",
+        "seconds": [
+          0.1919416,
+          0.1925855,
+          0.18908609999999998
+        ],
+        "details": [
+          "RGBD 490 张，索引 490，匹配 795 块，稀疏 1072 块，修正 5131 像素，细分 459 块，小块命中 522，非对齐 61，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/270992 B，选择 3"
+        ]
+      },
+      "open512": {
+        "colour_bytes": 36654,
+        "frames_sha256": "148ab2d78551acee95cd8e6a9895b575ce27c76d565d5de65e9c9943e69e8129",
+        "seconds": [
+          0.0471423,
+          0.0479647,
+          0.0472084
+        ],
+        "details": [
+          "RGBD 71 张，索引 71，匹配 310 块，稀疏 73 块，修正 326 像素，细分 55 块，小块命中 69，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/36726 B，选择 3",
+          "RGBD 59 张，索引 59，匹配 292 块，稀疏 64 块，修正 230 像素，细分 39 块，小块命中 49，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/24598 B，选择 3"
+        ]
+      },
+      "all_emoji": {
+        "colour_bytes": 1781917,
+        "frames_sha256": "571349cad402de7da2a1340dec4a1d79ea9d70fc6700ecd28e59fe52de413979",
+        "seconds": [
+          1.2930296,
+          1.2994641,
+          1.2917859
+        ],
+        "details": [
+          "RGBD 3506 张，索引 3506，匹配 13229 块，稀疏 19400 块，修正 91637 像素，细分 6936 块，小块命中 8157，非对齐 1348，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/1781917 B，选择 3"
+        ]
+      },
+      "units85": {
+        "colour_bytes": 109040,
+        "frames_sha256": "2ea86bb5693f3af17c1e05c210adcdc42de9289a7288f36d9db02748996bcee3",
+        "seconds": [
+          0.1071503,
+          0.1105668,
+          0.1069332
+        ],
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 2110 块，小块命中 3555，非对齐 2702，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/109040 B，选择 3"
+        ]
+      },
+      "open51285": {
+        "colour_bytes": 332097,
+        "frames_sha256": "99efd6982c25c201156bc29c1c43b612c8f1e68c6287132cc9fc10824f20831b",
+        "seconds": [
+          0.1947141,
+          0.2007351,
+          0.19633150000000002
+        ],
+        "details": [
+          "RGBD 323 张，索引 323，匹配 658 块，稀疏 1009 块，修正 6255 像素，细分 579 块，小块命中 763，非对齐 71，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/332097 B，选择 3"
+        ]
+      },
+      "emoji51285": {
+        "colour_bytes": 280605,
+        "frames_sha256": "8d2b489fb065e1dae558f29d638b07318367740fabac63e20b2797ca02537601",
+        "seconds": [
+          0.2045027,
+          0.1965092,
+          0.2139019
+        ],
+        "details": [
+          "RGBD 508 张，索引 508，匹配 845 块，稀疏 1094 块，修正 5229 像素，细分 476 块，小块命中 543，非对齐 62，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/280605 B，选择 3"
+        ]
+      }
+    },
+    "palette_only_8": {
+      "units": {
+        "colour_bytes": 110436,
+        "frames_sha256": "3fc520189f50f3c69e6619df8a645d4e22f1e879b5f9fb7c6a30d3a93636129c",
+        "seconds": [
+          0.0508739,
+          0.0516168,
+          0.0563842
+        ],
+        "details": [
+          "RGBD 356 张，索引 356，匹配 2741 块，稀疏 1776 块，修正 8747 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/110436 B，选择 3"
+        ]
+      },
+      "emoji512": {
+        "colour_bytes": 271510,
+        "frames_sha256": "c7468661d648335dd8495b65b403d6b52894ee50e1705bb3c26a84381dfba52c",
+        "seconds": [
+          0.0817626,
+          0.0814879,
+          0.08282850000000001
+        ],
+        "details": [
+          "RGBD 490 张，索引 490，匹配 795 块，稀疏 1072 块，修正 5131 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/271510 B，选择 3"
+        ]
+      },
+      "open512": {
+        "colour_bytes": 36778,
+        "frames_sha256": "148ab2d78551acee95cd8e6a9895b575ce27c76d565d5de65e9c9943e69e8129",
+        "seconds": [
+          0.0457481,
+          0.04636,
+          0.0456253
+        ],
+        "details": [
+          "RGBD 71 张，索引 71，匹配 310 块，稀疏 73 块，修正 326 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/36840 B，选择 3",
+          "RGBD 58 张，索引 58，匹配 293 块，稀疏 64 块，修正 230 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/22548 B，选择 3"
+        ]
+      },
+      "all_emoji": {
+        "colour_bytes": 1792656,
+        "frames_sha256": "571349cad402de7da2a1340dec4a1d79ea9d70fc6700ecd28e59fe52de413979",
+        "seconds": [
+          0.4951972,
+          0.5130095,
+          0.4996522
+        ],
+        "details": [
+          "RGBD 3506 张，索引 3506，匹配 13229 块，稀疏 19400 块，修正 91637 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/1792656 B，选择 3"
+        ]
+      },
+      "units85": {
+        "colour_bytes": 120296,
+        "frames_sha256": "2ea86bb5693f3af17c1e05c210adcdc42de9289a7288f36d9db02748996bcee3",
+        "seconds": [
+          0.056122700000000005,
+          0.057238300000000006,
+          0.05516940000000001
+        ],
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/120296 B，选择 3"
+        ]
+      },
+      "open51285": {
+        "colour_bytes": 335284,
+        "frames_sha256": "99efd6982c25c201156bc29c1c43b612c8f1e68c6287132cc9fc10824f20831b",
+        "seconds": [
+          0.08056350000000001,
+          0.07813339999999999,
+          0.07860500000000001
+        ],
+        "details": [
+          "RGBD 323 张，索引 323，匹配 658 块，稀疏 1009 块，修正 6255 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/335284 B，选择 3"
+        ]
+      },
+      "emoji51285": {
+        "colour_bytes": 281175,
+        "frames_sha256": "8d2b489fb065e1dae558f29d638b07318367740fabac63e20b2797ca02537601",
+        "seconds": [
+          0.0868642,
+          0.0852793,
+          0.0880406
+        ],
+        "details": [
+          "RGBD 508 张，索引 508，匹配 845 块，稀疏 1094 块，修正 5229 像素，细分 0 块，小块命中 0，非对齐 0，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/281175 B，选择 3"
+        ]
+      }
+    },
+    "no_palette": {
+      "units": {
+        "colour_bytes": 122896,
+        "frames_sha256": "3fc520189f50f3c69e6619df8a645d4e22f1e879b5f9fb7c6a30d3a93636129c",
+        "seconds": [
+          0.0764811,
+          0.07657080000000001,
+          0.0752448
+        ],
+        "details": [
+          "RGBD 356 张，索引 356，匹配 2741 块，稀疏 1776 块，修正 8747 像素，细分 1896 块，小块命中 3216，非对齐 2443，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/122896 B，选择 3"
+        ]
+      },
+      "emoji512": {
+        "colour_bytes": 345906,
+        "frames_sha256": "c7468661d648335dd8495b65b403d6b52894ee50e1705bb3c26a84381dfba52c",
+        "seconds": [
+          0.3846161,
+          0.3764114,
+          0.3777531
+        ],
+        "details": [
+          "RGBD 490 张，索引 490，匹配 795 块，稀疏 1072 块，修正 5131 像素，细分 459 块，小块命中 522，非对齐 61，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/361948 B，选择 3",
+          "RGBD 366 张，索引 366，匹配 758 块，稀疏 880 块，修正 4027 像素，细分 363 块，小块命中 416，非对齐 53，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/227180 B，选择 3"
+        ]
+      },
+      "open512": {
+        "colour_bytes": 38088,
+        "frames_sha256": "148ab2d78551acee95cd8e6a9895b575ce27c76d565d5de65e9c9943e69e8129",
+        "seconds": [
+          0.046269700000000004,
+          0.043643900000000006,
+          0.04445280000000001
+        ],
+        "details": [
+          "RGBD 71 张，索引 71，匹配 310 块，稀疏 73 块，修正 326 像素，细分 55 块，小块命中 69，非对齐 12，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/45581 B，选择 3",
+          "RGBD 48 张，索引 48，匹配 271 块，稀疏 62 块，修正 233 像素，细分 36 块，小块命中 45，非对齐 11，提前停止 1 项，预测/精确/稀疏/自适应 8912/8941/0/8969 B，选择 0"
+        ]
+      },
+      "all_emoji": {
+        "colour_bytes": 2288659,
+        "frames_sha256": "571349cad402de7da2a1340dec4a1d79ea9d70fc6700ecd28e59fe52de413979",
+        "seconds": [
+          2.7629727,
+          2.7424863,
+          2.7839085
+        ],
+        "details": [
+          "RGBD 3506 张，索引 3506，匹配 13229 块，稀疏 19400 块，修正 91637 像素，细分 6936 块，小块命中 8157，非对齐 1348，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/2371105 B，选择 3",
+          "RGBD 2834 张，索引 2834，匹配 12626 块，稀疏 17273 块，修正 79138 像素，细分 6099 块，小块命中 7165，非对齐 1177，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/1669675 B，选择 3"
+        ]
+      },
+      "units85": {
+        "colour_bytes": 133411,
+        "frames_sha256": "2ea86bb5693f3af17c1e05c210adcdc42de9289a7288f36d9db02748996bcee3",
+        "seconds": [
+          0.12991329999999998,
+          0.13679339999999998,
+          0.1297815
+        ],
+        "details": [
+          "RGBD 388 张，索引 388，匹配 3007 块，稀疏 1984 块，修正 9838 像素，细分 2110 块，小块命中 3555，非对齐 2702，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/133411 B，选择 3"
+        ]
+      },
+      "open51285": {
+        "colour_bytes": 383753,
+        "frames_sha256": "99efd6982c25c201156bc29c1c43b612c8f1e68c6287132cc9fc10824f20831b",
+        "seconds": [
+          0.49381060000000004,
+          0.5061634,
+          0.5202641
+        ],
+        "details": [
+          "RGBD 323 张，索引 323，匹配 658 块，稀疏 1009 块，修正 6255 像素，细分 579 块，小块命中 763，非对齐 71，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/404363 B，选择 3",
+          "RGBD 184 张，索引 184，匹配 458 块，稀疏 774 块，修正 4711 像素，细分 343 块，小块命中 460，非对齐 28，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/182141 B，选择 3"
+        ]
+      },
+      "emoji51285": {
+        "colour_bytes": 357792,
+        "frames_sha256": "8d2b489fb065e1dae558f29d638b07318367740fabac63e20b2797ca02537601",
+        "seconds": [
+          0.6242916000000001,
+          0.6178693,
+          0.6048009
+        ],
+        "details": [
+          "RGBD 508 张，索引 508，匹配 845 块，稀疏 1094 块，修正 5229 像素，细分 476 块，小块命中 543，非对齐 62，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/374111 B，选择 3",
+          "RGBD 383 张，索引 383，匹配 818 块，稀疏 897 块，修正 4093 像素，细分 383 块，小块命中 441，非对齐 56，提前停止 3 项，预测/精确/稀疏/自适应 0/0/0/238344 B，选择 3"
+        ]
+      }
+    }
+  },
+  "csv_sha256": "aa642c47ad121cf0064797c072bb82d3faf078592c2eda871160071a755197b5",
+  "csv_rows": 12368
+}

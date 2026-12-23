@@ -1,0 +1,730 @@
+{
+  "date": "2026-12-19",
+  "platform": "Windows x64, CPU",
+  "options": [
+    "--level",
+    "bytes",
+    "--speed",
+    "balanced",
+    "--shared-bases",
+    "--threads",
+    "1",
+    "--memory-mib",
+    "2048",
+    "--no-resume",
+    "--no-verify"
+  ],
+  "validation": "Separate decompression and complete comparison of relative paths, byte lengths and SHA-256. Supplemental groups are excluded from primary totals.",
+  "timing_note": "Only sequential_timing was measured without concurrent builds or other benchmarks. Use other runs for size only.",
+  "primary": [
+    "icons",
+    "game",
+    "silk",
+    "emoji512",
+    "open512",
+    "units"
+  ],
+  "additional": [
+    "tones",
+    "tga"
+  ],
+  "primary_totals": {
+    "files": 3149,
+    "source_bytes": 11652804,
+    "anchor": 5628846,
+    "ab-joint": 5605643,
+    "ab-layers": 5584173,
+    "final": 5582213
+  },
+  "previous": {
+    "executable_sha256": "84853cbb6b097ec5d872d4c0eb38849f83eecffa745cd4074bdabfb3e8882511",
+    "groups": [
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 90953,
+        "encode_s": 1.766,
+        "decode_s": 0.633,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B"
+        ]
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 513387,
+        "encode_s": 6.113,
+        "decode_s": 1.458,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+          "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B"
+        ]
+      },
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 188543,
+        "encode_s": 3.411,
+        "decode_s": 0.776,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+          "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B"
+        ]
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 6.5,
+        "decode_s": 1.43,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+          "图块差分 达到 160418 B，停止多尺度试压"
+        ]
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 9.562,
+        "decode_s": 1.169,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+          "图块差分 达到 173941 B，停止多尺度试压"
+        ]
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4311868,
+        "encode_s": 71.154,
+        "decode_s": 29.877,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B"
+        ]
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 57.988,
+        "decode_s": 5.719,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+          "图块差分 达到 470624 B，停止多尺度试压"
+        ]
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 1470803,
+        "encode_s": 3.84,
+        "decode_s": 0.124,
+        "verified": true,
+        "diagnostics": [
+          "TGA 分离前 XZ 1693044 B，原候选 2688339 B",
+          "TGA 分离 64 张，候选 1470256 B"
+        ]
+      }
+    ]
+  },
+  "current": {
+    "executable_sha256": "f1cdf1ceb94278754b2405bdb01744e20cc2219a6dfdb0b5245629968b631f4c",
+    "groups": [
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 90237,
+        "encode_s": 2.502,
+        "decode_s": 0.858,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+          "图块差分 分层 7，底图复制 2，参考同色 53679，纹理 363 块，联合色差 16573 对，索引或灰度 8917，候选 58890 B，已有 59606 B"
+        ]
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 501266,
+        "encode_s": 8.798,
+        "decode_s": 1.868,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+          "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B",
+          "图块差分 分层 7，底图复制 0，参考同色 1111017，纹理 694 块，联合色差 0 对，索引或灰度 241017，候选 284606 B，已有 296727 B"
+        ]
+      },
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 181208,
+        "encode_s": 5.33,
+        "decode_s": 1.216,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+          "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B",
+          "图块差分 分层 7，底图复制 67，参考同色 1283662，纹理 1488 块，联合色差 5370 对，索引或灰度 94865，候选 127827 B，已有 135162 B"
+        ]
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 198598,
+        "encode_s": 10.169,
+        "decode_s": 2.337,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+          "图块差分 模式 0 达到 160418 B，停止多尺度试压",
+          "图块差分 分层 7，底图复制 120，参考同色 351884，纹理 2446 块，联合色差 64229 对，索引或灰度 0，候选 158651 B，已有 160418 B"
+        ]
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 317357,
+        "encode_s": 23.006,
+        "decode_s": 2.203,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+          "图块差分 模式 0 达到 173941 B，停止多尺度试压",
+          "图块差分 分层 7，底图复制 3，参考同色 825092，纹理 340 块，联合色差 154 对，索引或灰度 135079，候选 167568 B，已有 173941 B"
+        ]
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4293547,
+        "encode_s": 108.576,
+        "decode_s": 29.755,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B",
+          "图块差分 分层 7，底图复制 3，参考同色 1439146，纹理 3335 块，联合色差 2839840 对，索引或灰度 0，候选 4273814 B，已有 4292135 B"
+        ]
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 59.288,
+        "decode_s": 5.563,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+          "图块差分 模式 0 达到 470624 B，停止多尺度试压",
+          "图块差分 模式 7 达到 470624 B，停止多尺度试压"
+        ]
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 1470803,
+        "encode_s": 4.107,
+        "decode_s": 0.131,
+        "verified": true,
+        "diagnostics": [
+          "TGA 分离前 XZ 1693044 B，原候选 2688339 B",
+          "TGA 分离 64 张，候选 1470256 B"
+        ]
+      }
+    ]
+  },
+  "controls": {
+    "joint": {
+      "executable_sha256": "f1cdf1ceb94278754b2405bdb01744e20cc2219a6dfdb0b5245629968b631f4c",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 90617,
+          "encode_s": 2.431,
+          "decode_s": 0.801,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+            "图块差分 分层 4，底图复制 0，参考同色 0，纹理 0 块，联合色差 16578 对，索引或灰度 8918，候选 59270 B，已有 59606 B"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 505727,
+          "encode_s": 8.772,
+          "decode_s": 1.751,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+            "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B",
+            "图块差分 分层 4，底图复制 0，参考同色 0，纹理 0 块，联合色差 0 对，索引或灰度 241017，候选 289067 B，已有 296727 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 187686,
+          "encode_s": 5.301,
+          "decode_s": 1.066,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+            "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B",
+            "图块差分 分层 4，底图复制 0，参考同色 0，纹理 0 块，联合色差 5442 对，索引或灰度 95131，候选 134305 B，已有 135162 B"
+          ]
+        },
+        {
+          "dataset": "silk",
+          "files": 1001,
+          "source_bytes": 1046786,
+          "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+          "archive_bytes": 200365,
+          "encode_s": 10.147,
+          "decode_s": 2.342,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+            "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+            "图块差分 模式 0 达到 160418 B，停止多尺度试压",
+            "图块差分 模式 4 达到 160418 B，停止多尺度试压"
+          ]
+        },
+        {
+          "dataset": "emoji512",
+          "files": 512,
+          "source_bytes": 465772,
+          "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+          "archive_bytes": 322034,
+          "encode_s": 23.136,
+          "decode_s": 2.116,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+            "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+            "图块差分 模式 0 达到 173941 B，停止多尺度试压",
+            "图块差分 分层 4，底图复制 0，参考同色 0，纹理 0 块，联合色差 154 对，索引或灰度 135099，候选 172245 B，已有 173941 B"
+          ]
+        },
+        {
+          "dataset": "icons",
+          "files": 283,
+          "source_bytes": 8589529,
+          "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+          "archive_bytes": 4299214,
+          "encode_s": 107.533,
+          "decode_s": 28.873,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+            "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B",
+            "图块差分 分层 4，底图复制 0，参考同色 0，纹理 0 块，联合色差 2839849 对，索引或灰度 0，候选 4279481 B，已有 4292135 B"
+          ]
+        },
+        {
+          "dataset": "tones",
+          "files": 1805,
+          "source_bytes": 1831983,
+          "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+          "archive_bytes": 996548,
+          "encode_s": 59.068,
+          "decode_s": 5.376,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+            "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+            "图块差分 模式 0 达到 470624 B，停止多尺度试压",
+            "图块差分 模式 4 达到 470624 B，停止多尺度试压"
+          ]
+        }
+      ]
+    },
+    "layers": {
+      "executable_sha256": "f1cdf1ceb94278754b2405bdb01744e20cc2219a6dfdb0b5245629968b631f4c",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 90215,
+          "encode_s": 2.508,
+          "decode_s": 0.826,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+            "图块差分 分层 5，底图复制 2，参考同色 53679，纹理 0 块，联合色差 16578 对，索引或灰度 8918，候选 58868 B，已有 59606 B"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 501135,
+          "encode_s": 8.779,
+          "decode_s": 1.815,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+            "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B",
+            "图块差分 分层 5，底图复制 0，参考同色 1111017，纹理 0 块，联合色差 0 对，索引或灰度 241017，候选 284475 B，已有 296727 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 181341,
+          "encode_s": 5.401,
+          "decode_s": 1.111,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+            "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B",
+            "图块差分 分层 5，底图复制 68，参考同色 1283662，纹理 0 块，联合色差 5442 对，索引或灰度 95108，候选 127960 B，已有 135162 B"
+          ]
+        },
+        {
+          "dataset": "silk",
+          "files": 1001,
+          "source_bytes": 1046786,
+          "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+          "archive_bytes": 199766,
+          "encode_s": 10.146,
+          "decode_s": 2.24,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+            "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+            "图块差分 模式 0 达到 160418 B，停止多尺度试压",
+            "图块差分 分层 5，底图复制 173，参考同色 351884，纹理 0 块，联合色差 64839 对，索引或灰度 0，候选 159819 B，已有 160418 B"
+          ]
+        },
+        {
+          "dataset": "emoji512",
+          "files": 512,
+          "source_bytes": 465772,
+          "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+          "archive_bytes": 317252,
+          "encode_s": 23.597,
+          "decode_s": 2.127,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+            "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+            "图块差分 模式 0 达到 173941 B，停止多尺度试压",
+            "图块差分 分层 5，底图复制 3，参考同色 825092，纹理 0 块，联合色差 154 对，索引或灰度 135099，候选 167463 B，已有 173941 B"
+          ]
+        },
+        {
+          "dataset": "icons",
+          "files": 283,
+          "source_bytes": 8589529,
+          "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+          "archive_bytes": 4294464,
+          "encode_s": 108.059,
+          "decode_s": 29.287,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+            "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B",
+            "图块差分 分层 5，底图复制 3，参考同色 1439146，纹理 0 块，联合色差 2839849 对，索引或灰度 0，候选 4274731 B，已有 4292135 B"
+          ]
+        },
+        {
+          "dataset": "tones",
+          "files": 1805,
+          "source_bytes": 1831983,
+          "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+          "archive_bytes": 996139,
+          "encode_s": 59.206,
+          "decode_s": 5.719,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+            "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+            "图块差分 模式 0 达到 470624 B，停止多尺度试压",
+            "图块差分 分层 5，底图复制 24，参考同色 5124370，纹理 0 块，联合色差 0 对，索引或灰度 269159，候选 470215 B，已有 470624 B"
+          ]
+        }
+      ]
+    }
+  },
+  "old_archives_read_by_current": {
+    "executable_sha256": "f1cdf1ceb94278754b2405bdb01744e20cc2219a6dfdb0b5245629968b631f4c",
+    "groups": [
+      {
+        "dataset": "icons",
+        "archive_sha256": "a64aecc77f255e9f39523cabeddd1c965434434119d63e1d47594bd6e0bf5e6c",
+        "files": 283,
+        "verified": true,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3"
+      },
+      {
+        "dataset": "game",
+        "archive_sha256": "33b9083d9aecd00b5146bbde3929945c8413b1f658070901d16a4ef8a38d6acd",
+        "files": 447,
+        "verified": true,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993"
+      },
+      {
+        "dataset": "silk",
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5",
+        "files": 1001,
+        "verified": true,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61"
+      },
+      {
+        "dataset": "emoji512",
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2",
+        "files": 512,
+        "verified": true,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05"
+      },
+      {
+        "dataset": "open512",
+        "archive_sha256": "2c3e2beba36fc76e790aa4ab2b93a9af782b595a958f5bd983b5ef28f3bed83b",
+        "files": 512,
+        "verified": true,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491"
+      },
+      {
+        "dataset": "tones",
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01",
+        "files": 1805,
+        "verified": true,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3"
+      },
+      {
+        "dataset": "tga",
+        "archive_sha256": "65298743e9501a09326f5f45db6f6dcac51dcd28d892a2b34508f9559f9beca7",
+        "files": 64,
+        "verified": true,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770"
+      },
+      {
+        "dataset": "units",
+        "archive_sha256": "46128d23dcc0b75f83698d695f57303ce65a9a6fc706fcc157d02ec484929fd7",
+        "files": 394,
+        "verified": true,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768"
+      }
+    ]
+  },
+  "switch_checks": [
+    {
+      "dataset": "game",
+      "shared_off_sha256": "8a1e3e4a6aa940aaf6ceb0678ca5155c38a914744528f8950c1afa6912025cbc",
+      "atlas_off_sha256": "33b9083d9aecd00b5146bbde3929945c8413b1f658070901d16a4ef8a38d6acd",
+      "same_archives": true,
+      "verified": true
+    },
+    {
+      "dataset": "open512",
+      "shared_off_sha256": "af3959b140882c5750014d35ef3b7cf8643e379a23e9831b567a9d859326e92e",
+      "atlas_off_sha256": "2c3e2beba36fc76e790aa4ab2b93a9af782b595a958f5bd983b5ef28f3bed83b",
+      "same_archives": true,
+      "verified": true
+    },
+    {
+      "dataset": "units",
+      "shared_off_sha256": "99b33b0c3c605242d91c629b9f059112f1b0ba19754626fcb9092196a849a682",
+      "atlas_off_sha256": "46128d23dcc0b75f83698d695f57303ce65a9a6fc706fcc157d02ec484929fd7",
+      "same_archives": true,
+      "verified": true
+    }
+  ],
+  "png_edge_checks": {
+    "atlas": true,
+    "files": 18,
+    "sha256": "46b5c0066928ad8c3ee9aaec5ad8b864bf3f5d87409b0d0067bfecdc9214e264",
+    "bytes_verified": true,
+    "diagnostics": [
+      "图块差分 4 到 128 像素区域 [0, 0, 109, 36, 17, 0]，错位 153，精确覆盖 50384 像素，预测命中 201 像素，候选 11171 B，已有 11294 B",
+      "图块差分 分层 7，底图复制 0，参考同色 92611，纹理 23 块，联合色差 2587 对，索引或灰度 0，候选 10961 B，已有 11171 B"
+    ]
+  },
+  "sequential_timing": {
+    "previous": {
+      "executable_sha256": "84853cbb6b097ec5d872d4c0eb38849f83eecffa745cd4074bdabfb3e8882511",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 90953,
+          "encode_s": 1.81,
+          "decode_s": 0.667,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 513387,
+          "encode_s": 6.344,
+          "decode_s": 1.501,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+            "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 188543,
+          "encode_s": 3.585,
+          "decode_s": 0.846,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+            "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B"
+          ]
+        }
+      ]
+    },
+    "current": {
+      "executable_sha256": "f1cdf1ceb94278754b2405bdb01744e20cc2219a6dfdb0b5245629968b631f4c",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 90237,
+          "encode_s": 2.171,
+          "decode_s": 0.672,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+            "图块差分 分层 7，底图复制 2，参考同色 53679，纹理 363 块，联合色差 16573 对，索引或灰度 8917，候选 58890 B，已有 59606 B"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 501266,
+          "encode_s": 7.323,
+          "decode_s": 1.728,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+            "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B",
+            "图块差分 分层 7，底图复制 0，参考同色 1111017，纹理 694 块，联合色差 0 对，索引或灰度 241017，候选 284606 B，已有 296727 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 181208,
+          "encode_s": 4.306,
+          "decode_s": 0.918,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+            "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B",
+            "图块差分 分层 7，底图复制 67，参考同色 1283662，纹理 1488 块，联合色差 5370 对，索引或灰度 94865，候选 127827 B，已有 135162 B"
+          ]
+        }
+      ]
+    }
+  },
+  "gui_sha256": "628f7d036447cf3f36e066fbb2a6a0f8dbcc75bcf318d7eb151011d0cb807182"
+}

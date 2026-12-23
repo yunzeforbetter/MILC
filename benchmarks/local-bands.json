@@ -1,0 +1,2000 @@
+{
+  "date": "2026-12-21",
+  "settings": {
+    "platform": "Windows x64, i5-14600K",
+    "flags": "--threads 1 --memory-mib 2048 --no-verify --no-resume",
+    "external_checks": "independent extraction and comparison",
+    "timing": "Wall seconds including I/O. Independent jobs ran concurrently except paired_icons. CPU means logical processor index. Compare paired_icons for speed."
+  },
+  "unique_file_hashes": 656,
+  "inputs": {
+    "game": "447 张游戏纹理，392 张 16×16，324 张索引色。",
+    "tone": "同源 Twemoji 肤色变体目录按文件名取前 150 张，72×72。",
+    "dense": "本地 283 张中已有的 32 张高色数子集，均为 172×172 RGBA。",
+    "skimage": "scikit-image 既有 3 张 PNG。",
+    "graf": "OpenCV 既有 2 张 PNG。",
+    "kodak": "kodim01 / 05 / 08 / 13 / 18 / 24，RGB。",
+    "heldout": "Kodak 其余 18 张。与 6 张组互斥，整套每张 393,216 像素。",
+    "noise": "固定种子 55622026，6 张 128×128 伪随机 RGB。",
+    "single": "kodim13 与 6 张组有重叠，单核轮换 3 遍。"
+  },
+  "build": {
+    "control": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+    "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+    "gui": "c099cca159fb59984f835904aecb3879d74233ed415ed32fb6788482a92bf5d9",
+    "lite": "b75719100115439ce9569cc5627ee6ac974a8dd1c2d720f6530024306b896ec4"
+  },
+  "tests": {
+    "native": {
+      "passed": 163,
+      "failed": 0,
+      "ignored": 2
+    },
+    "lite": {
+      "passed": 161,
+      "failed": 0,
+      "ignored": 2
+    }
+  },
+  "groups": {
+    "file": [
+      {
+        "ds": "game",
+        "baseline": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 37.871325,
+          "dec": 8.647366,
+          "size": 89840,
+          "archive": "ce6fa5ab13573b02db360abe17d2d986cc3a329e847840e50323ca51b20964c0",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 447,
+          "log": [
+            "多尺度网络 65362 B",
+            "门控网络 65393 B",
+            "纹理预测 65627 B，原像素流 66149 B",
+            "多尺度网络 63557 B",
+            "门控网络 63576 B",
+            "纹理预测 63818 B，原像素流 64127 B"
+          ],
+          "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 58909
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 45.595102,
+          "dec": 11.417644,
+          "size": 89735,
+          "archive": "aee2f0d525e86ce6e97f1706d2334211932111631b486bcc85b8108d219309f7",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 447,
+          "log": [
+            "局部子带模型候选 65267 B",
+            "多尺度网络 65362 B",
+            "门控网络 65393 B",
+            "纹理预测 65627 B，原像素流 66149 B",
+            "局部子带模型候选 63423 B",
+            "多尺度网络 63557 B",
+            "门控网络 63576 B",
+            "纹理预测 63818 B，原像素流 64127 B"
+          ],
+          "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 58804
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 105,
+        "pct": 0.11687444345503116
+      },
+      {
+        "ds": "tone",
+        "baseline": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 34.343734,
+          "dec": 3.929386,
+          "size": 84747,
+          "archive": "3f42366174ee3607871d7f26ea7f69d80e5dd12ae17c8df0c765bfcaf938f660",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 150,
+          "log": [
+            "多尺度网络 9 B",
+            "门控网络 9 B",
+            "纹理预测 9 B，原像素流 9 B",
+            "多尺度网络 43125 B",
+            "门控网络 43113 B",
+            "纹理预测 43218 B，原像素流 43672 B",
+            "多尺度网络 42914 B",
+            "门控网络 42881 B",
+            "纹理预测 42932 B，原像素流 43839 B",
+            "多尺度网络 46423 B",
+            "门控网络 46373 B",
+            "纹理预测 46397 B，原像素流 47468 B"
+          ],
+          "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "streams": [
+            {
+              "header": "4d4c430efe",
+              "bytes": 42881
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 54.381314,
+          "dec": 6.780008,
+          "size": 84708,
+          "archive": "9a625312ddd5154dd2fb774765ccc990cafcedf128ff918daaf5feb1a0a90fd3",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 150,
+          "log": [
+            "局部子带模型候选 9 B",
+            "多尺度网络 9 B",
+            "门控网络 9 B",
+            "纹理预测 9 B，原像素流 9 B",
+            "局部子带模型候选 43073 B",
+            "多尺度网络 43125 B",
+            "门控网络 43113 B",
+            "纹理预测 43218 B，原像素流 43672 B",
+            "局部子带模型候选 42842 B",
+            "多尺度网络 42914 B",
+            "门控网络 42881 B",
+            "纹理预测 42932 B，原像素流 43839 B",
+            "局部子带模型候选 46335 B",
+            "多尺度网络 46423 B",
+            "门控网络 46373 B",
+            "纹理预测 46397 B，原像素流 47468 B"
+          ],
+          "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 42842
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 39,
+        "pct": 0.04601932811780948
+      },
+      {
+        "ds": "dense",
+        "baseline": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 28.84399,
+          "dec": 18.091419,
+          "size": 585268,
+          "archive": "90a9c63a6239fc22df74d58a4bb14dd0f03f27d455822d186c992470f0b892c5",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 32,
+          "log": [
+            "多尺度网络 581140 B",
+            "门控网络 583452 B",
+            "纹理预测 598534 B，原像素流 630479 B"
+          ],
+          "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 581140
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 42.881086,
+          "dec": 30.52851,
+          "size": 583061,
+          "archive": "571376d1550dee36ab8c376eca2a066b7fc08300b7694121318b242d9ad3e84e",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 32,
+          "log": [
+            "局部子带模型候选 578933 B",
+            "多尺度网络 581140 B",
+            "门控网络 583452 B",
+            "纹理预测 598534 B，原像素流 630479 B"
+          ],
+          "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 578933
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 2207,
+        "pct": 0.37709220391342085
+      },
+      {
+        "ds": "skimage",
+        "baseline": {
+          "ds": "skimage",
+          "n": 3,
+          "src": 1498773,
+          "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 25.946244,
+          "dec": 16.37118,
+          "size": 722767,
+          "archive": "da39235f03d20d5679bb3514a8dcbed3ee85e99a1ea5b598df4f9acea4e407b0",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 3,
+          "log": [
+            "多尺度网络 717219 B",
+            "门控网络 720295 B",
+            "纹理预测 737737 B，原像素流 759894 B"
+          ],
+          "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 717219
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "skimage",
+          "n": 3,
+          "src": 1498773,
+          "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 34.497322,
+          "dec": 24.588612,
+          "size": 720948,
+          "archive": "946be4391e07eba3ec1a7ae1664a621e962f2b236b25d7f3faef7053cff18a8f",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 3,
+          "log": [
+            "局部子带模型候选 715400 B",
+            "多尺度网络 717219 B",
+            "门控网络 720295 B",
+            "纹理预测 737737 B，原像素流 759894 B"
+          ],
+          "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 715400
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 1819,
+        "pct": 0.2516717005618685
+      },
+      {
+        "ds": "graf",
+        "baseline": {
+          "ds": "graf",
+          "n": 2,
+          "src": 1927532,
+          "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 46.360208,
+          "dec": 29.109569,
+          "size": 1320353,
+          "archive": "d514449af85efdf9b347389ff7580f2e5f5abd327a3823cadfae9ba429c62b84",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 2,
+          "log": [
+            "多尺度网络 1320015 B",
+            "门控网络 1332707 B",
+            "纹理预测 1378213 B，原像素流 1413265 B"
+          ],
+          "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 1320015
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "graf",
+          "n": 2,
+          "src": 1927532,
+          "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 58.03659,
+          "dec": 33.211888,
+          "size": 1312908,
+          "archive": "5a8bea2b90a6688e9efe5253323124375d4c0f5b8c20f1b9d4862b7845a36248",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "局部子带模型候选 1312570 B",
+            "多尺度网络 1320015 B",
+            "门控网络 1332707 B",
+            "纹理预测 1378213 B，原像素流 1413265 B"
+          ],
+          "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 1312570
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 7445,
+        "pct": 0.5638643605157105
+      },
+      {
+        "ds": "kodak",
+        "baseline": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 84.772308,
+          "dec": 60.349464,
+          "size": 2293736,
+          "archive": "1aab5b30d17ad82ed4c62000e9d87ff28193519d611fa1dd4e34fa764edb7132",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 6,
+          "log": [
+            "多尺度网络 2254961 B",
+            "门控网络 2278430 B",
+            "纹理预测 2351587 B，原像素流 2488847 B"
+          ],
+          "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 2254961
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 89.501821,
+          "dec": 66.71656,
+          "size": 2283802,
+          "archive": "b83de23b8f8a7d16306b09ee804d5a11a04b282ca7cbb59c2a3d49eba7f44485",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 6,
+          "log": [
+            "局部子带模型候选 2245027 B",
+            "多尺度网络 2254961 B",
+            "门控网络 2278430 B",
+            "纹理预测 2351587 B，原像素流 2488847 B"
+          ],
+          "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 2245027
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 9934,
+        "pct": 0.4330925616548722
+      },
+      {
+        "ds": "heldout",
+        "baseline": {
+          "ds": "heldout",
+          "n": 18,
+          "src": 10773668,
+          "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 266.478324,
+          "dec": 162.885729,
+          "size": 5583201,
+          "archive": "a0e9df5a9f749bcad6b73ff6babac5a166ad0bf276a742520f6d5da30b3385d9",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 18,
+          "log": [
+            "多尺度网络 5042629 B",
+            "门控网络 5096619 B",
+            "纹理预测 5258382 B，原像素流 5560822 B"
+          ],
+          "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 5042629
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "heldout",
+          "n": 18,
+          "src": 10773668,
+          "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+          "tag": "bandsValidation",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 370.023999,
+          "dec": 186.376041,
+          "size": 5560678,
+          "archive": "eb62ea626acf3ccfeed892da219430469bdfd4e5a047a888cc55164fc5b5fd19",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 6,
+          "exact": 18,
+          "log": [
+            "局部子带模型候选 5020106 B",
+            "多尺度网络 5042629 B",
+            "门控网络 5096619 B",
+            "纹理预测 5258382 B，原像素流 5560822 B"
+          ],
+          "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 5020106
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 22523,
+        "pct": 0.40340657626332993
+      }
+    ],
+    "shared": [
+      {
+        "ds": "game",
+        "baseline": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "sharedStock",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases",
+          "enc": 84.982092,
+          "dec": 1.692398,
+          "size": 84672,
+          "archive": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 12,
+          "exact": 447,
+          "log": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B"
+          ],
+          "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "streams": [
+            {
+              "header": "4246414308",
+              "bytes": 54718
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "bandsJoint",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --shared-bases",
+          "enc": 50.45674,
+          "dec": 1.300501,
+          "size": 84672,
+          "archive": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 2,
+          "exact": 447,
+          "log": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B"
+          ],
+          "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "streams": [
+            {
+              "header": "4246414308",
+              "bytes": 54718
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 0,
+        "pct": 0.0
+      },
+      {
+        "ds": "tone",
+        "baseline": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "sharedStock",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases",
+          "enc": 75.693039,
+          "dec": 1.195409,
+          "size": 62360,
+          "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 12,
+          "exact": 150,
+          "log": [
+            "多尺度网络 46423 B",
+            "门控网络 46373 B",
+            "纹理预测 46397 B，原像素流 47468 B",
+            "共享基础图 72，引用 95，指令 728 B，候选 53506 B，原像素流 51532 B"
+          ],
+          "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "streams": [
+            {
+              "header": "4246414308",
+              "bytes": 27781
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "bandsJoint",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --shared-bases",
+          "enc": 70.855929,
+          "dec": 1.11659,
+          "size": 62360,
+          "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 2,
+          "exact": 150,
+          "log": [
+            "局部子带模型候选 46335 B",
+            "多尺度网络 46423 B",
+            "门控网络 46373 B",
+            "纹理预测 46397 B，原像素流 47468 B",
+            "共享基础图 72，引用 95，指令 728 B，候选 53506 B，原像素流 51532 B"
+          ],
+          "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "streams": [
+            {
+              "header": "4246414308",
+              "bytes": 27781
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 0,
+        "pct": 0.0
+      },
+      {
+        "ds": "dense",
+        "baseline": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "sharedStock",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases",
+          "enc": 97.990828,
+          "dec": 34.000956,
+          "size": 584699,
+          "archive": "b83fd58c5d5a51fe0c4968b4673cdba111f0afe5977a7af7d0057a7d017a35a9",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 12,
+          "exact": 32,
+          "log": [
+            "多尺度网络 581140 B",
+            "门控网络 583452 B",
+            "纹理预测 598534 B，原像素流 630479 B",
+            "共享基础图 3，引用 3，指令 58 B，候选 690383 B，原像素流 672743 B"
+          ],
+          "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 581140
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "bandsJoint",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --shared-bases",
+          "enc": 82.124532,
+          "dec": 23.113862,
+          "size": 582492,
+          "archive": "9dd900f79fc501d98c2f3152fec4290d362de1588494105e6d3bd027da1e2ce0",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 2,
+          "exact": 32,
+          "log": [
+            "局部子带模型候选 578933 B",
+            "多尺度网络 581140 B",
+            "门控网络 583452 B",
+            "纹理预测 598534 B，原像素流 630479 B",
+            "共享基础图 3，引用 3，指令 58 B，候选 690383 B，原像素流 672743 B"
+          ],
+          "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 578933
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 2207,
+        "pct": 0.37745917130010487
+      },
+      {
+        "ds": "kodak",
+        "baseline": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "sharedStock",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases",
+          "enc": 266.886164,
+          "dec": 125.951217,
+          "size": 2276233,
+          "archive": "27425ab8ba929bd0c682cd35786212349d4614ebf0e74019ad78a80dc3e54027",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 12,
+          "exact": 6,
+          "log": [
+            "多尺度网络 2254961 B",
+            "门控网络 2278430 B",
+            "纹理预测 2351587 B，原像素流 2488847 B"
+          ],
+          "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 2254961
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "bandsJoint",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --shared-bases",
+          "enc": 173.184649,
+          "dec": 70.747135,
+          "size": 2266299,
+          "archive": "821f950c3c2730f1beb4d97acea58bc7e3f1ebbb6183d8e6b472c5df9fdc0c64",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 2,
+          "exact": 6,
+          "log": [
+            "局部子带模型候选 2245027 B",
+            "多尺度网络 2254961 B",
+            "门控网络 2278430 B",
+            "纹理预测 2351587 B，原像素流 2488847 B"
+          ],
+          "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 2245027
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 9934,
+        "pct": 0.43642280908852477
+      }
+    ],
+    "pixel": [
+      {
+        "ds": "game",
+        "baseline": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "release-pixel",
+          "kind": "pixel",
+          "options": "--speed max",
+          "enc": 21.377165,
+          "dec": 10.501777,
+          "size": 69274,
+          "archive": "cb7c22a5a68aaca4c2a6f985b27a2ff8871b168bc596dd5bbb6b025ac1e5e086",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+          "cpu": 4,
+          "exact": 0,
+          "px": 638235,
+          "rgba": 447,
+          "visible": 447,
+          "alpha": 447,
+          "hidden": 0,
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 65108
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "local": {
+          "ds": "game",
+          "n": 447,
+          "src": 159436,
+          "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+          "tag": "bandsPixel",
+          "kind": "pixel",
+          "options": "--speed max --local-bands",
+          "enc": 11.618218,
+          "dec": 11.223315,
+          "size": 69165,
+          "archive": "725ff7f928c31f7c1398728b4f9ec0a6e36c297f8042359879171c2f39f990c6",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 4,
+          "exact": 0,
+          "px": 638235,
+          "rgba": 447,
+          "visible": 447,
+          "alpha": 447,
+          "hidden": 0,
+          "log": [
+            "局部子带模型候选 64999 B",
+            "多尺度网络 65108 B",
+            "门控网络 65165 B",
+            "纹理预测 65602 B，原像素流 66659 B"
+          ],
+          "restored": "61defbf760a9735261fcf26dbf26de408e1cb3990ff06e1460afbb3b775fbf6c",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 64999
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "saved": 109,
+        "pct": 0.1573461904899385
+      },
+      {
+        "ds": "tone",
+        "baseline": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "release-pixel",
+          "kind": "pixel",
+          "options": "--speed max",
+          "enc": 14.646363,
+          "dec": 8.414644,
+          "size": 41956,
+          "archive": "5a2937b351570d6fd6eede1f6019d81aac16ba94bf86ab96bf1aa2c5b2b88941",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+          "cpu": 4,
+          "exact": 0,
+          "px": 777600,
+          "rgba": 150,
+          "visible": 150,
+          "alpha": 150,
+          "hidden": 0,
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 41258
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "local": {
+          "ds": "tone",
+          "n": 150,
+          "src": 137392,
+          "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+          "tag": "bandsPixel",
+          "kind": "pixel",
+          "options": "--speed max --local-bands",
+          "enc": 18.318048,
+          "dec": 10.724156,
+          "size": 41852,
+          "archive": "89d49ecdec7565da22073f6066057a71489ff9f16a2585fe132f762398289106",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 4,
+          "exact": 0,
+          "px": 777600,
+          "rgba": 150,
+          "visible": 150,
+          "alpha": 150,
+          "hidden": 0,
+          "log": [
+            "局部子带模型候选 41154 B",
+            "多尺度网络 41258 B",
+            "门控网络 41348 B",
+            "纹理预测 41919 B，原像素流 43813 B"
+          ],
+          "restored": "18189bb157206d1db5cf3c1e1d2920be2666ec08a47ad695165b589fa18e89a8",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 41154
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "saved": 104,
+        "pct": 0.2478787300981981
+      },
+      {
+        "ds": "dense",
+        "baseline": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "release-pixel",
+          "kind": "pixel",
+          "options": "--speed max",
+          "enc": 36.981104,
+          "dec": 19.227669,
+          "size": 581698,
+          "archive": "90e87b30a8d4a501e036226961586f6f72afe46a8a1bafb820dfee86f62846a1",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+          "cpu": 4,
+          "exact": 0,
+          "px": 946688,
+          "rgba": 32,
+          "visible": 32,
+          "alpha": 32,
+          "hidden": 0,
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 581140
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "local": {
+          "ds": "dense",
+          "n": 32,
+          "src": 1300489,
+          "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+          "tag": "bandsPixel",
+          "kind": "pixel",
+          "options": "--speed max --local-bands",
+          "enc": 41.471517,
+          "dec": 26.118721,
+          "size": 579491,
+          "archive": "950e17f9f1a920fd59f547b78655f398010f453778bf2662b580212d598b195c",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 4,
+          "exact": 0,
+          "px": 946688,
+          "rgba": 32,
+          "visible": 32,
+          "alpha": 32,
+          "hidden": 0,
+          "log": [
+            "局部子带模型候选 578933 B",
+            "多尺度网络 581140 B",
+            "门控网络 583452 B",
+            "纹理预测 598534 B，原像素流 630479 B"
+          ],
+          "restored": "63f970ff03420a5750d5d7307c93bc55729e9edc8dbd76c54eaf2ffabf6410cc",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 578933
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "saved": 2207,
+        "pct": 0.3794064961543619
+      },
+      {
+        "ds": "kodak",
+        "baseline": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "release-pixel",
+          "kind": "pixel",
+          "options": "--speed max",
+          "enc": 76.925587,
+          "dec": 60.42214,
+          "size": 2255139,
+          "archive": "28c612a25e414b9fd283bf83b57158f630c3328c8246f46bebffb20e545dde37",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+          "cpu": 4,
+          "exact": 0,
+          "px": 2359296,
+          "rgba": 6,
+          "visible": 6,
+          "alpha": 6,
+          "hidden": 0,
+          "streams": [
+            {
+              "header": "4d4c430ffe",
+              "bytes": 2254961
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "local": {
+          "ds": "kodak",
+          "n": 6,
+          "src": 4620637,
+          "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+          "tag": "bandsPixel",
+          "kind": "pixel",
+          "options": "--speed max --local-bands",
+          "enc": 130.711163,
+          "dec": 82.112403,
+          "size": 2245205,
+          "archive": "1b5370e0fd50f90d0c7de3220d023f974c53d06a1f628792ebb65b7cf9462806",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 4,
+          "exact": 0,
+          "px": 2359296,
+          "rgba": 6,
+          "visible": 6,
+          "alpha": 6,
+          "hidden": 0,
+          "log": [
+            "局部子带模型候选 2245027 B",
+            "多尺度网络 2254961 B",
+            "门控网络 2278430 B",
+            "纹理预测 2351587 B，原像素流 2488847 B"
+          ],
+          "restored": "57c5144d01957bf085fa00bbb8dbb17b9e1cc0f1ca17c758d0538843c3b745b1",
+          "streams": [
+            {
+              "header": "4d4c4311fe",
+              "bytes": 2245027
+            }
+          ],
+          "local_subband_shards": 1,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "saved": 9934,
+        "pct": 0.4405049976963726
+      }
+    ],
+    "noise": [
+      {
+        "ds": "noise",
+        "baseline": {
+          "ds": "noise",
+          "n": 6,
+          "src": 296118,
+          "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "tag": "bandsStock",
+          "kind": "bytes",
+          "options": "--speed max",
+          "enc": 3.23272,
+          "dec": 1.414999,
+          "size": 295913,
+          "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "cpu": 6,
+          "exact": 6,
+          "log": [
+            "多尺度网络 296762 B",
+            "门控网络 296668 B",
+            "纹理预测 297531 B，原像素流 295579 B"
+          ],
+          "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "streams": [
+            {
+              "header": "4d4c4309fe",
+              "bytes": 295579
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "local": {
+          "ds": "noise",
+          "n": 6,
+          "src": 296118,
+          "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "tag": "bandsMain",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 4.182929,
+          "dec": 1.640596,
+          "size": 295913,
+          "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 8,
+          "exact": 6,
+          "log": [
+            "局部子带模型候选 296105 B",
+            "多尺度网络 296762 B",
+            "门控网络 296668 B",
+            "纹理预测 297531 B，原像素流 295579 B"
+          ],
+          "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "streams": [
+            {
+              "header": "4d4c4309fe",
+              "bytes": 295579
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all paths and file bytes"
+        },
+        "saved": 0,
+        "pct": 0.0
+      },
+      {
+        "ds": "noise",
+        "baseline": {
+          "ds": "noise",
+          "n": 6,
+          "src": 296118,
+          "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "tag": "release-pixel",
+          "kind": "pixel",
+          "options": "--speed max",
+          "enc": 3.054782,
+          "dec": 1.417343,
+          "size": 295725,
+          "archive": "ab474968354038f97b95489ec4ab6a45d9f22c7148a5820e61db635b180edc97",
+          "cli": "205510e12f7694bfca2680d2fa228b7bf3579d3e58f1644a4456980e22cabc86",
+          "decoder": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+          "cpu": 4,
+          "exact": 0,
+          "px": 98304,
+          "rgba": 6,
+          "visible": 6,
+          "alpha": 6,
+          "hidden": 0,
+          "streams": [
+            {
+              "header": "4d4c4309fe",
+              "bytes": 295579
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "local": {
+          "ds": "noise",
+          "n": 6,
+          "src": 296118,
+          "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+          "tag": "bandsPixel",
+          "kind": "pixel",
+          "options": "--speed max --local-bands",
+          "enc": 3.452596,
+          "dec": 1.378036,
+          "size": 295725,
+          "archive": "ab474968354038f97b95489ec4ab6a45d9f22c7148a5820e61db635b180edc97",
+          "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+          "cpu": 4,
+          "exact": 0,
+          "px": 98304,
+          "rgba": 6,
+          "visible": 6,
+          "alpha": 6,
+          "hidden": 0,
+          "log": [
+            "局部子带模型候选 296105 B",
+            "多尺度网络 296762 B",
+            "门控网络 296668 B",
+            "纹理预测 297531 B，原像素流 295579 B"
+          ],
+          "restored": "57fbec31f1cd8a1f7ce79316c7288c6cd23a9eb0132e085547fd81f25eb4a070",
+          "streams": [
+            {
+              "header": "4d4c4309fe",
+              "bytes": 295579
+            }
+          ],
+          "local_subband_shards": 0,
+          "internal_verify": false,
+          "external_check": "all RGBA including hidden RGB"
+        },
+        "saved": 0,
+        "pct": 0.0
+      }
+    ]
+  },
+  "summary": {
+    "file": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10679912,
+      "new": 10635840,
+      "saved": 44072,
+      "pct": 0.4126625762459466,
+      "total_pct": 47.90930538638912
+    },
+    "shared": {
+      "n": 635,
+      "src": 6217954,
+      "size": 3007964,
+      "new": 2995823,
+      "saved": 12141,
+      "pct": 0.40362850087301577,
+      "total_pct": 51.819794742772295
+    },
+    "pixel": {
+      "n": 635,
+      "src": 6217954,
+      "size": 2948067,
+      "new": 2935713,
+      "saved": 12354,
+      "pct": 0.4190542480886628,
+      "total_pct": 52.786511447334604
+    }
+  },
+  "paired_single": {
+    "medians": {
+      "enc": [
+        16.187258,
+        16.557895
+      ],
+      "dec": [
+        15.23814,
+        16.149057
+      ],
+      "size": [
+        454908,
+        453392
+      ]
+    },
+    "runs": [
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max",
+        "enc": 12.306497,
+        "dec": 12.623122,
+        "size": 454908,
+        "archive": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 0,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      },
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max --local-bands",
+        "enc": 16.557895,
+        "dec": 15.938246,
+        "size": 453392,
+        "archive": "a1b1fc0dbb5c425e6618dae649b00b7e1831c39e4684be2e739a175a6c3c4ddb",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "局部子带模型候选 441600 B",
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 1,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      },
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max --local-bands",
+        "enc": 15.890224,
+        "dec": 18.770717,
+        "size": 453392,
+        "archive": "a1b1fc0dbb5c425e6618dae649b00b7e1831c39e4684be2e739a175a6c3c4ddb",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "局部子带模型候选 441600 B",
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 1,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      },
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max",
+        "enc": 16.71197,
+        "dec": 17.730586,
+        "size": 454908,
+        "archive": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 0,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      },
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max",
+        "enc": 16.187258,
+        "dec": 15.23814,
+        "size": 454908,
+        "archive": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 0,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      },
+      {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "bandsTime",
+        "kind": "bytes",
+        "options": "--speed max --local-bands",
+        "enc": 16.793388,
+        "dec": 16.149057,
+        "size": 453392,
+        "archive": "a1b1fc0dbb5c425e6618dae649b00b7e1831c39e4684be2e739a175a6c3c4ddb",
+        "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "cpu": 10,
+        "exact": 1,
+        "log": [
+          "局部子带模型候选 441600 B",
+          "多尺度网络 443116 B",
+          "门控网络 447225 B",
+          "纹理预测 459545 B，原像素流 482442 B"
+        ],
+        "tag_hits": 1,
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "internal_verify": false
+      }
+    ]
+  },
+  "ablation": {
+    "units": "estimated bytes saved on replayed probabilities vs shared multiscale. Not archive sizes. Channel order is A,G,R,B.",
+    "values": {
+      "local": {
+        "skimage": {
+          "bytes_est": 716409,
+          "saving_est": 1819.6,
+          "by_channel": [
+            -0.0,
+            965.0,
+            443.9,
+            410.7
+          ]
+        },
+        "dense": {
+          "bytes_est": 559942,
+          "saving_est": 2206.9,
+          "by_channel": [
+            107.4,
+            1410.9,
+            370.2,
+            318.5
+          ]
+        },
+        "game": {
+          "bytes_est": 55549,
+          "saving_est": 105.3,
+          "by_channel": [
+            6.3,
+            92.7,
+            2.6,
+            3.7
+          ]
+        },
+        "kodak": {
+          "bytes_est": 2250912,
+          "saving_est": 9932.9,
+          "by_channel": [
+            0.0,
+            4237.3,
+            3485.1,
+            2210.5
+          ]
+        }
+      },
+      "cal": {
+        "skimage": {
+          "bytes_est": 716409,
+          "saving_est": 1340.4,
+          "by_channel": [
+            0.0,
+            549.5,
+            393.6,
+            397.2
+          ]
+        },
+        "dense": {
+          "bytes_est": 559942,
+          "saving_est": 1334.5,
+          "by_channel": [
+            72.1,
+            778.7,
+            248.9,
+            234.8
+          ]
+        },
+        "game": {
+          "bytes_est": 55549,
+          "saving_est": 107.4,
+          "by_channel": [
+            5.4,
+            93.8,
+            4.0,
+            4.2
+          ]
+        },
+        "kodak": {
+          "bytes_est": 2250912,
+          "saving_est": 6381.6,
+          "by_channel": [
+            0.0,
+            2456.3,
+            2359.7,
+            1565.6
+          ]
+        }
+      },
+      "nocdf": {
+        "skimage": {
+          "bytes_est": 716409,
+          "saving_est": 1265.8,
+          "by_channel": [
+            0.0,
+            532.9,
+            362.6,
+            370.2
+          ]
+        },
+        "dense": {
+          "bytes_est": 559942,
+          "saving_est": 1319.2,
+          "by_channel": [
+            73.3,
+            799.2,
+            225.3,
+            221.4
+          ]
+        },
+        "game": {
+          "bytes_est": 55549,
+          "saving_est": 99.5,
+          "by_channel": [
+            5.7,
+            87.3,
+            2.9,
+            3.7
+          ]
+        },
+        "kodak": {
+          "bytes_est": 2250912,
+          "saving_est": 6859.0,
+          "by_channel": [
+            0.0,
+            2375.2,
+            2560.3,
+            1923.5
+          ]
+        }
+      },
+      "global": {
+        "skimage": {
+          "bytes_est": 716409,
+          "saving_est": 1359.3,
+          "by_channel": [
+            -0.0,
+            594.7,
+            381.0,
+            383.6
+          ]
+        },
+        "dense": {
+          "bytes_est": 559942,
+          "saving_est": 1136.0,
+          "by_channel": [
+            26.6,
+            701.2,
+            220.1,
+            188.1
+          ]
+        },
+        "game": {
+          "bytes_est": 55549,
+          "saving_est": 78.7,
+          "by_channel": [
+            3.4,
+            72.2,
+            1.9,
+            1.2
+          ]
+        },
+        "kodak": {
+          "bytes_est": 2250912,
+          "saving_est": 5596.4,
+          "by_channel": [
+            0.0,
+            2305.0,
+            2018.1,
+            1273.3
+          ]
+        }
+      },
+      "static": {
+        "skimage": {
+          "bytes_est": 716409,
+          "saving_est": 855.6,
+          "by_channel": [
+            0.0,
+            164.1,
+            332.4,
+            359.2
+          ]
+        },
+        "dense": {
+          "bytes_est": 559942,
+          "saving_est": 536.7,
+          "by_channel": [
+            17.9,
+            250.9,
+            137.0,
+            130.9
+          ]
+        },
+        "game": {
+          "bytes_est": 55549,
+          "saving_est": 83.0,
+          "by_channel": [
+            3.3,
+            75.0,
+            2.9,
+            1.8
+          ]
+        },
+        "kodak": {
+          "bytes_est": 2250912,
+          "saving_est": 2593.3,
+          "by_channel": [
+            0.0,
+            567.2,
+            1273.4,
+            752.7
+          ]
+        }
+      }
+    },
+    "definitions": {
+      "static": "Only input slots 8..16 and global/partial-rank contexts.",
+      "global": "All inputs with global/partial-rank contexts.",
+      "cal": "Only slots 8..16 in all five contexts.",
+      "nocdf": "All five contexts and all features except histogram votes.",
+      "local": "Full model."
+    },
+    "method": "Replay of symbol contexts from the original multiscale streams. Sum of log2(p_new(actual)/p_old(actual))/8 for refined logical bits. All inputs and local state are recomputed causally. No archive headers or unchanged control bits enter these differences."
+  },
+  "paired_icons": {
+    "cpu": 6,
+    "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+    "results": [
+      {
+        "run": 1,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 69127,
+        "archive_sha256": "1fb7b40c1907bf96d0723684b4f92f44c016c0d8466190139ae1d056347bfa65",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.064985,
+        "decode_s": 1.9027,
+        "verified": true
+      },
+      {
+        "run": 1,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max",
+          "--local-bands"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 68866,
+        "archive_sha256": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.315186,
+        "decode_s": 2.161663,
+        "verified": true
+      },
+      {
+        "run": 1,
+        "saved_bytes": 261,
+        "saved_percent": 0.377566
+      },
+      {
+        "run": 2,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max",
+          "--local-bands"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 68866,
+        "archive_sha256": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.312081,
+        "decode_s": 2.099001,
+        "verified": true
+      },
+      {
+        "run": 2,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 69127,
+        "archive_sha256": "1fb7b40c1907bf96d0723684b4f92f44c016c0d8466190139ae1d056347bfa65",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.084721,
+        "decode_s": 1.900596,
+        "verified": true
+      },
+      {
+        "run": 2,
+        "saved_bytes": 261,
+        "saved_percent": 0.377566
+      },
+      {
+        "run": 3,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 69127,
+        "archive_sha256": "1fb7b40c1907bf96d0723684b4f92f44c016c0d8466190139ae1d056347bfa65",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.113643,
+        "decode_s": 1.902147,
+        "verified": true
+      },
+      {
+        "run": 3,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max",
+          "--local-bands"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 68866,
+        "archive_sha256": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.379222,
+        "decode_s": 2.13135,
+        "verified": true
+      },
+      {
+        "run": 3,
+        "saved_bytes": 261,
+        "saved_percent": 0.377566
+      },
+      {
+        "run": 4,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max",
+          "--local-bands"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 68866,
+        "archive_sha256": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.349353,
+        "decode_s": 2.128092,
+        "verified": true
+      },
+      {
+        "run": 4,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 69127,
+        "archive_sha256": "1fb7b40c1907bf96d0723684b4f92f44c016c0d8466190139ae1d056347bfa65",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.087027,
+        "decode_s": 1.918771,
+        "verified": true
+      },
+      {
+        "run": 4,
+        "saved_bytes": 261,
+        "saved_percent": 0.377566
+      },
+      {
+        "run": 5,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 69127,
+        "archive_sha256": "1fb7b40c1907bf96d0723684b4f92f44c016c0d8466190139ae1d056347bfa65",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.089619,
+        "decode_s": 1.919613,
+        "verified": true
+      },
+      {
+        "run": 5,
+        "flags": [
+          "--level",
+          "bytes",
+          "--threads",
+          "1",
+          "--memory-mib",
+          "2048",
+          "--no-resume",
+          "--no-verify",
+          "--speed",
+          "max",
+          "--local-bands"
+        ],
+        "count": 4,
+        "source_bytes": 167539,
+        "archive_bytes": 68866,
+        "archive_sha256": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+        "encoder_sha256": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+        "encode_s": 2.286382,
+        "decode_s": 2.11113,
+        "verified": true
+      },
+      {
+        "run": 5,
+        "saved_bytes": 261,
+        "saved_percent": 0.377566
+      }
+    ],
+    "description": "First four dense PNGs in filename order. Five alternating pairs after other runs and builds finished.",
+    "medians": {
+      "archive_bytes": [
+        69127,
+        68866
+      ],
+      "encode_s": [
+        2.087027,
+        2.315186
+      ],
+      "decode_s": [
+        1.9027,
+        2.128092
+      ]
+    }
+  },
+  "checks": {
+    "metadata": "Four 172x172 PNGs with tEXt and bytes after IEND. Current CLI read old and lite CLI read new. Old CLI read default output and rejected a local subband stream.",
+    "resume": "Same settings reused 3 complete records, toggle reused 0. Truncated footer and damaged record rejected.",
+    "combinations": [
+      "0 dense bytes ['--adaptive', '--local-bands'] 4 68664 bands marker True PASS",
+      "1 small bytes ['--adaptive', '--local-bands'] 80 15546 bands marker False PASS",
+      "2 dense bytes ['--context-mix', '--wavelet', '--local-bands'] 4 68814 bands marker True PASS",
+      "3 dense pixel ['--local-bands'] 4 67487 bands marker True PASS"
+    ]
+  }
+}

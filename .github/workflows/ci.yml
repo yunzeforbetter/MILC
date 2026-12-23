@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: rustc -Vv
+      - name: Test library, GUI, CLI and archive round trip
+        run: cargo test --locked --release --all-targets
+      - name: Validate Windows build and benchmark data
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call build_windows.cmd || exit /b 1
+          python -B benchmarks/report.py --check || exit /b 1
+          python -B benchmarks/compare.py assets "%RUNNER_TEMP%\milc-smoke.json" --label smoke --methods fast zip || exit /b 1

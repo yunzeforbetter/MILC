@@ -1,0 +1,1069 @@
+{
+  "date": "2026-12-21",
+  "platform": "Windows x64",
+  "rust": "1.97.1",
+  "level": "bytes",
+  "speed": "max",
+  "threads": 1,
+  "memory_mib": 2048,
+  "gpu": false,
+  "no_resume": true,
+  "built_in_verify": false,
+  "post_decode": "relative paths, file lengths, SHA-256 and streaming byte comparison",
+  "timing": "One run per group under variable concurrent load. Baseline from gated.json except graf. Same-binary ABBA timing reported separately.",
+  "previous_sha256": "78a7a2d48ac8d47670cbdec55a58b804e039a91d5a1959f9c4ca5f3260ae4f45",
+  "current_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+  "gui_sha256": "0014a983ce0df97e38bce6a64a40677f93d244b85b526e0ce1cf3bbd2fcaffe4",
+  "real_datasets": [
+    "icons",
+    "game",
+    "kodak",
+    "heldout",
+    "skimage",
+    "graf"
+  ],
+  "real_totals": {
+    "files": 759,
+    "source_bytes": 27569575,
+    "previous_bytes": 13783167,
+    "local_bytes": 13701751,
+    "current_bytes": 13674497,
+    "saved_bytes": 108670,
+    "saved_from_multiscale_local": 81416,
+    "saved_from_parameter_sharing": 27254
+  },
+  "controls": "noise6 is an independent synthetic control. subset, dense, sparse and single overlap the main sets.",
+  "local": "Reset ONLY the new multiscale weights between images; existing GLN and base sharing remain fixed.",
+  "groups": [
+    {
+      "dataset": "icons",
+      "previous_sha256": "06d61863171fc9d3218117c55cb8659a0de84efe5aa898ca7cc574939c28464f",
+      "current_sha256": "a8ad323ec4a9fc873ff31ee0b6fe2e35207a16adc9eb91b8aa4b2d237a2f88a2",
+      "previous_bytes": 3685211,
+      "current_bytes": 3669768,
+      "previous_pixels": 3667378,
+      "current_pixels": 3651935,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 13615,
+      "token_bytes": 1098,
+      "saved_bytes": 15443,
+      "side_streams_identical": true,
+      "files": 283,
+      "source_bytes": 8589529,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "byte_equal": true,
+      "shared_bases": true,
+      "old_encode_s": 705.551,
+      "old_decode_s": 195.469,
+      "new_encode_s": 673.23,
+      "new_decode_s": 196.89,
+      "local_bytes": 3680943,
+      "local_pixels": 3663110,
+      "local_sha256": "c1a3d77b9e29e14546173dfef18632057ff6786279e8f0d2acba86c42b2aca21",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 673.319,
+      "local_decode_s": 195.348,
+      "saved_from_multiscale_local": 4268,
+      "saved_from_parameter_sharing": 11175,
+      "diagnostics": [
+        "多尺度网络 3651925 B",
+        "门控网络 3667368 B",
+        "纹理预测 3775552 B，原像素流 4009001 B",
+        "PNG 联合建模 可回放动态头 16，调色板 0",
+        "PNG 联合匹配决策，含标记 1092 B，已有 1470 B",
+        "PNG 联合决策 1，候选 13601 B，已有 14961 B",
+        "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+        "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+        "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B",
+        "图块差分 注意力检索 283 帧，引用 560，旋转 168，设备 0 批，耗时 63 ms",
+        "图块差分 深度预测 3，复制 14827621 位，残差 38734432 位，候选 4262486 B，原图集 4273814 B",
+        "图块差分 注意力 3，预测 10832804 位，候选 4254686 B",
+        "图块差分 共享隐码 7，复制 13583633 位，残差 91006912 位，候选 4235003 B",
+        "图块差分 可逆耦合 3，翻转 13348501 位，共享状态命中 104184794 位，候选 4230050 B",
+        "图块差分 低秩多尺度 3，两级翻转 [14055578, 3846651]，候选 4226052 B",
+        "图块差分 局部颜色回归候选 4218024 B",
+        "图块差分 多尺度独立候选 4221805 B",
+        "图块差分 共享隐变量直编候选 4229321 B",
+        "图块差分 分层 7，底图复制 3，参考同色 1439146，纹理 3335 块，联合色差 2839840 对，索引或灰度 0，候选 4218024 B，已有 4292135 B",
+        "PNG 联合建模 可回放动态头 16，调色板 0",
+        "PNG 联合匹配决策，含标记 1088 B，已有 1474 B",
+        "PNG 联合决策 1，候选 13545 B，已有 14926 B",
+        "极限择优，跨图共享 4235803 B，原候选 3669768 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 3663100 B",
+        "门控网络 3667368 B",
+        "纹理预测 3775552 B，原像素流 4009001 B",
+        "PNG 联合建模 可回放动态头 16，调色板 0",
+        "PNG 联合匹配决策，含标记 1092 B，已有 1470 B",
+        "PNG 联合决策 1，候选 13601 B，已有 14961 B",
+        "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+        "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+        "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B",
+        "图块差分 注意力检索 283 帧，引用 560，旋转 168，设备 0 批，耗时 68 ms",
+        "图块差分 深度预测 3，复制 14827621 位，残差 38734432 位，候选 4262486 B，原图集 4273814 B",
+        "图块差分 注意力 3，预测 10832804 位，候选 4254686 B",
+        "图块差分 共享隐码 7，复制 13583633 位，残差 91006912 位，候选 4235003 B",
+        "图块差分 可逆耦合 3，翻转 13348501 位，共享状态命中 104184794 位，候选 4230050 B",
+        "图块差分 低秩多尺度 3，两级翻转 [14055578, 3846651]，候选 4226052 B",
+        "图块差分 局部颜色回归候选 4218024 B",
+        "图块差分 多尺度独立候选 4221805 B",
+        "图块差分 共享隐变量直编候选 4229321 B",
+        "图块差分 分层 7，底图复制 3，参考同色 1439146，纹理 3335 块，联合色差 2839840 对，索引或灰度 0，候选 4218024 B，已有 4292135 B",
+        "PNG 联合建模 可回放动态头 16，调色板 0",
+        "PNG 联合匹配决策，含标记 1088 B，已有 1474 B",
+        "PNG 联合决策 1，候选 13545 B，已有 14926 B",
+        "极限择优，跨图共享 4235803 B，原候选 3680943 B"
+      ]
+    },
+    {
+      "dataset": "game",
+      "previous_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "current_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "previous_bytes": 84672,
+      "current_bytes": 84672,
+      "previous_pixels": 54728,
+      "current_pixels": 54728,
+      "previous_tag": "42464143",
+      "current_tag": "42464143",
+      "structure_bytes": 23769,
+      "token_bytes": 1295,
+      "saved_bytes": 0,
+      "side_streams_identical": true,
+      "files": 447,
+      "source_bytes": 159436,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "byte_equal": true,
+      "shared_bases": true,
+      "old_encode_s": 73.251,
+      "old_decode_s": 1.398,
+      "new_encode_s": 59.516,
+      "new_decode_s": 1.153,
+      "local_bytes": 84672,
+      "local_pixels": 54728,
+      "local_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "local_tag": "42464143",
+      "local_byte_equal": true,
+      "local_encode_s": 63.596,
+      "local_decode_s": 1.119,
+      "saved_from_multiscale_local": 0,
+      "saved_from_parameter_sharing": 0,
+      "diagnostics": [
+        "多尺度网络 27210 B",
+        "门控网络 27253 B",
+        "纹理预测 27408 B，原像素流 27740 B",
+        "PNG 联合建模 可回放动态头 4，调色板 0",
+        "PNG 联合匹配决策，含标记 376 B，已有 575 B",
+        "PNG 联合决策 1，候选 1045 B，已有 1104 B",
+        "多尺度网络 58909 B",
+        "门控网络 58945 B",
+        "纹理预测 59233 B，原像素流 59697 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23750 B，已有 24379 B",
+        "PNG 联合决策 3，候选 23920 B，已有 23750 B",
+        "索引 PNG plain 试编 88900 B，当前最小 103289 B",
+        "多尺度网络 65362 B",
+        "门控网络 65393 B",
+        "纹理预测 65627 B，原像素流 66149 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23764 B，已有 24410 B",
+        "PNG 联合决策 3，候选 23937 B，已有 23764 B",
+        "索引 PNG recent 试编 95367 B，当前最小 88900 B",
+        "多尺度网络 63557 B",
+        "门控网络 63576 B",
+        "纹理预测 63818 B，原像素流 64127 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23764 B，已有 24400 B",
+        "PNG 联合决策 3，候选 23940 B，已有 23764 B",
+        "索引 PNG adj 试编 93562 B，当前最小 88900 B",
+        "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+        "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+        "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+        "图块差分 注意力检索 443 帧，引用 69，旋转 13，设备 0 批，耗时 7 ms",
+        "图块差分 深度预测 3，复制 321062 位，残差 272920 位，候选 58615 B，原图集 58890 B",
+        "图块差分 注意力 3，预测 657248 位，候选 57765 B",
+        "图块差分 共享隐码 7，复制 687212 位，残差 766440 位，候选 55299 B",
+        "图块差分 可逆耦合 3，翻转 669289 位，共享状态命中 1408934 位，候选 54765 B",
+        "图块差分 低秩多尺度 3，两级翻转 [666521, 29964]，候选 54718 B",
+        "图块差分 局部颜色回归候选 54745 B",
+        "图块差分 多尺度独立候选 54737 B",
+        "图块差分 共享隐变量直编候选 54892 B",
+        "图块差分 分层 7，底图复制 2，参考同色 53679，纹理 363 块，联合色差 16573 对，索引或灰度 8917，候选 54718 B，已有 59606 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1289 B，已有 1585 B",
+        "PNG 联合决策 1，候选 23989 B，已有 24665 B",
+        "PNG 联合决策 3，候选 23755 B，已有 23989 B",
+        "极限择优，跨图共享 84672 B，原候选 88900 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 27180 B",
+        "门控网络 27253 B",
+        "纹理预测 27408 B，原像素流 27740 B",
+        "PNG 联合建模 可回放动态头 4，调色板 0",
+        "PNG 联合匹配决策，含标记 376 B，已有 575 B",
+        "PNG 联合决策 1，候选 1045 B，已有 1104 B",
+        "多尺度网络 58794 B",
+        "门控网络 58945 B",
+        "纹理预测 59233 B，原像素流 59697 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23750 B，已有 24379 B",
+        "PNG 联合决策 3，候选 23920 B，已有 23750 B",
+        "索引 PNG plain 试编 88785 B，当前最小 103259 B",
+        "多尺度网络 65269 B",
+        "门控网络 65393 B",
+        "纹理预测 65627 B，原像素流 66149 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23764 B，已有 24410 B",
+        "PNG 联合决策 3，候选 23937 B，已有 23764 B",
+        "索引 PNG recent 试编 95274 B，当前最小 88785 B",
+        "多尺度网络 63475 B",
+        "门控网络 63576 B",
+        "纹理预测 63818 B，原像素流 64127 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1283 B，已有 1594 B",
+        "PNG 联合决策 1，候选 23764 B，已有 24400 B",
+        "PNG 联合决策 3，候选 23940 B，已有 23764 B",
+        "索引 PNG adj 试编 93480 B，当前最小 88785 B",
+        "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+        "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+        "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B",
+        "图块差分 注意力检索 443 帧，引用 69，旋转 13，设备 0 批，耗时 5 ms",
+        "图块差分 深度预测 3，复制 321062 位，残差 272920 位，候选 58615 B，原图集 58890 B",
+        "图块差分 注意力 3，预测 657248 位，候选 57765 B",
+        "图块差分 共享隐码 7，复制 687212 位，残差 766440 位，候选 55299 B",
+        "图块差分 可逆耦合 3，翻转 669289 位，共享状态命中 1408934 位，候选 54765 B",
+        "图块差分 低秩多尺度 3，两级翻转 [666521, 29964]，候选 54718 B",
+        "图块差分 局部颜色回归候选 54745 B",
+        "图块差分 多尺度独立候选 54737 B",
+        "图块差分 共享隐变量直编候选 54892 B",
+        "图块差分 分层 7，底图复制 2，参考同色 53679，纹理 363 块，联合色差 16573 对，索引或灰度 8917，候选 54718 B，已有 59606 B",
+        "PNG 联合建模 可回放动态头 58，调色板 324",
+        "PNG 联合匹配决策，含标记 1289 B，已有 1585 B",
+        "PNG 联合决策 1，候选 23989 B，已有 24665 B",
+        "PNG 联合决策 3，候选 23755 B，已有 23989 B",
+        "极限择优，跨图共享 84672 B，原候选 88785 B"
+      ]
+    },
+    {
+      "dataset": "kodak",
+      "previous_sha256": "4fa418ee01e93374ee984986433f042caa8c7763d6b10af72068c104ed8c8729",
+      "current_sha256": "1aab5b30d17ad82ed4c62000e9d87ff28193519d611fa1dd4e34fa764edb7132",
+      "previous_bytes": 2317205,
+      "current_bytes": 2293736,
+      "previous_pixels": 2278440,
+      "current_pixels": 2254971,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 9056,
+      "token_bytes": 29517,
+      "saved_bytes": 23469,
+      "side_streams_identical": true,
+      "files": 6,
+      "source_bytes": 4620637,
+      "manifest_sha256": "449769d53fbeb61a4c7b5e25fb725ccffa4ce45f09a38932c12edc71a8529d70",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 116.545,
+      "old_decode_s": 77.299,
+      "new_encode_s": 133.681,
+      "new_decode_s": 100.991,
+      "local_bytes": 2296731,
+      "local_pixels": 2257966,
+      "local_sha256": "458e10ad94cda1b2c31d3d6cebaf69446ffc9c3cf9c8b85079a1b1ed66e18169",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 131.748,
+      "local_decode_s": 100.61,
+      "saved_from_multiscale_local": 20474,
+      "saved_from_parameter_sharing": 2995,
+      "diagnostics": [
+        "多尺度网络 2254961 B",
+        "门控网络 2278430 B",
+        "纹理预测 2351587 B，原像素流 2488847 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 2257956 B",
+        "门控网络 2278430 B",
+        "纹理预测 2351587 B，原像素流 2488847 B"
+      ]
+    },
+    {
+      "dataset": "heldout",
+      "previous_sha256": "ef9911a0524e7775ced847d335f3590f8166574019016eb0cec6d68c2cc9a87f",
+      "current_sha256": "a0e9df5a9f749bcad6b73ff6babac5a166ad0bf276a742520f6d5da30b3385d9",
+      "previous_bytes": 5637191,
+      "current_bytes": 5583201,
+      "previous_pixels": 5096629,
+      "current_pixels": 5042639,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 18738,
+      "token_bytes": 521564,
+      "saved_bytes": 53990,
+      "side_streams_identical": true,
+      "files": 18,
+      "source_bytes": 10773668,
+      "manifest_sha256": "26c6e66ec67f68e939eaadad1c39aaa2381aaad8964173c85a837be73b85c844",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 405.822,
+      "old_decode_s": 249.299,
+      "new_encode_s": 396.254,
+      "new_decode_s": 224.898,
+      "local_bytes": 5594526,
+      "local_pixels": 5053964,
+      "local_sha256": "5c0f47a285ecc90035666b43ce47e2ce58ee5beb8f6fc9a2c4a195120ce5fcb7",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 395.041,
+      "local_decode_s": 225.693,
+      "saved_from_multiscale_local": 42665,
+      "saved_from_parameter_sharing": 11325,
+      "diagnostics": [
+        "多尺度网络 5042629 B",
+        "门控网络 5096619 B",
+        "纹理预测 5258382 B，原像素流 5560822 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 5053954 B",
+        "门控网络 5096619 B",
+        "纹理预测 5258382 B，原像素流 5560822 B"
+      ]
+    },
+    {
+      "dataset": "skimage",
+      "previous_sha256": "fc270dc1ff1f5cf4f632455e92c31128dbf0c017cf31216ca5c84c49f5d8ccb4",
+      "current_sha256": "da39235f03d20d5679bb3514a8dcbed3ee85e99a1ea5b598df4f9acea4e407b0",
+      "previous_bytes": 725843,
+      "current_bytes": 722767,
+      "previous_pixels": 720305,
+      "current_pixels": 717229,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 5336,
+      "token_bytes": 14,
+      "saved_bytes": 3076,
+      "side_streams_identical": true,
+      "files": 3,
+      "source_bytes": 1498773,
+      "manifest_sha256": "1d55750a1299de24dfdaf0003e2b93a33d08a9b6ca494db535d4adde5e35f210",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 40.81,
+      "old_decode_s": 22.881,
+      "new_encode_s": 44.929,
+      "new_decode_s": 29.571,
+      "local_bytes": 723292,
+      "local_pixels": 717754,
+      "local_sha256": "25a2719219ea6cc31b27ebf6947c022d4c2d6ffc77515d7c2a643a8b49b04b38",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 36.63,
+      "local_decode_s": 24.49,
+      "saved_from_multiscale_local": 2551,
+      "saved_from_parameter_sharing": 525,
+      "diagnostics": [
+        "多尺度网络 717219 B",
+        "门控网络 720295 B",
+        "纹理预测 737737 B，原像素流 759894 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 717744 B",
+        "门控网络 720295 B",
+        "纹理预测 737737 B，原像素流 759894 B"
+      ]
+    },
+    {
+      "dataset": "graf",
+      "previous_sha256": "8a09270a98acd977c77cd10d0ed3fbe412009e38e2b099808fdf19165d2ad28b",
+      "current_sha256": "d514449af85efdf9b347389ff7580f2e5f5abd327a3823cadfae9ba429c62b84",
+      "previous_bytes": 1333045,
+      "current_bytes": 1320353,
+      "previous_pixels": 1332717,
+      "current_pixels": 1320025,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 158,
+      "token_bytes": 14,
+      "saved_bytes": 12692,
+      "side_streams_identical": true,
+      "files": 2,
+      "source_bytes": 1927532,
+      "manifest_sha256": "0f622c7e6c44dce3cd31258d4278b5205fd8655fd8ae140ce8c325a77f521975",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 72.424,
+      "old_decode_s": 37.461,
+      "new_encode_s": 78.544,
+      "new_decode_s": 44.011,
+      "local_bytes": 1321587,
+      "local_pixels": 1321259,
+      "local_sha256": "e6d9a1a3b4cf1b98b9f9fc0bc8cc6f8d46a8fb093e7cd64f6ba5fbf724c10645",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 78.796,
+      "local_decode_s": 44.216,
+      "saved_from_multiscale_local": 11458,
+      "saved_from_parameter_sharing": 1234,
+      "diagnostics": [
+        "多尺度网络 1320015 B",
+        "门控网络 1332707 B",
+        "纹理预测 1378213 B，原像素流 1413265 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 1321249 B",
+        "门控网络 1332707 B",
+        "纹理预测 1378213 B，原像素流 1413265 B"
+      ]
+    },
+    {
+      "dataset": "noise6",
+      "previous_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "current_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "previous_bytes": 270771,
+      "current_bytes": 270771,
+      "previous_pixels": 270415,
+      "current_pixels": 270415,
+      "previous_tag": "4d4c4304",
+      "current_tag": "4d4c4304",
+      "structure_bytes": 158,
+      "token_bytes": 14,
+      "saved_bytes": 0,
+      "side_streams_identical": true,
+      "files": 6,
+      "source_bytes": 271500,
+      "manifest_sha256": "94013987330511228923177598cc306525737dca11795f96377eed3e245523cb",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 6.026,
+      "old_decode_s": 0.097,
+      "new_encode_s": 4.438,
+      "new_decode_s": 0.043,
+      "local_bytes": 270771,
+      "local_pixels": 270415,
+      "local_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "local_tag": "4d4c4304",
+      "local_byte_equal": true,
+      "local_encode_s": 4.461,
+      "local_decode_s": 0.031,
+      "saved_from_multiscale_local": 0,
+      "saved_from_parameter_sharing": 0,
+      "diagnostics": [
+        "多尺度网络 272398 B",
+        "门控网络 272215 B",
+        "纹理预测 272662 B，原像素流 270995 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 273314 B",
+        "门控网络 272215 B",
+        "纹理预测 272662 B，原像素流 270995 B"
+      ]
+    },
+    {
+      "dataset": "subset",
+      "previous_sha256": "0b5b1f876820460c0738eef68a79e57558fa07a67060d0ef408d7593d1892c05",
+      "current_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+      "previous_bytes": 399140,
+      "current_bytes": 397465,
+      "previous_pixels": 396066,
+      "current_pixels": 394391,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 2456,
+      "token_bytes": 14,
+      "saved_bytes": 1675,
+      "side_streams_identical": true,
+      "files": 29,
+      "source_bytes": 841446,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 42.848,
+      "old_decode_s": 18.584,
+      "new_encode_s": 37.532,
+      "new_decode_s": 20.435,
+      "local_bytes": 398333,
+      "local_pixels": 395259,
+      "local_sha256": "6d7eb3d5a19b81b60f93d4b3babf91cab6966e353967672a6429cbaa733b75cc",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 39.49,
+      "local_decode_s": 18.799,
+      "saved_from_multiscale_local": 807,
+      "saved_from_parameter_sharing": 868,
+      "diagnostics": [
+        "多尺度网络 394381 B",
+        "门控网络 396056 B",
+        "纹理预测 408083 B，原像素流 432776 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 395249 B",
+        "门控网络 396056 B",
+        "纹理预测 408083 B，原像素流 432776 B"
+      ]
+    },
+    {
+      "dataset": "dense",
+      "previous_sha256": "13fdcc7fd5e040838fd3d843617f739cdbdf7f75ad518ed9c8b73b5f0145d724",
+      "current_sha256": "90a9c63a6239fc22df74d58a4bb14dd0f03f27d455822d186c992470f0b892c5",
+      "previous_bytes": 587580,
+      "current_bytes": 585268,
+      "previous_pixels": 583462,
+      "current_pixels": 581150,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 3102,
+      "token_bytes": 444,
+      "saved_bytes": 2312,
+      "side_streams_identical": true,
+      "files": 32,
+      "source_bytes": 1300489,
+      "manifest_sha256": "5a46a6118fe427b1f5166e330cb8af52264feeb608e04fca65c4b3b01d31104a",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 57.601,
+      "old_decode_s": 23.44,
+      "new_encode_s": 69.938,
+      "new_decode_s": 29.221,
+      "local_bytes": 586851,
+      "local_pixels": 582733,
+      "local_sha256": "72902eeb34b315780d86d9c3c8c60e7d20c34b04c6d4246b88534ae669d13af1",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 55.287,
+      "local_decode_s": 22.589,
+      "saved_from_multiscale_local": 729,
+      "saved_from_parameter_sharing": 1583,
+      "diagnostics": [
+        "多尺度网络 581140 B",
+        "门控网络 583452 B",
+        "纹理预测 598534 B，原像素流 630479 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 582723 B",
+        "门控网络 583452 B",
+        "纹理预测 598534 B，原像素流 630479 B"
+      ]
+    },
+    {
+      "dataset": "sparse",
+      "previous_sha256": "e0e9c9b6d7b25000cebd704b80f764cc27e95b5c009bd2b75773cd7ada6a09ea",
+      "current_sha256": "fc3146b4812b8be1a533da380a6c56de0fece92664c9cf0999e64871b74f3134",
+      "previous_bytes": 250711,
+      "current_bytes": 249538,
+      "previous_pixels": 247919,
+      "current_pixels": 246746,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 2198,
+      "token_bytes": 14,
+      "saved_bytes": 1173,
+      "side_streams_identical": true,
+      "files": 32,
+      "source_bytes": 617356,
+      "manifest_sha256": "a0bc0a5e8127f90e8ba5a1188f085f12d9f2ff10f5b2d820907c45acfbe6290b",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 47.407,
+      "old_decode_s": 16.218,
+      "new_encode_s": 59.136,
+      "new_decode_s": 22.625,
+      "local_bytes": 250095,
+      "local_pixels": 247303,
+      "local_sha256": "1276866f4312f385d6dc88e8a899241e06bbb3ce794425f7dc5c8c55c2cc43b0",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 41.51,
+      "local_decode_s": 15.497,
+      "saved_from_multiscale_local": 616,
+      "saved_from_parameter_sharing": 557,
+      "diagnostics": [
+        "多尺度网络 246736 B",
+        "门控网络 247909 B",
+        "纹理预测 256560 B，原像素流 273014 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 247293 B",
+        "门控网络 247909 B",
+        "纹理预测 256560 B，原像素流 273014 B"
+      ]
+    },
+    {
+      "dataset": "single",
+      "previous_sha256": "906ae76db9c7e099cd0949802a7787a78a391671fb15ea42b962fa4cb49f134f",
+      "current_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+      "previous_bytes": 459017,
+      "current_bytes": 454908,
+      "previous_pixels": 447235,
+      "current_pixels": 443126,
+      "previous_tag": "4d4c430e",
+      "current_tag": "4d4c430f",
+      "structure_bytes": 3282,
+      "token_bytes": 8348,
+      "saved_bytes": 4109,
+      "side_streams_identical": true,
+      "files": 1,
+      "source_bytes": 822712,
+      "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+      "byte_equal": true,
+      "shared_bases": false,
+      "old_encode_s": 13.277,
+      "old_decode_s": 12.033,
+      "new_encode_s": 18.134,
+      "new_decode_s": 15.385,
+      "local_bytes": 454908,
+      "local_pixels": 443126,
+      "local_sha256": "ca294512cf4f078588f6cfd349678290ae44a03e4d91beb1b80a2bb300cfe0c7",
+      "local_tag": "4d4c4310",
+      "local_byte_equal": true,
+      "local_encode_s": 14.495,
+      "local_decode_s": 14.08,
+      "saved_from_multiscale_local": 4109,
+      "saved_from_parameter_sharing": 0,
+      "diagnostics": [
+        "多尺度网络 443116 B",
+        "门控网络 447225 B",
+        "纹理预测 459545 B，原像素流 482442 B"
+      ],
+      "local_diagnostics": [
+        "多尺度网络 443116 B",
+        "门控网络 447225 B",
+        "纹理预测 459545 B，原像素流 482442 B"
+      ]
+    }
+  ],
+  "photos": {
+    "suite": "Kodak Lossless True Color Image Suite",
+    "source": "https://r0k.us/graphics/kodak/",
+    "development": [
+      "01",
+      "05",
+      "08",
+      "13",
+      "18",
+      "24"
+    ],
+    "held_out": "remaining 18 files of the same suite. Different archives for each group."
+  },
+  "skimage": {
+    "source": "https://github.com/scikit-image/scikit-image/tree/v0.21.0/skimage/data",
+    "files": [
+      {
+        "file": "astronaut.png",
+        "size": 791555,
+        "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+      },
+      {
+        "file": "chelsea.png",
+        "size": 240512,
+        "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+      },
+      {
+        "file": "coffee.png",
+        "size": 466706,
+        "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+      }
+    ]
+  },
+  "graf": {
+    "source": "https://github.com/opencv/opencv/tree/4.10.0/samples/data",
+    "files": [
+      {
+        "file": "graf1.png",
+        "size": 951440,
+        "sha256": "1504b769303c7bde00fa578eeaad3c68e02aceabeb1242e556f1f8d19e4bdea5"
+      },
+      {
+        "file": "graf3.png",
+        "size": 976092,
+        "sha256": "492e0e96f21748d093e1a29f4dbfd46528bd75966937e85ce7c8abc0f361fc15"
+      }
+    ]
+  },
+  "old_archives_read_by_current": {
+    "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+    "groups": [
+      {
+        "dataset": "icons",
+        "archive_sha256": "06d61863171fc9d3218117c55cb8659a0de84efe5aa898ca7cc574939c28464f",
+        "files": 283,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "source_bytes": 8589529,
+        "byte_equal": true
+      },
+      {
+        "dataset": "game",
+        "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+        "files": 447,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "source_bytes": 159436,
+        "byte_equal": true
+      }
+    ]
+  },
+  "boundary": {
+    "cases": [
+      {
+        "case": "single",
+        "files": 1,
+        "archive_bytes": 526,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "fast",
+        "files": 11,
+        "archive_bytes": 2812,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "mixed",
+        "files": 11,
+        "archive_bytes": 1768,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "balanced",
+        "files": 11,
+        "archive_bytes": 2023,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "high",
+        "files": 1,
+        "archive_bytes": 510,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "max",
+        "files": 1,
+        "archive_bytes": 323,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "pixel",
+        "files": 1,
+        "archive_bytes": 354,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "visual",
+        "files": 1,
+        "archive_bytes": 327,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-zero",
+        "files": 1,
+        "archive_bytes": 240,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-full",
+        "files": 1,
+        "archive_bytes": 296,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      }
+    ],
+    "constructed_legacy_containers": [
+      "MILC1",
+      "MILC2"
+    ],
+    "clean_rejections": 8,
+    "previous_sha256": "78a7a2d48ac8d47670cbdec55a58b804e039a91d5a1959f9c4ca5f3260ae4f45",
+    "current_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+    "multiscale": {
+      "archive_sha256": "da39235f03d20d5679bb3514a8dcbed3ee85e99a1ea5b598df4f9acea4e407b0",
+      "previous_reader_rejected": true,
+      "previous_reader_rejected_inner": true,
+      "inner_byte_equal": true,
+      "invalid_flags_rejected": [
+        0,
+        1,
+        126,
+        190,
+        255
+      ]
+    }
+  },
+  "local_boundary": {
+    "archive_sha256": "6d7eb3d5a19b81b60f93d4b3babf91cab6966e353967672a6429cbaa733b75cc",
+    "previous_reader_rejected": true,
+    "previous_reader_rejected_inner": true,
+    "inner_byte_equal": true,
+    "invalid_flags_rejected": [
+      0,
+      1,
+      126,
+      190,
+      255
+    ]
+  },
+  "blocks": {
+    "dataset": "blocks",
+    "archive_sha256": "724d9b1fb35154aab75a40d99c48d7532d4e05c04fc3fdd1b04971577345ba17",
+    "files": 55,
+    "manifest_sha256": "e87a888361caba5f583a27c59ea80fcd8a0c55a92421cb57b7347deac4a84f8a",
+    "source_bytes": 2157132,
+    "byte_equal": true,
+    "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+    "choices": [
+      "极限择优，跨图共享 721828 B，原候选 722035 B",
+      "极限择优，跨图共享 717953 B，原候选 718247 B"
+    ],
+    "archive_bytes": 2150522,
+    "rejected": [
+      "changed",
+      "truncated"
+    ]
+  },
+  "initial_without_nearby_error_feedback": [
+    {
+      "executable_sha256": "cb954e9de873b7ba5a5fe0f88556cc3d52992ddd0bfdbfe347ad32026baf9cc3",
+      "speed": "max",
+      "shared_bases": false,
+      "groups": [
+        {
+          "dataset": "subset",
+          "byte_equal": true,
+          "archive_sha256": "3865095ffd8f08517e6621c96bc5c1fc7be6f6db38e34fcca9f7ae2a9b5d6ad1",
+          "files": 29,
+          "source_bytes": 841446,
+          "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+          "archive_bytes": 397800,
+          "encode_s": 41.743,
+          "decode_s": 20.825,
+          "verified": true,
+          "diagnostics": [
+            "多尺度网络 394716 B",
+            "门控网络 396056 B",
+            "纹理预测 408083 B，原像素流 432776 B"
+          ]
+        }
+      ]
+    },
+    {
+      "executable_sha256": "cb954e9de873b7ba5a5fe0f88556cc3d52992ddd0bfdbfe347ad32026baf9cc3",
+      "speed": "max",
+      "shared_bases": false,
+      "groups": [
+        {
+          "dataset": "single",
+          "byte_equal": true,
+          "archive_sha256": "294703a719348181781018af139428035651b9d473f9efa7ef54cd2e7788ed32",
+          "files": 1,
+          "source_bytes": 822712,
+          "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+          "archive_bytes": 455555,
+          "encode_s": 16.141,
+          "decode_s": 15.841,
+          "verified": true,
+          "diagnostics": [
+            "多尺度网络 443763 B",
+            "门控网络 447225 B",
+            "纹理预测 459545 B，原像素流 482442 B"
+          ]
+        }
+      ]
+    },
+    {
+      "executable_sha256": "cb954e9de873b7ba5a5fe0f88556cc3d52992ddd0bfdbfe347ad32026baf9cc3",
+      "speed": "max",
+      "shared_bases": false,
+      "groups": [
+        {
+          "dataset": "subset",
+          "byte_equal": true,
+          "archive_sha256": "36d709d65fcfa1e57a64dc40687d528395c3bec11216bdb46a021d3b5b26e614",
+          "files": 29,
+          "source_bytes": 841446,
+          "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+          "archive_bytes": 398461,
+          "encode_s": 42.113,
+          "decode_s": 20.939,
+          "verified": true,
+          "diagnostics": [
+            "多尺度网络 395377 B",
+            "门控网络 396056 B",
+            "纹理预测 408083 B，原像素流 432776 B"
+          ]
+        }
+      ]
+    }
+  ],
+  "end_to_end_single": [
+    {
+      "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+      "speed": "max",
+      "shared_bases": false,
+      "requested_multiscale": "off",
+      "groups": [
+        {
+          "dataset": "single",
+          "byte_equal": true,
+          "archive_sha256": "906ae76db9c7e099cd0949802a7787a78a391671fb15ea42b962fa4cb49f134f",
+          "files": 1,
+          "source_bytes": 822712,
+          "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+          "archive_bytes": 459017,
+          "encode_s": 15.284,
+          "decode_s": 14.554,
+          "verified": true,
+          "diagnostics": [
+            "门控网络 447225 B",
+            "纹理预测 459545 B，原像素流 482442 B"
+          ]
+        }
+      ]
+    },
+    {
+      "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+      "speed": "max",
+      "shared_bases": false,
+      "requested_multiscale": "shared",
+      "groups": [
+        {
+          "dataset": "single",
+          "byte_equal": true,
+          "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+          "files": 1,
+          "source_bytes": 822712,
+          "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+          "archive_bytes": 454908,
+          "encode_s": 15.909,
+          "decode_s": 14.989,
+          "verified": true,
+          "diagnostics": [
+            "多尺度网络 443116 B",
+            "门控网络 447225 B",
+            "纹理预测 459545 B，原像素流 482442 B"
+          ]
+        }
+      ]
+    },
+    {
+      "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+      "speed": "max",
+      "shared_bases": false,
+      "requested_multiscale": "shared",
+      "groups": [
+        {
+          "dataset": "single",
+          "byte_equal": true,
+          "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+          "files": 1,
+          "source_bytes": 822712,
+          "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+          "archive_bytes": 454908,
+          "encode_s": 15.137,
+          "decode_s": 14.98,
+          "verified": true,
+          "diagnostics": [
+            "多尺度网络 443116 B",
+            "门控网络 447225 B",
+            "纹理预测 459545 B，原像素流 482442 B"
+          ]
+        }
+      ]
+    },
+    {
+      "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+      "speed": "max",
+      "shared_bases": false,
+      "requested_multiscale": "off",
+      "groups": [
+        {
+          "dataset": "single",
+          "byte_equal": true,
+          "archive_sha256": "906ae76db9c7e099cd0949802a7787a78a391671fb15ea42b962fa4cb49f134f",
+          "files": 1,
+          "source_bytes": 822712,
+          "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+          "archive_bytes": 459017,
+          "encode_s": 15.02,
+          "decode_s": 13.818,
+          "verified": true,
+          "diagnostics": [
+            "门控网络 447225 B",
+            "纹理预测 459545 B，原像素流 482442 B"
+          ]
+        }
+      ]
+    }
+  ],
+  "two_shards": {
+    "executable_sha256": "b1854c96634a994a873af867a769d42e404d35d2b8da7cc95d9cd0865520a893",
+    "repeats": [
+      {
+        "dataset": "two-0",
+        "archive_sha256": "51fc9647bbf768d74e30f6d2e566b0daee1209ea1557e7de088d6a43d6219422",
+        "files": 29,
+        "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+        "source_bytes": 841446,
+        "byte_equal": true,
+        "archive_bytes": 400915,
+        "shards": [
+          {
+            "tag": "4d4c430ffe",
+            "size": 195407
+          },
+          {
+            "tag": "4d4c430ffe",
+            "size": 201699
+          }
+        ],
+        "encode_with_verification_s": 42.19
+      },
+      {
+        "dataset": "two-1",
+        "archive_sha256": "51fc9647bbf768d74e30f6d2e566b0daee1209ea1557e7de088d6a43d6219422",
+        "files": 29,
+        "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+        "source_bytes": 841446,
+        "byte_equal": true,
+        "archive_bytes": 400915,
+        "shards": [
+          {
+            "tag": "4d4c430ffe",
+            "size": 195407
+          },
+          {
+            "tag": "4d4c430ffe",
+            "size": 201699
+          }
+        ],
+        "encode_with_verification_s": 45.16
+      }
+    ]
+  },
+  "tests": {
+    "normal": 143,
+    "additional": 2
+  }
+}

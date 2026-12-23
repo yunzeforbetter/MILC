@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-18",
+  "units": {
+    "sizes": "bytes",
+    "time": "seconds"
+  },
+  "png_source": {
+    "dataset": "p_temp",
+    "count": 33,
+    "source": 2759403289,
+    "input_sha": "38c16fbc2221843636d399d399377deeeae08326134529ab61159d856cec5996",
+    "exe_sha": "bfe4170ed0f0073a7516246e5d39e8a31ef30041e9544a25bf1e024dd3285a4d",
+    "size": 2194997038,
+    "archive_sha": "73c551f74ff424f47190b1a8b9407eee425ff4ee2f2906f62bd9bdd03b133d40",
+    "encode": 84.44,
+    "decode": 33.198,
+    "verified": true,
+    "tags": {
+      "P16Z": 33
+    },
+    "options": [
+      "--threads",
+      "1",
+      "--level",
+      "bytes",
+      "--memory-mib",
+      "2048",
+      "--speed",
+      "balanced",
+      "--no-verify"
+    ]
+  },
+  "layers": {
+    "count": 33,
+    "unique_high_rgb": 1,
+    "high_alpha_min": 255,
+    "high_alpha_max": 255,
+    "unique_low_rgb": 33,
+    "unique_low_alpha": 33,
+    "low_bytes": 2191404600
+  },
+  "cipher": {
+    "chunks": 219123,
+    "duplicates": 0,
+    "duplicate_bytes": 0,
+    "candidates": 261,
+    "candidate_bytes": 2052644,
+    "delta_wins": 0,
+    "net_delta_saved": 0,
+    "bytes": 2191377576,
+    "seconds": 7.391,
+    "png_count": 33,
+    "package": 2191382762,
+    "envelope_meta": 5186,
+    "source_verified": true
+  },
+  "historical_zip_only": {
+    "structured_bytes": 1997294870,
+    "verified_files": 75277,
+    "original_bytes": 10039448606
+  },
+  "planar_zip_only": {
+    "size": 10056275172,
+    "stats": {
+      "tga_spans": 129,
+      "tga_bytes": 3570141056,
+      "cluster_candidates": 282083,
+      "duplicate_bytes": 2368363701,
+      "duplicates": 124006,
+      "chunks": 751928,
+      "unique": 627922,
+      "index": 3621090,
+      "trial": 2107891254
+    },
+    "streams": {
+      "headers": {
+        "original": 2751890,
+        "reordered": 2782695,
+        "chosen": 2751890
+      },
+      "other": {
+        "original": 758846038,
+        "reordered": 736855364,
+        "chosen": 736855364
+      },
+      "png": {
+        "original": 813380857,
+        "reordered": 804071176,
+        "chosen": 804071176
+      },
+      "color": {
+        "original": 487402138,
+        "reordered": 496999412,
+        "chosen": 487402138
+      },
+      "alpha": {
+        "original": 73189596,
+        "reordered": 74680200,
+        "chosen": 73189596
+      }
+    },
+    "verified_zip": true,
+    "encode": 152.927,
+    "decode": 62.524,
+    "xz": 2191377504,
+    "workers": 4
+  },
+  "hybrid": {
+    "other": {
+      "cluster_candidates": 193408,
+      "duplicate_bytes": 1436152876,
+      "duplicates": 92871,
+      "chunks": 498948,
+      "unique": 406077,
+      "index": 2617106,
+      "trial": 1484190849
+    },
+    "groups": {
+      "headers": {
+        "original": 2740005,
+        "reordered": 2775724,
+        "chosen": 2601705
+      },
+      "other": {
+        "original": 758806178,
+        "reordered": 736555384,
+        "chosen": 676969704
+      },
+      "png": {
+        "original": 813445721,
+        "reordered": 803956631,
+        "chosen": 802002334
+      }
+    },
+    "recipe": 19315,
+    "images": {
+      "strips": 481,
+      "source": 3570141056,
+      "whole_bytes": 360894315,
+      "best_bytes": 358094603,
+      "webp_bytes": 360907829,
+      "split_saved": 2799712,
+      "W": 424,
+      "S": 54,
+      "color_refs": 6,
+      "alpha_refs": 0,
+      "Z": 2,
+      "X": 1
+    },
+    "plain": 1842304767,
+    "encrypted": 1842304839,
+    "encode": 409.184,
+    "verified_zip": true,
+    "verified_volumes": 33,
+    "method": "xz",
+    "decode_zip": 110.144,
+    "verified_pre_encryption": true,
+    "elapsed": 2160.304,
+    "workers": 7,
+    "temporary_cleaned": true
+  },
+  "independent_png_probes": {
+    "overlap": {
+      "files": 5519,
+      "source": 1364246159,
+      "unique": 5413,
+      "unique_bytes": 1362122120,
+      "itxt_chunks": 4094,
+      "parsed": 5407,
+      "idat_bytes": 827328150,
+      "row_bytes": 5840566749,
+      "remainder": 509618242,
+      "duplicates": 106,
+      "duplicate_bytes": 2124039,
+      "unrecognized": 6,
+      "itxt_packed": 140424886,
+      "itxt_groups": 54,
+      "same_idat": 8,
+      "same_idat_bytes": 453212,
+      "same_rows": 9,
+      "same_rows_idat_bytes": 454325,
+      "zlib_headers": {
+        "1819": 1,
+        "1895": 27,
+        "2891": 43,
+        "3811": 14,
+        "4889": 36,
+        "5847": 2,
+        "5885": 66,
+        "6881": 117,
+        "7801": 57,
+        "789c": 1170,
+        "78da": 3581,
+        "38cb": 59,
+        "68de": 3,
+        "388d": 80,
+        "785e": 128,
+        "58c3": 1,
+        "48c7": 6,
+        "0899": 3,
+        "384f": 12,
+        "28cf": 1
+      },
+      "png_depth_and_type": {
+        "1002": 8,
+        "1006": 8,
+        "0802": 718,
+        "0806": 4592,
+        "0803": 52,
+        "0804": 9,
+        "0203": 3,
+        "0403": 13,
+        "0103": 3,
+        "0800": 1
+      },
+      "top_non_idat_payloads": {
+        "iTXt": 508212226,
+        "iCCP": 671865,
+        "tEXt": 83651,
+        "IHDR": 70291,
+        "zTXt": 22668,
+        "pHYs": 14391,
+        "PLTE": 13350,
+        "cHRM": 8480,
+        "caBX": 7999,
+        "tRNS": 3543
+      },
+      "seconds": 19.702,
+      "workers": 2
+    },
+    "python": {
+      "skipped": 0,
+      "duplicates": 106,
+      "exact": 1,
+      "exact_bytes": 146,
+      "savings": 0,
+      "files": 5519,
+      "source": 1364246159,
+      "unique": 5413,
+      "unique_bytes": 1362122120,
+      "groups": 160,
+      "baseline": 955361904,
+      "recompression": 955362303,
+      "best": 955361904,
+      "wins": 0,
+      "duplicate_bytes": 2124039,
+      "index": 12283,
+      "workers": 3,
+      "seconds": 223.587,
+      "zlib": "1.3.1.zlib-ng"
+    },
+    "classic": {
+      "skipped": 0,
+      "duplicates": 106,
+      "exact": 302,
+      "exact_bytes": 182029505,
+      "savings": 9819284,
+      "files": 5519,
+      "source": 1364246159,
+      "unique": 5413,
+      "unique_bytes": 1362122120,
+      "groups": 205,
+      "baseline": 955449897,
+      "recompression": 946016303,
+      "best": 945630613,
+      "wins": 74,
+      "duplicate_bytes": 2124039,
+      "index": 12283,
+      "workers": 6,
+      "seconds": 197.132,
+      "zlib": "classic"
+    }
+  }
+}

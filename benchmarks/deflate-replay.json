@@ -1,0 +1,2087 @@
+{
+  "date": "2026-12-21",
+  "build": {
+    "previous": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+    "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+    "gui": "229b45f1e1706fa65860435ac2abfe8f3d7f9963501168a09eab7eb1c245cd6e",
+    "lite": "6d56fa0b796a0ec41ff77a22c054e25a8ad6c90c0b00dd89d2d818fcebdfb6ab"
+  },
+  "tests": {
+    "native": {
+      "passed": 173,
+      "failed": 0,
+      "ignored": 2
+    },
+    "lite": {
+      "passed": 171,
+      "failed": 0,
+      "ignored": 2
+    }
+  },
+  "settings": {
+    "platform": "Windows x64, Intel Core i5-14600K",
+    "flags": "--level bytes --threads 1 --memory-mib 2048 --no-verify --no-resume plus options in each row",
+    "scope": "Sum of 7 separate archives. Additional and random sets not included. All decoded in separate processes with full comparisons.",
+    "baseline": "Previous packet-auto archives and four shared-bases archives rehashed. Remaining three shared-bases groups measured using the same previous binary.",
+    "sections": "Section body bytes including 10 B single-shard framing per PIXL, STRU or TOKN. File and section headers counted once under headers.",
+    "timing": "Wall seconds, concurrent workload. Three alternating paired runs per timing sample on one fixed CPU each. Not a serial speed benchmark."
+  },
+  "inputs": {
+    "game": "447 张游戏纹理，392 张 16×16，324 张索引色。",
+    "tone": "同源 Twemoji 肤色变体目录按文件名取前 150 张，72×72。",
+    "dense": "本地 283 张中已有的 32 张高色数子集，均为 172×172 RGBA。",
+    "skimage": "scikit-image 既有 3 张 PNG。",
+    "graf": "OpenCV 既有 2 张 PNG。",
+    "kodak": "kodim01 / 05 / 08 / 13 / 18 / 24，RGB。",
+    "heldout": "Kodak 其余 18 张。与 6 张组互斥，整套每张 393,216 像素。",
+    "noise": "固定种子 55622026，6 张 128×128 伪随机 RGB。",
+    "extra_icons": "32 held-aside local icons",
+    "extra_emoji": "64 held-aside emoji",
+    "photo": "kodim03.png",
+    "short": "First four images of dense by path"
+  },
+  "unique_main": 656,
+  "unique_extra": 96,
+  "summary": {
+    "previous": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10627673,
+      "sections": {
+        "TABL": 5880,
+        "PIXL": 9965585,
+        "STRU": 83634,
+        "TOKN": 571446,
+        "RAWF": 724,
+        "headers": 404
+      },
+      "savings_pct": 47.94930454986934,
+      "ratio": 1.9212039173580142,
+      "enc": 1092.214487,
+      "dec": 565.704665
+    },
+    "replay": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10049310,
+      "sections": {
+        "TABL": 5880,
+        "PIXL": 9965585,
+        "STRU": 56332,
+        "TOKN": 20385,
+        "headers": 404,
+        "RAWF": 724
+      },
+      "savings_pct": 50.78192805763288,
+      "ratio": 2.0317740222960583,
+      "enc": 790.664097,
+      "dec": 473.408552
+    },
+    "previous_shared": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10425645,
+      "sections": {
+        "TABL": 5840,
+        "PIXL": 9946473,
+        "STRU": 58310,
+        "TOKN": 413894,
+        "RAWF": 724,
+        "headers": 404
+      },
+      "savings_pct": 48.93876836762126,
+      "ratio": 1.9584329794463555,
+      "enc": 1037.723697,
+      "dec": 390.032767
+    },
+    "replay_shared": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10021374,
+      "sections": {
+        "TABL": 5840,
+        "PIXL": 9946473,
+        "STRU": 52300,
+        "TOKN": 15633,
+        "headers": 404,
+        "RAWF": 724
+      },
+      "savings_pct": 50.918748999347486,
+      "ratio": 2.037437880274701,
+      "enc": 1187.746261,
+      "dec": 426.80136699999997
+    },
+    "all_models": {
+      "n": 658,
+      "src": 20417927,
+      "size": 10021374,
+      "sections": {
+        "TABL": 5840,
+        "PIXL": 9946473,
+        "STRU": 52300,
+        "TOKN": 15633,
+        "RAWF": 724,
+        "headers": 404
+      },
+      "savings_pct": 50.918748999347486,
+      "ratio": 2.037437880274701,
+      "enc": 1427.492683,
+      "dec": 488.97683
+    }
+  },
+  "groups": {
+    "previous": {
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 88.119576,
+        "dec": 21.984145,
+        "size": 89725,
+        "archive": "c8c72323af3c7279ee277c487a979dcaadb09fed38d0375456c5798771f6cb6e",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 19,
+        "exact": 447,
+        "log": [
+          "子带系数与小波包候选 Tree 65255 B",
+          "子带系数与小波包候选 Shared 65262 B",
+          "子带系数与小波包候选 Joint 65254 B",
+          "局部子带模型候选 65267 B",
+          "子带系数与小波包候选 Tree 63407 B",
+          "子带系数与小波包候选 Shared 63424 B",
+          "子带系数与小波包候选 Joint 63411 B",
+          "局部子带模型候选 63423 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "streams": [
+          {
+            "header": "4d4c4313fe",
+            "bytes": 58794
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 4136,
+          "PIXL": 58804,
+          "STRU": 24389,
+          "TOKN": 1604,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "1563f244ef8e893f6bdc3b4d317116b4abe0fbfd801b15d6ba3416d8feadad3a",
+          "PIXL": "1c63141b3dbfaf62244564f8fd1520495e26f4f3e0a6086781f59398ea62c5ef",
+          "STRU": "7f8e77d1584bb12beba7d85c8f892602584590ac108e34438eae45820d4e68e5",
+          "TOKN": "e6825705494bcf23f81156e94e697236adc6b2c23abbc780cdc5a49406839609",
+          "RAWF": "5ad9eaa4e1e327fe41dd334abc8e2068de44e208ff70d65a2dd233457cb1a99d"
+        }
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 76.561719,
+        "dec": 11.57609,
+        "size": 84683,
+        "archive": "5629f1a9c1e8f4b8d719f9eb688024ad03136dfa9f41df5d9767d2fa18206495",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 19,
+        "exact": 150,
+        "log": [
+          "子带系数与小波包候选 Tree 9 B",
+          "子带系数与小波包候选 Shared 9 B",
+          "子带系数与小波包候选 Joint 9 B",
+          "局部子带模型候选 9 B",
+          "子带系数与小波包候选 Tree 43059 B",
+          "子带系数与小波包候选 Shared 43070 B",
+          "子带系数与小波包候选 Joint 43059 B",
+          "局部子带模型候选 43073 B",
+          "子带系数与小波包候选 Tree 42831 B",
+          "子带系数与小波包候选 Shared 42824 B",
+          "子带系数与小波包候选 Joint 42817 B",
+          "局部子带模型候选 42842 B",
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B",
+          "局部子带模型候选 46335 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 42817
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 656,
+          "PIXL": 42827,
+          "STRU": 22855,
+          "TOKN": 18289,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "33e26578f0db76b95cee439aba4c7299858acc50f75aaa5259563147d062dc2b",
+          "PIXL": "55653bb5313e767a5dd2448108eaf2a6b320fe5473d48e997737364731ae3a9e",
+          "STRU": "beff76bf5c2160d8e9354ea88af9e8677d64af17564188e1d75e8b0599b0103c",
+          "TOKN": "516d89c3d5949b70b5c7dec589922609809efa1f45e7afcae0558aa6067ab642"
+        }
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 65.295744,
+        "dec": 42.843215,
+        "size": 582855,
+        "archive": "769b7d86eea6a56654809f790e9c4c17a0d32406515de24324935d4981fe042e",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 18,
+        "exact": 32,
+        "log": [
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B",
+          "局部子带模型候选 578933 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 578727
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 578737,
+          "STRU": 3102,
+          "TOKN": 444,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "dabeb76ffebe721cf2483010a356759c74c73a0e5b1615524974f4dc3119f4c9",
+          "STRU": "8f9dd3a335ef3f1110444d9f99a6dea01709bb649f920d0993e9485346fa20bf",
+          "TOKN": "fd162b8f8e51eda9d643ab294e96902d53efc1e8dbc1fe4caa3afb02abc2eb1d"
+        }
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 61.642887,
+        "dec": 40.796537,
+        "size": 720492,
+        "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 18,
+        "exact": 3,
+        "log": [
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B",
+          "局部子带模型候选 715400 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "streams": [
+          {
+            "header": "4d4c4313fe",
+            "bytes": 714944
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714954,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "afa715deccc9310228400979628e5f71361ff8b41e84cf04c597ae8ea216b229",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        }
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 98.81951,
+        "dec": 65.820705,
+        "size": 1312416,
+        "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 18,
+        "exact": 2,
+        "log": [
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B",
+          "局部子带模型候选 1312570 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "streams": [
+          {
+            "header": "4d4c4313fe",
+            "bytes": 1312078
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1312088,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "508f79f511de434f30d3b1a1c16ccd929b8255d685e066f8f591f3b30dd3c380",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        }
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 186.659647,
+        "dec": 143.275693,
+        "size": 2282264,
+        "archive": "f519e6b3c03cc9546e48969c7713622985cc1b27847ac800f8274019d0a388a3",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 19,
+        "exact": 6,
+        "log": [
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B",
+          "局部子带模型候选 2245027 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 2243489
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2243499,
+          "STRU": 9056,
+          "TOKN": 29517,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "adc7b27a7f87715165df4a4de4073685839707507a529e6b7a94207a849e61e5",
+          "STRU": "7e88b5e19fb3272c6f35e272ddc2612b15650159caaac7b6b6615bdc929577d4",
+          "TOKN": "11482c7a50926d92cab849e402a73179b86029846f5867430e68df0c5564921f"
+        }
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 515.115404,
+        "dec": 239.40828,
+        "size": 5555238,
+        "archive": "5e653764069fc96f19aa7ba7e56c19ab66b6aa4da2039de62dc5e5bdd3490e0e",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 4,
+        "exact": 18,
+        "log": [
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B",
+          "局部子带模型候选 5020106 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 5014666
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5014676,
+          "STRU": 18738,
+          "TOKN": 521564,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0966a3b6b4ebfac6d3a5f6af7cf34d78e4ae551700963244a3b8c086fa9f4c47",
+          "STRU": "9691e10cdc62e7f22f595b60f64dd10e258d79d51ffae297a1a13a447decae32",
+          "TOKN": "d566765c1fe2c2988800f186f480a7efe3fb38a31c2e709ed09beb79644e93c4"
+        }
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "packetAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto",
+        "enc": 7.88088,
+        "dec": 2.348587,
+        "size": 295913,
+        "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 18,
+        "exact": 6,
+        "log": [
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B",
+          "局部子带模型候选 296105 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "streams": [
+          {
+            "header": "4d4c4309fe",
+            "bytes": 295579
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295589,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "bf3605792593734cdeb8d3888f34a7233c805c1671d69785f3afe1bcabe0a3d8",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        }
+      }
+    },
+    "replay": {
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 111.973381,
+        "dec": 93.044704,
+        "size": 2243939,
+        "archive": "ca1317bca4a4232ca43b666ee26086510cf174764b58815706f8e9b4019688dd",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=4620637 output=2243939 ratio=2.0592 time=111.9s png(zlib=6 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B",
+          "局部子带模型候选 2245027 B",
+          "PNG Deflate 回放命中 3，结构与令牌 228 B，原候选 38553 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2243499,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "adc7b27a7f87715165df4a4de4073685839707507a529e6b7a94207a849e61e5",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 48.511419,
+        "dec": 13.295961,
+        "size": 89621,
+        "archive": "67132d2abd1f78c20f0df265d439a8decfb2d1cbf8434797997705e30d4a878a",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 447,
+        "log": [
+          "PNG Deflate 回放命中 5，结构与令牌 25899 B，原候选 26004 B",
+          "子带系数与小波包候选 Tree 63407 B",
+          "子带系数与小波包候选 Shared 63424 B",
+          "子带系数与小波包候选 Joint 63411 B",
+          "局部子带模型候选 63423 B",
+          "PNG Deflate 回放命中 5，结构与令牌 25890 B，原候选 25994 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4136,
+          "PIXL": 58804,
+          "STRU": 24293,
+          "TOKN": 1596,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "1563f244ef8e893f6bdc3b4d317116b4abe0fbfd801b15d6ba3416d8feadad3a",
+          "PIXL": "1c63141b3dbfaf62244564f8fd1520495e26f4f3e0a6086781f59398ea62c5ef",
+          "STRU": "18a0d785ca6ebe08e7aeace275d0f63302d3f63bc5d559d4a80994f701b7fffc",
+          "TOKN": "a61ab0763a3643d461dce1a093bf41bc05b0a7ca231a14e8257e9ca39eebc504",
+          "RAWF": "5ad9eaa4e1e327fe41dd334abc8e2068de44e208ff70d65a2dd233457cb1a99d"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 47.543184,
+        "dec": 38.036529,
+        "size": 720492,
+        "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=720492 ratio=2.0802 time=47.5s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B",
+          "局部子带模型候选 715400 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714954,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "afa715deccc9310228400979628e5f71361ff8b41e84cf04c597ae8ea216b229",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 53.620239,
+        "dec": 8.41337,
+        "size": 84683,
+        "archive": "5629f1a9c1e8f4b8d719f9eb688024ad03136dfa9f41df5d9767d2fa18206495",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 150,
+        "log": [
+          "files=150 coded=150 raw=0 shards=1 input=137392 output=84683 ratio=1.6224 time=53.5s png(zlib=0 modeled=150 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 9 B",
+          "子带系数与小波包候选 Shared 9 B",
+          "子带系数与小波包候选 Joint 9 B",
+          "局部子带模型候选 9 B",
+          "子带系数与小波包候选 Tree 43059 B",
+          "子带系数与小波包候选 Shared 43070 B",
+          "子带系数与小波包候选 Joint 43059 B",
+          "局部子带模型候选 43073 B",
+          "子带系数与小波包候选 Tree 42831 B",
+          "子带系数与小波包候选 Shared 42824 B",
+          "子带系数与小波包候选 Joint 42817 B",
+          "局部子带模型候选 42842 B",
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B",
+          "局部子带模型候选 46335 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 656,
+          "PIXL": 42827,
+          "STRU": 22855,
+          "TOKN": 18289,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "33e26578f0db76b95cee439aba4c7299858acc50f75aaa5259563147d062dc2b",
+          "PIXL": "55653bb5313e767a5dd2448108eaf2a6b320fe5473d48e997737364731ae3a9e",
+          "STRU": "beff76bf5c2160d8e9354ea88af9e8677d64af17564188e1d75e8b0599b0103c",
+          "TOKN": "516d89c3d5949b70b5c7dec589922609809efa1f45e7afcae0558aa6067ab642"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 50.766093,
+        "dec": 28.201345,
+        "size": 582855,
+        "archive": "769b7d86eea6a56654809f790e9c4c17a0d32406515de24324935d4981fe042e",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=582855 ratio=2.2312 time=50.7s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B",
+          "局部子带模型候选 578933 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 578737,
+          "STRU": 3102,
+          "TOKN": 444,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "dabeb76ffebe721cf2483010a356759c74c73a0e5b1615524974f4dc3119f4c9",
+          "STRU": "8f9dd3a335ef3f1110444d9f99a6dea01709bb649f920d0993e9485346fa20bf",
+          "TOKN": "fd162b8f8e51eda9d643ab294e96902d53efc1e8dbc1fe4caa3afb02abc2eb1d"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 5.082131,
+        "dec": 1.680361,
+        "size": 295913,
+        "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295913 ratio=1.0007 time=5.0s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B",
+          "局部子带模型候选 296105 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295589,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "bf3605792593734cdeb8d3888f34a7233c805c1671d69785f3afe1bcabe0a3d8",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 86.709982,
+        "dec": 45.816213,
+        "size": 1312416,
+        "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1312416 ratio=1.4687 time=86.7s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B",
+          "局部子带模型候选 1312570 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1312088,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "508f79f511de434f30d3b1a1c16ccd929b8255d685e066f8f591f3b30dd3c380",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "defMax",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --deflate-replay",
+        "enc": 391.539799,
+        "dec": 246.60043,
+        "size": 5015304,
+        "archive": "8dedaf5fd35139b29f61c4aba58da6abda1cc8a247622ffa2dee78b566e46fbc",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 4,
+        "exact": 18,
+        "log": [
+          "files=18 coded=18 raw=0 shards=1 input=10773668 output=5015304 ratio=2.1482 time=391.3s png(zlib=18 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B",
+          "局部子带模型候选 5020106 B",
+          "PNG Deflate 回放命中 9，结构与令牌 348 B，原候选 540282 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5014676,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0966a3b6b4ebfac6d3a5f6af7cf34d78e4ae551700963244a3b8c086fa9f4c47",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    },
+    "previous_shared": {
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "packetBasePlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 66.78828,
+        "dec": 2.135291,
+        "size": 84672,
+        "archive": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 6,
+        "exact": 447,
+        "log": [],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "streams": [
+          {
+            "header": "4246414308",
+            "bytes": 54718
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23769,
+          "TOKN": 1295,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "a37ef77a0b863ec985e8d854ba0c619a9aef4b043780144a7bd4c920488888f9",
+          "TOKN": "2c9fc1c49052b2e882d85e06d1d490d7ef33beebb78b5fcd008f89cfc1f6b0ca",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        }
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "packetBasePlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 71.367994,
+        "dec": 1.383327,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 6,
+        "exact": 150,
+        "log": [
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B",
+          "局部子带模型候选 46335 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "streams": [
+          {
+            "header": "4246414308",
+            "bytes": 27781
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        }
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "packetBasePlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 96.791575,
+        "dec": 35.925314,
+        "size": 582286,
+        "archive": "910f8590054b34bed57d260db072b4de2761954a16660dd7c5fba15f590c13ee",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 6,
+        "exact": 32,
+        "log": [
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B",
+          "局部子带模型候选 578933 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 578727
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 578737,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "dabeb76ffebe721cf2483010a356759c74c73a0e5b1615524974f4dc3119f4c9",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        }
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "packetBasePlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 240.545424,
+        "dec": 88.125059,
+        "size": 2264761,
+        "archive": "95b3a28cc92d11280c9414054cd1a8bdd5ceba8fe18cf2ca61b2900a66eddc08",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 6,
+        "exact": 6,
+        "log": [
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B",
+          "局部子带模型候选 2245027 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "streams": [
+          {
+            "header": "4d4c4314fe",
+            "bytes": 2243489
+          }
+        ],
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2243499,
+          "STRU": 2174,
+          "TOKN": 18896,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "adc7b27a7f87715165df4a4de4073685839707507a529e6b7a94207a849e61e5",
+          "STRU": "1ff0d71267dede03f2b6135b2eec455c8669efd817ce60bcb0d0b798ae445d42",
+          "TOKN": "c2633515e7f964200a875c813f8c607f9bb3299c47e41feb6f1c21af334435da"
+        }
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "defBasePlusOld",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 40.861181,
+        "dec": 20.358455,
+        "size": 720492,
+        "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 4,
+        "exact": 3,
+        "log": [
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B",
+          "局部子带模型候选 715400 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714954,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "afa715deccc9310228400979628e5f71361ff8b41e84cf04c597ae8ea216b229",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "defBasePlusOld",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 75.646512,
+        "dec": 31.735929,
+        "size": 1312416,
+        "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 4,
+        "exact": 2,
+        "log": [
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B",
+          "局部子带模型候选 1312570 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1312088,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "508f79f511de434f30d3b1a1c16ccd929b8255d685e066f8f591f3b30dd3c380",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "defBasePlusOld",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 445.722731,
+        "dec": 210.369392,
+        "size": 5398658,
+        "archive": "d97815e30cda0db3dffb05e71405e8b23ec86bbc0e34a07754193318d37de623",
+        "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+        "cpu": 2,
+        "exact": 18,
+        "log": [
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B",
+          "局部子带模型候选 5020106 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5014676,
+          "STRU": 4335,
+          "TOKN": 379387,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0966a3b6b4ebfac6d3a5f6af7cf34d78e4ae551700963244a3b8c086fa9f4c47",
+          "STRU": "9d846df4ec5bf5648fd07af170aa61916c58c162dc14b93f18825c4669901ad1",
+          "TOKN": "886de803cfc8fe460671bc3d05c3ea02fe9fb699ff0febdf2f217918a48fd2bb"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    },
+    "replay_shared": {
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 58.830152,
+        "dec": 25.994481,
+        "size": 720492,
+        "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=720492 ratio=2.0802 time=58.7s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B",
+          "局部子带模型候选 715400 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714954,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "afa715deccc9310228400979628e5f71361ff8b41e84cf04c597ae8ea216b229",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 107.291281,
+        "dec": 49.534836,
+        "size": 1312416,
+        "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1312416 ratio=1.4687 time=107.3s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B",
+          "局部子带模型候选 1312570 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1312088,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "508f79f511de434f30d3b1a1c16ccd929b8255d685e066f8f591f3b30dd3c380",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 188.160638,
+        "dec": 94.243259,
+        "size": 2243939,
+        "archive": "ca1317bca4a4232ca43b666ee26086510cf174764b58815706f8e9b4019688dd",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 10,
+        "exact": 6,
+        "log": [
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B",
+          "局部子带模型候选 2245027 B",
+          "PNG Deflate 回放命中 3，结构与令牌 228 B，原候选 21050 B",
+          "PNG Deflate 回放命中 3，结构与令牌 228 B，原候选 21050 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2243499,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "adc7b27a7f87715165df4a4de4073685839707507a529e6b7a94207a849e61e5",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 72.849553,
+        "dec": 1.896027,
+        "size": 84577,
+        "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 10,
+        "exact": 447,
+        "log": [
+          "PNG Deflate 回放命中 5，结构与令牌 24949 B，原候选 25044 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23680,
+          "TOKN": 1289,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "f06833d08e44f013817492a9301da5c70971aa35c5a8936c5285d075915f2d5e",
+          "TOKN": "9d30dc936228bdc699cbd269aed41aba9db978ef8bb4ceaf859b89167f9a779e",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 57.529616,
+        "dec": 1.102396,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 10,
+        "exact": 150,
+        "log": [
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B",
+          "局部子带模型候选 46335 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 92.22091,
+        "dec": 56.438171,
+        "size": 582286,
+        "archive": "910f8590054b34bed57d260db072b4de2761954a16660dd7c5fba15f590c13ee",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 10,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=582286 ratio=2.2334 time=92.1s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B",
+          "局部子带模型候选 578933 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 578737,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "dabeb76ffebe721cf2483010a356759c74c73a0e5b1615524974f4dc3119f4c9",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 15.872611,
+        "dec": 0.542573,
+        "size": 295877,
+        "archive": "f02c6907c6cf054167c322ba186b01f9aa8def0848935a080fa63c2a91268928",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 10,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295877 ratio=1.0008 time=15.5s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B",
+          "局部子带模型候选 296105 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295553,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "b36f30057df73245b93586f8c757156e59c80a65167c6c3dbde9e41472e3ef13",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "defPlus",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 610.864111,
+        "dec": 197.592197,
+        "size": 5015304,
+        "archive": "8dedaf5fd35139b29f61c4aba58da6abda1cc8a247622ffa2dee78b566e46fbc",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 6,
+        "exact": 18,
+        "log": [
+          "局部子带模型候选 5020106 B",
+          "PNG Deflate 回放命中 9，结构与令牌 348 B，原候选 383702 B",
+          "PNG Deflate 回放命中 9，结构与令牌 332 B，原候选 383812 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5014676,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0966a3b6b4ebfac6d3a5f6af7cf34d78e4ae551700963244a3b8c086fa9f4c47",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    },
+    "all_models": {
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 103.412418,
+        "dec": 1.896362,
+        "size": 84577,
+        "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 12,
+        "exact": 447,
+        "log": [
+          "PNG Deflate 回放命中 5，结构与令牌 24949 B，原候选 25044 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23680,
+          "TOKN": 1289,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "f06833d08e44f013817492a9301da5c70971aa35c5a8936c5285d075915f2d5e",
+          "TOKN": "9d30dc936228bdc699cbd269aed41aba9db978ef8bb4ceaf859b89167f9a779e",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 86.888552,
+        "dec": 1.468482,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 12,
+        "exact": 150,
+        "log": [
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B",
+          "局部子带模型候选 46335 B",
+          "上下文混合模型候选 118705 B，现有 46321 B",
+          "小波神经模型候选 179552 B，现有 46321 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 123.794832,
+        "dec": 47.64912,
+        "size": 582286,
+        "archive": "910f8590054b34bed57d260db072b4de2761954a16660dd7c5fba15f590c13ee",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 12,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=582286 ratio=2.2334 time=123.8s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B",
+          "局部子带模型候选 578933 B",
+          "上下文混合模型候选 960583 B，现有 578727 B",
+          "小波神经模型候选 1157867 B，现有 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 578737,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "dabeb76ffebe721cf2483010a356759c74c73a0e5b1615524974f4dc3119f4c9",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 300.875517,
+        "dec": 149.855928,
+        "size": 2243939,
+        "archive": "ca1317bca4a4232ca43b666ee26086510cf174764b58815706f8e9b4019688dd",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 14,
+        "exact": 6,
+        "log": [
+          "子带系数与小波包候选 Joint 2243489 B",
+          "局部子带模型候选 2245027 B",
+          "上下文混合模型候选 3378095 B，现有 2243489 B",
+          "小波神经模型候选 3648195 B，现有 2243489 B",
+          "PNG Deflate 回放命中 3，结构与令牌 228 B，原候选 21050 B",
+          "PNG Deflate 回放命中 3，结构与令牌 228 B，原候选 21050 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2243499,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "adc7b27a7f87715165df4a4de4073685839707507a529e6b7a94207a849e61e5",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 89.548223,
+        "dec": 40.64724,
+        "size": 720492,
+        "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 12,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=720492 ratio=2.0802 time=89.5s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B",
+          "局部子带模型候选 715400 B",
+          "上下文混合模型候选 892337 B，现有 714944 B",
+          "小波神经模型候选 931662 B，现有 714944 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714954,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "afa715deccc9310228400979628e5f71361ff8b41e84cf04c597ae8ea216b229",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 138.941849,
+        "dec": 59.117913,
+        "size": 1312416,
+        "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 12,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1312416 ratio=1.4687 time=138.9s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B",
+          "局部子带模型候选 1312570 B",
+          "上下文混合模型候选 1599723 B，现有 1312078 B",
+          "小波神经模型候选 1776078 B，现有 1312078 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1312088,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "508f79f511de434f30d3b1a1c16ccd929b8255d685e066f8f591f3b30dd3c380",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "defFull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --context-mix --wavelet",
+        "enc": 584.031292,
+        "dec": 188.341785,
+        "size": 5015304,
+        "archive": "8dedaf5fd35139b29f61c4aba58da6abda1cc8a247622ffa2dee78b566e46fbc",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 2,
+        "exact": 18,
+        "log": [
+          "局部子带模型候选 5020106 B",
+          "PNG Deflate 回放命中 9，结构与令牌 348 B，原候选 383702 B",
+          "PNG Deflate 回放命中 9，结构与令牌 332 B，原候选 383812 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5014676,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0966a3b6b4ebfac6d3a5f6af7cf34d78e4ae551700963244a3b8c086fa9f4c47",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    },
+    "extra_off": {
+      "extra_emoji": {
+        "ds": "extra_emoji",
+        "n": 64,
+        "src": 56724,
+        "manifest": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "tag": "defExtraOff",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 42.947405,
+        "dec": 0.721927,
+        "size": 39468,
+        "archive": "d7f5661bbef7eb316f2fc18a621ca75bf443ba6670ae2a945fd58a2487ed292f",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 64,
+        "log": [],
+        "restored": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "sections": {
+          "TABL": 608,
+          "PIXL": 21571,
+          "STRU": 10461,
+          "TOKN": 6772,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "ec3d63566cb2578169116d6bf3bae63020fb384eea949c63b23baf43b7dc1061",
+          "PIXL": "0038e100d362a6c624cc0dc18a89e13cadbe7ee85ee9aeb69c7a6d52beb2d10e",
+          "STRU": "9ed62a8eb4e7382019f701ad9e1e1b18869e1c5017899137ed1695e0605b84eb",
+          "TOKN": "830ad0fcec8fa7267df4c3df2de157e636d7d4c98ca66e314667599ee12c4d19"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "extra_icons": {
+        "ds": "extra_icons",
+        "n": 32,
+        "src": 901112,
+        "manifest": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "tag": "defExtraOff",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+        "enc": 51.47146,
+        "dec": 21.398465,
+        "size": 415747,
+        "archive": "a08e6d1f83fe71e36aff9123d43fcf80b7261f6cc434df9da5491e7fcee99cfd",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=901112 output=415747 ratio=2.1675 time=51.4s png(zlib=32 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 412505 B",
+          "子带系数与小波包候选 Shared 412516 B",
+          "子带系数与小波包候选 Joint 412455 B",
+          "局部子带模型候选 412627 B"
+        ],
+        "restored": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "sections": {
+          "TABL": 628,
+          "PIXL": 412465,
+          "STRU": 2584,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "2ec0fa99213e978e8fa1f0f4ea58f522a1fb52024fa849e0935968d9219cc4ce",
+          "PIXL": "b59b9c3b4ae00550702ce3ac95f6ee9cd386aadd807243beacbfaddd3dc115f6",
+          "STRU": "e1ad74c7505c071309ed457ab5d1892972a2cd07ad240d089f19355f1fa90f50",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    },
+    "extra_on": {
+      "extra_emoji": {
+        "ds": "extra_emoji",
+        "n": 64,
+        "src": 56724,
+        "manifest": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "tag": "defExtraOn",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 38.211823,
+        "dec": 0.619662,
+        "size": 39468,
+        "archive": "d7f5661bbef7eb316f2fc18a621ca75bf443ba6670ae2a945fd58a2487ed292f",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 0,
+        "exact": 64,
+        "log": [],
+        "restored": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "sections": {
+          "TABL": 608,
+          "PIXL": 21571,
+          "STRU": 10461,
+          "TOKN": 6772,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "ec3d63566cb2578169116d6bf3bae63020fb384eea949c63b23baf43b7dc1061",
+          "PIXL": "0038e100d362a6c624cc0dc18a89e13cadbe7ee85ee9aeb69c7a6d52beb2d10e",
+          "STRU": "9ed62a8eb4e7382019f701ad9e1e1b18869e1c5017899137ed1695e0605b84eb",
+          "TOKN": "830ad0fcec8fa7267df4c3df2de157e636d7d4c98ca66e314667599ee12c4d19"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      },
+      "extra_icons": {
+        "ds": "extra_icons",
+        "n": 32,
+        "src": 901112,
+        "manifest": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "tag": "defExtraOn",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay",
+        "enc": 49.304592,
+        "dec": 24.243672,
+        "size": 415747,
+        "archive": "a08e6d1f83fe71e36aff9123d43fcf80b7261f6cc434df9da5491e7fcee99cfd",
+        "cli": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "decoder": "b6f8ef4434ae05114cee933404b7d0dddf5a8abffbf4526775840df010e10bb5",
+        "cpu": 8,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=901112 output=415747 ratio=2.1675 time=49.2s png(zlib=32 modeled=0 raw_zlib=0) verify=skipped",
+          "子带系数与小波包候选 Tree 412505 B",
+          "子带系数与小波包候选 Shared 412516 B",
+          "子带系数与小波包候选 Joint 412455 B",
+          "局部子带模型候选 412627 B"
+        ],
+        "restored": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "sections": {
+          "TABL": 628,
+          "PIXL": 412465,
+          "STRU": 2584,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "2ec0fa99213e978e8fa1f0f4ea58f522a1fb52024fa849e0935968d9219cc4ce",
+          "PIXL": "b59b9c3b4ae00550702ce3ac95f6ee9cd386aadd807243beacbfaddd3dc115f6",
+          "STRU": "e1ad74c7505c071309ed457ab5d1892972a2cd07ad240d089f19355f1fa90f50",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "internal_verify": false,
+        "external_check": "independent extraction, full relative paths and source bytes"
+      }
+    }
+  },
+  "paired_speed": {
+    "photo": {
+      "off": {
+        "size": 289967,
+        "cpu": 16,
+        "enc": 23.751333,
+        "dec": 22.260958,
+        "measurements": [
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 289967,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "9e76cc3d290f81fef56352fb3fd2a024b6977346c0dbd24bcabc64e41b09cc1c",
+            "enc": 23.63478,
+            "dec": 22.091813,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          },
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 289967,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "9e76cc3d290f81fef56352fb3fd2a024b6977346c0dbd24bcabc64e41b09cc1c",
+            "enc": 23.751333,
+            "dec": 22.795217,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          },
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 289967,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "9e76cc3d290f81fef56352fb3fd2a024b6977346c0dbd24bcabc64e41b09cc1c",
+            "enc": 23.805491,
+            "dec": 22.260958,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          }
+        ]
+      },
+      "on": {
+        "size": 223197,
+        "cpu": 16,
+        "enc": 23.816809,
+        "dec": 21.98448,
+        "measurements": [
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 223197,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "d42d8296af7f4fbdfc8e64c7ba1876348addd9634e3cd02448cd575ced84ef6a",
+            "enc": 23.318707,
+            "dec": 21.909196,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          },
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 223197,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "d42d8296af7f4fbdfc8e64c7ba1876348addd9634e3cd02448cd575ced84ef6a",
+            "enc": 24.186287,
+            "dec": 23.141897,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          },
+          {
+            "n": 1,
+            "src": 502888,
+            "size": 223197,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "d42d8296af7f4fbdfc8e64c7ba1876348addd9634e3cd02448cd575ced84ef6a",
+            "enc": 23.816809,
+            "dec": 21.98448,
+            "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+            "exact": 1
+          }
+        ]
+      }
+    },
+    "short": {
+      "off": {
+        "size": 68681,
+        "cpu": 18,
+        "enc": 9.575402,
+        "dec": 4.685333,
+        "measurements": [
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.965541,
+            "dec": 4.685333,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          },
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.575402,
+            "dec": 4.687505,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          },
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.341842,
+            "dec": 4.662576,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          }
+        ]
+      },
+      "on": {
+        "size": 68681,
+        "cpu": 18,
+        "enc": 9.719629,
+        "dec": 4.661912,
+        "measurements": [
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.719629,
+            "dec": 4.734117,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          },
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.815247,
+            "dec": 4.661912,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          },
+          {
+            "n": 4,
+            "src": 167539,
+            "size": 68681,
+            "options": "--speed max --shared-bases --packet-mode auto --deflate-replay",
+            "archive": "fabfbc717797630dab1fbc0f7273da58264dc68b29d5aaffdfd6aa177f228cd2",
+            "enc": 9.492135,
+            "dec": 4.646304,
+            "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+            "exact": 4
+          }
+        ]
+      }
+    }
+  }
+}

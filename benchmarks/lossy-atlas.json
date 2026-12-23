@@ -1,0 +1,1458 @@
+{
+  "before_profile_main_runs": [
+    {
+      "label": "control",
+      "group": "icons",
+      "min_s2": 0,
+      "compress": 38.80645,
+      "decompress": 0.72284
+    },
+    {
+      "label": "shared",
+      "group": "icons",
+      "min_s2": 0,
+      "compress": 40.14283,
+      "decompress": 0.82097
+    },
+    {
+      "label": "joint",
+      "group": "icons",
+      "min_s2": 0,
+      "compress": 43.37533,
+      "decompress": 0.73202
+    },
+    {
+      "label": "both",
+      "group": "icons",
+      "min_s2": 0,
+      "compress": 44.08897,
+      "decompress": 0.82777
+    },
+    {
+      "label": "control",
+      "group": "kodak",
+      "min_s2": 0,
+      "compress": 2.78547,
+      "decompress": 0.26022
+    },
+    {
+      "label": "shared",
+      "group": "kodak",
+      "min_s2": 0,
+      "compress": 2.76459,
+      "decompress": 0.25539
+    },
+    {
+      "label": "joint",
+      "group": "kodak",
+      "min_s2": 0,
+      "compress": 3.66691,
+      "decompress": 0.25596
+    },
+    {
+      "label": "both",
+      "group": "kodak",
+      "min_s2": 0,
+      "compress": 3.65097,
+      "decompress": 0.25178
+    },
+    {
+      "label": "control",
+      "group": "text",
+      "min_s2": 0,
+      "compress": 0.24367,
+      "decompress": 0.0443
+    },
+    {
+      "label": "shared",
+      "group": "text",
+      "min_s2": 0,
+      "compress": 0.24723,
+      "decompress": 0.04152
+    },
+    {
+      "label": "joint",
+      "group": "text",
+      "min_s2": 0,
+      "compress": 0.29038,
+      "decompress": 0.0458
+    },
+    {
+      "label": "both",
+      "group": "text",
+      "min_s2": 0,
+      "compress": 0.2966,
+      "decompress": 0.04636
+    },
+    {
+      "label": "control",
+      "group": "skimage",
+      "min_s2": 0,
+      "compress": 1.10062,
+      "decompress": 0.11432
+    },
+    {
+      "label": "shared",
+      "group": "skimage",
+      "min_s2": 0,
+      "compress": 1.08466,
+      "decompress": 0.11824
+    },
+    {
+      "label": "joint",
+      "group": "skimage",
+      "min_s2": 0,
+      "compress": 1.26406,
+      "decompress": 0.1155
+    },
+    {
+      "label": "both",
+      "group": "skimage",
+      "min_s2": 0,
+      "compress": 1.25372,
+      "decompress": 0.11244
+    },
+    {
+      "label": "control",
+      "group": "heldout",
+      "min_s2": 0,
+      "compress": 7.88473,
+      "decompress": 1.20439
+    },
+    {
+      "label": "shared",
+      "group": "heldout",
+      "min_s2": 0,
+      "compress": 7.82333,
+      "decompress": 1.2018
+    },
+    {
+      "label": "joint",
+      "group": "heldout",
+      "min_s2": 0,
+      "compress": 10.04279,
+      "decompress": 1.19636
+    },
+    {
+      "label": "both",
+      "group": "heldout",
+      "min_s2": 0,
+      "compress": 11.43617,
+      "decompress": 1.2026
+    },
+    {
+      "label": "control",
+      "group": "game",
+      "min_s2": 0,
+      "compress": 2.43233,
+      "decompress": 0.524
+    },
+    {
+      "label": "shared",
+      "group": "game",
+      "min_s2": 0,
+      "compress": 2.42884,
+      "decompress": 0.54024
+    },
+    {
+      "label": "joint",
+      "group": "game",
+      "min_s2": 0,
+      "compress": 2.65374,
+      "decompress": 0.53715
+    },
+    {
+      "label": "both",
+      "group": "game",
+      "min_s2": 0,
+      "compress": 2.41874,
+      "decompress": 0.52203
+    },
+    {
+      "label": "both",
+      "group": "icons",
+      "min_s2": 85,
+      "compress": 91.2729,
+      "decompress": 0.8132
+    },
+    {
+      "label": "joint",
+      "group": "icons",
+      "min_s2": 85,
+      "compress": 78.00163,
+      "decompress": 0.71516
+    },
+    {
+      "label": "shared",
+      "group": "icons",
+      "min_s2": 85,
+      "compress": 76.63462,
+      "decompress": 0.87122
+    },
+    {
+      "label": "control",
+      "group": "icons",
+      "min_s2": 85,
+      "compress": 73.20814,
+      "decompress": 0.71119
+    },
+    {
+      "label": "both",
+      "group": "kodak",
+      "min_s2": 80,
+      "compress": 7.33204,
+      "decompress": 0.25182
+    },
+    {
+      "label": "joint",
+      "group": "kodak",
+      "min_s2": 80,
+      "compress": 7.29151,
+      "decompress": 0.25564
+    },
+    {
+      "label": "shared",
+      "group": "kodak",
+      "min_s2": 80,
+      "compress": 6.5019,
+      "decompress": 0.25744
+    },
+    {
+      "label": "control",
+      "group": "kodak",
+      "min_s2": 80,
+      "compress": 6.39603,
+      "decompress": 0.25985
+    },
+    {
+      "label": "both",
+      "group": "text",
+      "min_s2": 85,
+      "compress": 0.44551,
+      "decompress": 0.04791
+    },
+    {
+      "label": "joint",
+      "group": "text",
+      "min_s2": 85,
+      "compress": 0.431,
+      "decompress": 0.0482
+    },
+    {
+      "label": "shared",
+      "group": "text",
+      "min_s2": 85,
+      "compress": 0.38036,
+      "decompress": 0.0467
+    },
+    {
+      "label": "control",
+      "group": "text",
+      "min_s2": 85,
+      "compress": 0.37754,
+      "decompress": 0.04702
+    },
+    {
+      "label": "both",
+      "group": "skimage",
+      "min_s2": 80,
+      "compress": 1.77339,
+      "decompress": 0.1188
+    },
+    {
+      "label": "joint",
+      "group": "skimage",
+      "min_s2": 80,
+      "compress": 1.78878,
+      "decompress": 0.11535
+    },
+    {
+      "label": "shared",
+      "group": "skimage",
+      "min_s2": 80,
+      "compress": 1.6102,
+      "decompress": 0.11754
+    },
+    {
+      "label": "control",
+      "group": "skimage",
+      "min_s2": 80,
+      "compress": 1.59595,
+      "decompress": 0.11508
+    },
+    {
+      "label": "both",
+      "group": "heldout",
+      "min_s2": 80,
+      "compress": 22.99528,
+      "decompress": 1.26141
+    },
+    {
+      "label": "joint",
+      "group": "heldout",
+      "min_s2": 80,
+      "compress": 22.97354,
+      "decompress": 1.25747
+    },
+    {
+      "label": "shared",
+      "group": "heldout",
+      "min_s2": 80,
+      "compress": 19.94363,
+      "decompress": 1.25358
+    },
+    {
+      "label": "control",
+      "group": "heldout",
+      "min_s2": 80,
+      "compress": 19.72977,
+      "decompress": 1.26
+    },
+    {
+      "label": "both",
+      "group": "game",
+      "min_s2": 80,
+      "compress": 2.33012,
+      "decompress": 0.51302
+    },
+    {
+      "label": "joint",
+      "group": "game",
+      "min_s2": 80,
+      "compress": 2.32776,
+      "decompress": 0.50521
+    },
+    {
+      "label": "shared",
+      "group": "game",
+      "min_s2": 80,
+      "compress": 2.31784,
+      "decompress": 0.50059
+    },
+    {
+      "label": "control",
+      "group": "game",
+      "min_s2": 80,
+      "compress": 2.31304,
+      "decompress": 0.51521
+    }
+  ],
+  "before_profile_cli_sha256": "db889efef5ff4a1f7cbfcaf5b122f52cdc675d78913a7a893dcd00c8808eb401",
+  "date": "2026-12-22",
+  "platform": "Windows x64, release, native-codecs",
+  "cli_sha256": "7d19347568179b1501edf7f9a500878a5e3c64753f5f287da085f05dd405b3b6",
+  "previous_cli_sha256": "172e62fc01cf7e7218ba52cdc873cbf5cc955a2c1bb644d263c4c72afbc46836",
+  "csv_sha256": "10bc1d3c957e729b53dc1a3e0366f0752a54e03aa935a55490edc3b4be22a7b1",
+  "external_s2_sha256": "6992794debd26006dfd38b5a1d55e8b540da445d56113ad377b6443f7c97db20",
+  "region_metric_sha256": "df5c73005ed9fc9520ea52e097245c103833f36d32c8535bce3668e5b97cc4c5",
+  "source_hashes": {
+    "src/container/colour.rs": "6d3b7aab756293ead8333d188055ea95356716e13496aff7b1e116d77159f748",
+    "src/container/textures.rs": "315d5d9284f151ea4deb34e66340fdf90bcc20df2bbd3fa3c187d0dd825fcbcd",
+    "src/container/textures/masks.rs": "4a89938f7bc9a433e76e9ce2a263f84ef66f0f37c87c2c305070d7d65ef60c29",
+    "src/lossy/joint.rs": "9712a75b765332fb23f70f34cf510c3c77025cf6b2659c3ef6ed4d817c89a494",
+    "src/lossy/local.rs": "ec17c06fcfd8e6ffd337a716676a42ef72b1ca9ed07097aeffed9cc3b1ee14fe",
+    "src/lossy.rs": "735194e1b7098d95ca903cdbd97c3021cedeca9b69b4602a4f232f646c4cae45",
+    "src/container.rs": "de1fcfa4ffea1601608dd221e8260ce5f99911c5ab8500ae8c0c2259cd397a1e",
+    "src/container/stream.rs": "82919381052da4c0e931911715cd019b6ba487ae6205efba42d4dcdd0304d16e",
+    "src/job.rs": "08a38b7369c3b2f0f234e5555f287f3859ad637eaf8b971a94d1e60ca30bd7ca",
+    "src/bin/cli.rs": "028aae9509c37294a8b7a7196659f0d53fab44b9d449840f4889e47599da4159",
+    "src/bin/gui.rs": "27da263139c8ed4b802027a9df86668919bd26b9c64d00eb6b5f34e2054bf8b4"
+  },
+  "fixed": [
+    "--level",
+    "lossy",
+    "--quality",
+    "80",
+    "--local-quality",
+    "--threads",
+    "2",
+    "--memory-mib",
+    "4096",
+    "--no-resume"
+  ],
+  "flags": {
+    "control": [],
+    "shared": [
+      "--shared-textures"
+    ],
+    "joint": [
+      "--joint-rd"
+    ],
+    "both": [
+      "--shared-textures",
+      "--joint-rd"
+    ]
+  },
+  "timing": "Wall seconds including CLI startup and built-in verification, one run per dataset/method, serial order control/shared/joint/both for ordinary and reverse for strict. Extra controls use previous CLI. Separate decode includes PNG writes. No external QA time.",
+  "scoring": "Raw decoded RGBA compared via Pillow. SSIMULACRA2 CLI. Exact RGBA scored as 100. Grayscale text and unit references re-saved with unchanged RGBA without profile. Decoded control RGBA compared with previous CLI on six main sets.",
+  "tests": {
+    "native_passed": 217,
+    "default_passed": 214,
+    "ignored_per_build": 4
+  },
+  "batches": [
+    {
+      "name": "q",
+      "quality_check": {
+        "images": 759,
+        "source_bytes": 25732426,
+        "unique_source": 756,
+        "combined_changed": 59,
+        "combined_rgba_exact": 448,
+        "alpha_exact": 759,
+        "shared_matches_control": 759,
+        "local_guard_passed": 759,
+        "s2_measured": 759,
+        "control_s2": 93.2770343,
+        "combined_s2": 93.2724103,
+        "min_s2": 67.8547712,
+        "worst_delta": -0.4814741,
+        "declined": 35,
+        "improved": 24,
+        "declined_over_008": 32
+      },
+      "datasets": [
+        {
+          "group": "icons",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "ea1458dc70ca603d0abcd4f80985ed7aae430eb0179a617a76cd70ee7d18f4c8",
+          "quality_check": {
+            "images": 283,
+            "source_bytes": 8589529,
+            "unique_source": 281,
+            "combined_changed": 57,
+            "combined_rgba_exact": 1,
+            "alpha_exact": 283,
+            "shared_matches_control": 283,
+            "local_guard_passed": 283,
+            "s2_measured": 283,
+            "control_s2": 84.4965858,
+            "combined_s2": 84.4848144,
+            "min_s2": 72.8762051,
+            "worst_delta": -0.4814741,
+            "declined": 34,
+            "improved": 23,
+            "declined_over_008": 31
+          },
+          "methods": {
+            "control": {
+              "bytes": 1487394,
+              "compress": 47.29319,
+              "decompress": 0.74423,
+              "sha256": "e2e609d832fbbf3ff56693e933a7823c934c6426a53275d26f994a5632055457",
+              "info": []
+            },
+            "shared": {
+              "bytes": 1327341,
+              "compress": 47.7818,
+              "decompress": 0.85013,
+              "sha256": "f833aee9ebcbfd78357ba05b7185223f1ab6682ccfc0fb33481f82b9b36a8937",
+              "info": [
+                "共享纹理 280 张 / 252 个遮罩，XZ 378512 B，概率原序 290167 B / 感知序 286405 B，采用 286405 B，整段 1484438 → 1324385 B"
+              ]
+            },
+            "joint": {
+              "bytes": 1485898,
+              "compress": 51.01114,
+              "decompress": 0.74568,
+              "sha256": "3011c04825b555d23dbb8e700718696b489eeac80db67707d0d0c5e061f176c0",
+              "info": [
+                "图集联合选码 57/111 帧，增配 0 帧，最差背景损失上界合计 8162 毫分，帧节省 1496 B",
+                "图集联合净节省 1496 B"
+              ]
+            },
+            "both": {
+              "bytes": 1325828,
+              "compress": 54.11908,
+              "decompress": 0.837,
+              "sha256": "5ba8519a424e4ed1813f1571effaffeb3b74976e834feac5475b5c5ae5d1df66",
+              "info": [
+                "共享纹理 280 张 / 252 个遮罩，XZ 378512 B，概率原序 290167 B / 感知序 286405 B，采用 286405 B，整段 1484438 → 1324385 B",
+                "图集联合选码 57/111 帧，增配 0 帧，最差背景损失上界合计 8162 毫分，帧节省 1496 B",
+                "共享纹理 280 张 / 252 个遮罩，XZ 378656 B，概率原序 290167 B / 感知序 286318 B，采用 286318 B，整段 1482942 → 1322872 B",
+                "图集联合净节省 1513 B"
+              ]
+            }
+          }
+        },
+        {
+          "group": "kodak",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "f8edf530e2a328fe6dd355c38ffe81fe8b7905c5381c10ed5dd39b310b5c2f6b",
+          "quality_check": {
+            "images": 6,
+            "source_bytes": 4620637,
+            "unique_source": 6,
+            "combined_changed": 1,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 6,
+            "shared_matches_control": 6,
+            "local_guard_passed": 6,
+            "s2_measured": 6,
+            "control_s2": 77.6143608,
+            "combined_s2": 77.5824591,
+            "min_s2": 74.8238731,
+            "worst_delta": -0.19141,
+            "declined": 1,
+            "improved": 0,
+            "declined_over_008": 1
+          },
+          "methods": {
+            "control": {
+              "bytes": 552958,
+              "compress": 2.8488,
+              "decompress": 0.25744,
+              "sha256": "a0ec9fdea00f8d4bbf96f0f8eece77a2cb3673a1f6db947cf1b74c03ef70ef62",
+              "info": []
+            },
+            "shared": {
+              "bytes": 552958,
+              "compress": 2.87324,
+              "decompress": 0.26135,
+              "sha256": "a0ec9fdea00f8d4bbf96f0f8eece77a2cb3673a1f6db947cf1b74c03ef70ef62",
+              "info": []
+            },
+            "joint": {
+              "bytes": 551574,
+              "compress": 3.8593,
+              "decompress": 0.26583,
+              "sha256": "b461d9b6d3e42568526771a439d364e006f8848ff8bc8d1662e19de4f4e98f6f",
+              "info": [
+                "图集联合选码 1/6 帧，增配 0 帧，最差背景损失上界合计 192 毫分，帧节省 1384 B",
+                "图集联合净节省 1384 B"
+              ]
+            },
+            "both": {
+              "bytes": 551574,
+              "compress": 3.86121,
+              "decompress": 0.25877,
+              "sha256": "b461d9b6d3e42568526771a439d364e006f8848ff8bc8d1662e19de4f4e98f6f",
+              "info": [
+                "图集联合选码 1/6 帧，增配 0 帧，最差背景损失上界合计 192 毫分，帧节省 1384 B",
+                "图集联合净节省 1384 B"
+              ]
+            }
+          }
+        },
+        {
+          "group": "text",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "9925c50ea63e52026dc8adba1ec3068fd7ec6d7eb7d2a39394183f0bfdd15de7",
+          "quality_check": {
+            "images": 2,
+            "source_bytes": 90383,
+            "unique_source": 2,
+            "combined_changed": 1,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 2,
+            "shared_matches_control": 2,
+            "local_guard_passed": 2,
+            "s2_measured": 2,
+            "control_s2": 80.5585305,
+            "combined_s2": 80.5650655,
+            "min_s2": 77.9309316,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 1,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "control": {
+              "bytes": 23260,
+              "compress": 0.25009,
+              "decompress": 0.045,
+              "sha256": "a60d655fa644a2b3eeb19caf1c36fb532761247cdabf115430f3aa39f167f945",
+              "info": []
+            },
+            "shared": {
+              "bytes": 23260,
+              "compress": 0.25012,
+              "decompress": 0.04513,
+              "sha256": "a60d655fa644a2b3eeb19caf1c36fb532761247cdabf115430f3aa39f167f945",
+              "info": []
+            },
+            "joint": {
+              "bytes": 23212,
+              "compress": 0.2969,
+              "decompress": 0.04585,
+              "sha256": "3a2a4ca88c17f9ad6c2ef604ffbc0146b05ead5f42f880e922cd1ad738e5f52d",
+              "info": [
+                "图集联合选码 1/1 帧，增配 0 帧，最差背景损失上界合计 -13 毫分，帧节省 48 B",
+                "图集联合净节省 48 B"
+              ]
+            },
+            "both": {
+              "bytes": 23212,
+              "compress": 0.3006,
+              "decompress": 0.04684,
+              "sha256": "3a2a4ca88c17f9ad6c2ef604ffbc0146b05ead5f42f880e922cd1ad738e5f52d",
+              "info": [
+                "图集联合选码 1/1 帧，增配 0 帧，最差背景损失上界合计 -13 毫分，帧节省 48 B",
+                "图集联合净节省 48 B"
+              ]
+            }
+          }
+        },
+        {
+          "group": "skimage",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "fce4a9a9a105812b6fd3206760950704b6c8795d058f2fbc9e915796639248ae",
+          "quality_check": {
+            "images": 3,
+            "source_bytes": 1498773,
+            "unique_source": 3,
+            "combined_changed": 0,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 3,
+            "shared_matches_control": 3,
+            "local_guard_passed": 3,
+            "s2_measured": 3,
+            "control_s2": 79.568136,
+            "combined_s2": 79.568136,
+            "min_s2": 77.3967023,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "control": {
+              "bytes": 101348,
+              "compress": 1.10621,
+              "decompress": 0.12187,
+              "sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+              "info": []
+            },
+            "shared": {
+              "bytes": 101348,
+              "compress": 1.10398,
+              "decompress": 0.11747,
+              "sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+              "info": []
+            },
+            "joint": {
+              "bytes": 101348,
+              "compress": 1.2853,
+              "decompress": 0.11433,
+              "sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+              "info": [
+                "图集联合选码 0/2 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "both": {
+              "bytes": 101348,
+              "compress": 1.29679,
+              "decompress": 0.11969,
+              "sha256": "d2207cf6fb78d16f14e3f114840eb0e684f06167744f79ae060edfe09b3ad517",
+              "info": [
+                "图集联合选码 0/2 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            }
+          }
+        },
+        {
+          "group": "heldout",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "dd665adde42dab2a6c45266e79fdf3d6e8028b09859f85dd49f3786ae4c8284f",
+          "quality_check": {
+            "images": 18,
+            "source_bytes": 10773668,
+            "unique_source": 18,
+            "combined_changed": 0,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 18,
+            "shared_matches_control": 18,
+            "local_guard_passed": 18,
+            "s2_measured": 18,
+            "control_s2": 73.2904258,
+            "combined_s2": 73.2904258,
+            "min_s2": 67.8547712,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "control": {
+              "bytes": 822976,
+              "compress": 8.79921,
+              "decompress": 1.21562,
+              "sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+              "info": []
+            },
+            "shared": {
+              "bytes": 822976,
+              "compress": 8.65188,
+              "decompress": 1.20386,
+              "sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+              "info": []
+            },
+            "joint": {
+              "bytes": 822976,
+              "compress": 11.42315,
+              "decompress": 1.22239,
+              "sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+              "info": [
+                "图集联合选码 0/13 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "both": {
+              "bytes": 822976,
+              "compress": 11.40759,
+              "decompress": 1.22231,
+              "sha256": "b488cdc2aef659f9de131d002ac2beff0308dd76af9a0ab556597d28e63135aa",
+              "info": [
+                "图集联合选码 0/13 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            }
+          }
+        },
+        {
+          "group": "game",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "cdb63b2cf93bb591bdbedb0cf8a4e7fb21a4eb1fb9ed8208aeadde39d38673d6",
+          "quality_check": {
+            "images": 447,
+            "source_bytes": 159436,
+            "unique_source": 446,
+            "combined_changed": 0,
+            "combined_rgba_exact": 447,
+            "alpha_exact": 447,
+            "shared_matches_control": 447,
+            "local_guard_passed": 447,
+            "s2_measured": 447,
+            "control_s2": 100.0,
+            "combined_s2": 100.0,
+            "min_s2": 100.0,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "control": {
+              "bytes": 79491,
+              "compress": 2.50827,
+              "decompress": 0.53805,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": []
+            },
+            "shared": {
+              "bytes": 79491,
+              "compress": 2.5358,
+              "decompress": 0.52933,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": [
+                "共享纹理 84 张 / 74 个遮罩，XZ 4448 B，概率原序 4690 B / 感知序 4666 B，采用 4448 B，整段 98576 → 95938 B"
+              ]
+            },
+            "joint": {
+              "bytes": 79491,
+              "compress": 2.47997,
+              "decompress": 0.51909,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": []
+            },
+            "both": {
+              "bytes": 79491,
+              "compress": 2.53417,
+              "decompress": 0.53088,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": [
+                "共享纹理 84 张 / 74 个遮罩，XZ 4448 B，概率原序 4690 B / 感知序 4666 B，采用 4448 B，整段 98576 → 95938 B"
+              ]
+            }
+          }
+        }
+      ],
+      "total": {
+        "control": {
+          "bytes": 3067427,
+          "compress": 62.80577,
+          "decompress": 2.92221,
+          "saved_bytes": 0,
+          "saved_pct": 0.0,
+          "rate_vs_source_pct": 11.92047,
+          "encode_change_pct": 0.0,
+          "mib_s": 0.39073
+        },
+        "shared": {
+          "bytes": 2907374,
+          "compress": 63.19682,
+          "decompress": 3.00727,
+          "saved_bytes": 160053,
+          "saved_pct": 5.21783,
+          "rate_vs_source_pct": 11.29848,
+          "encode_change_pct": 0.62263,
+          "mib_s": 0.38832
+        },
+        "joint": {
+          "bytes": 3064499,
+          "compress": 70.35576,
+          "decompress": 2.91317,
+          "saved_bytes": 2928,
+          "saved_pct": 0.09545,
+          "rate_vs_source_pct": 11.90909,
+          "encode_change_pct": 12.02117,
+          "mib_s": 0.3488
+        },
+        "both": {
+          "bytes": 2904429,
+          "compress": 73.51944,
+          "decompress": 3.01549,
+          "saved_bytes": 162998,
+          "saved_pct": 5.31383,
+          "rate_vs_source_pct": 11.28704,
+          "encode_change_pct": 17.05842,
+          "mib_s": 0.33379
+        }
+      }
+    },
+    {
+      "name": "strict",
+      "quality_check": {
+        "images": 759,
+        "source_bytes": 25732426,
+        "unique_source": 756,
+        "combined_changed": 50,
+        "combined_rgba_exact": 448,
+        "alpha_exact": 759,
+        "shared_matches_control": 759,
+        "local_guard_passed": 759,
+        "s2_measured": 759,
+        "control_s2": 93.9960709,
+        "combined_s2": 93.993188,
+        "min_s2": 80.00995,
+        "worst_delta": -0.3991338,
+        "declined": 30,
+        "improved": 20,
+        "declined_over_008": 24
+      },
+      "datasets": [
+        {
+          "group": "icons",
+          "minimum_s2": 85,
+          "source_manifest_sha256": "ea1458dc70ca603d0abcd4f80985ed7aae430eb0179a617a76cd70ee7d18f4c8",
+          "quality_check": {
+            "images": 283,
+            "source_bytes": 8589529,
+            "unique_source": 281,
+            "combined_changed": 46,
+            "combined_rgba_exact": 1,
+            "alpha_exact": 283,
+            "shared_matches_control": 283,
+            "local_guard_passed": 283,
+            "s2_measured": 283,
+            "control_s2": 85.8429822,
+            "combined_s2": 85.835635,
+            "min_s2": 85.0008737,
+            "worst_delta": -0.3991338,
+            "declined": 27,
+            "improved": 19,
+            "declined_over_008": 22
+          },
+          "methods": {
+            "both": {
+              "bytes": 1442765,
+              "compress": 89.92172,
+              "decompress": 0.84089,
+              "sha256": "de4be03fac46d20cf4227bcbee92f8f6fa2c2f9af5d9c2f8152633890d1e3b76",
+              "info": [
+                "共享纹理 278 张 / 250 个遮罩，XZ 377600 B，概率原序 288907 B / 感知序 285132 B，采用 285132 B，整段 1601438 → 1440932 B",
+                "图集联合选码 46/98 帧，增配 0 帧，最差背景损失上界合计 6450 毫分，帧节省 1046 B",
+                "共享纹理 278 张 / 250 个遮罩，XZ 377764 B，概率原序 288907 B / 感知序 285055 B，采用 285055 B，整段 1600392 → 1439809 B",
+                "图集联合净节省 1123 B"
+              ]
+            },
+            "joint": {
+              "bytes": 1603348,
+              "compress": 86.36588,
+              "decompress": 0.7317,
+              "sha256": "1d5ac44e6697205607040848bb683cc7207e297e1597107f9a6f700ff1827da5",
+              "info": [
+                "图集联合选码 46/98 帧，增配 0 帧，最差背景损失上界合计 6450 毫分，帧节省 1046 B",
+                "图集联合净节省 1046 B"
+              ]
+            },
+            "shared": {
+              "bytes": 1443888,
+              "compress": 83.35433,
+              "decompress": 0.83031,
+              "sha256": "7ced6e0c55e48f1a4bed53541def36aef930280b161324e5c9a6cc8c231c2cdd",
+              "info": [
+                "共享纹理 278 张 / 250 个遮罩，XZ 377600 B，概率原序 288907 B / 感知序 285132 B，采用 285132 B，整段 1601438 → 1440932 B"
+              ]
+            },
+            "control": {
+              "bytes": 1604394,
+              "compress": 83.58815,
+              "decompress": 0.75568,
+              "sha256": "81d3e45a6f43f45fede12cd66bd06d1c3d4d2d7bbc4588b29b025ed6a1bf806a",
+              "info": []
+            }
+          }
+        },
+        {
+          "group": "kodak",
+          "minimum_s2": 80,
+          "source_manifest_sha256": "f8edf530e2a328fe6dd355c38ffe81fe8b7905c5381c10ed5dd39b310b5c2f6b",
+          "quality_check": {
+            "images": 6,
+            "source_bytes": 4620637,
+            "unique_source": 6,
+            "combined_changed": 3,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 6,
+            "shared_matches_control": 6,
+            "local_guard_passed": 6,
+            "s2_measured": 6,
+            "control_s2": 80.3962499,
+            "combined_s2": 80.398381,
+            "min_s2": 80.0678678,
+            "worst_delta": -0.2866473,
+            "declined": 2,
+            "improved": 1,
+            "declined_over_008": 1
+          },
+          "methods": {
+            "both": {
+              "bytes": 627210,
+              "compress": 7.88349,
+              "decompress": 0.24561,
+              "sha256": "0d590097a6f4c5bc73493e3a93fd43ff02763fe1bd29c900a2d9c02355266567",
+              "info": [
+                "图集联合选码 3/4 帧，增配 1 帧，最差背景损失上界合计 -12 毫分，帧节省 1436 B",
+                "图集联合净节省 1436 B"
+              ]
+            },
+            "joint": {
+              "bytes": 627210,
+              "compress": 7.73752,
+              "decompress": 0.25648,
+              "sha256": "0d590097a6f4c5bc73493e3a93fd43ff02763fe1bd29c900a2d9c02355266567",
+              "info": [
+                "图集联合选码 3/4 帧，增配 1 帧，最差背景损失上界合计 -12 毫分，帧节省 1436 B",
+                "图集联合净节省 1436 B"
+              ]
+            },
+            "shared": {
+              "bytes": 628646,
+              "compress": 6.54028,
+              "decompress": 0.25584,
+              "sha256": "f2673785098da9705281335d914640f25d6e4d925642ebeaa909b7e8500185cc",
+              "info": []
+            },
+            "control": {
+              "bytes": 628646,
+              "compress": 6.62253,
+              "decompress": 0.25338,
+              "sha256": "f2673785098da9705281335d914640f25d6e4d925642ebeaa909b7e8500185cc",
+              "info": []
+            }
+          }
+        },
+        {
+          "group": "text",
+          "minimum_s2": 85,
+          "source_manifest_sha256": "9925c50ea63e52026dc8adba1ec3068fd7ec6d7eb7d2a39394183f0bfdd15de7",
+          "quality_check": {
+            "images": 2,
+            "source_bytes": 90383,
+            "unique_source": 2,
+            "combined_changed": 0,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 2,
+            "shared_matches_control": 2,
+            "local_guard_passed": 2,
+            "s2_measured": 2,
+            "control_s2": 85.5831592,
+            "combined_s2": 85.5831592,
+            "min_s2": 85.1925078,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "both": {
+              "bytes": 29938,
+              "compress": 0.43433,
+              "decompress": 0.04669,
+              "sha256": "95434e5085513a1c76158fb4422f5b1f618874b177e089b7682729b8e884fc64",
+              "info": [
+                "图集联合选码 0/1 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "joint": {
+              "bytes": 29938,
+              "compress": 0.44367,
+              "decompress": 0.04978,
+              "sha256": "95434e5085513a1c76158fb4422f5b1f618874b177e089b7682729b8e884fc64",
+              "info": [
+                "图集联合选码 0/1 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "shared": {
+              "bytes": 29938,
+              "compress": 0.38634,
+              "decompress": 0.04943,
+              "sha256": "95434e5085513a1c76158fb4422f5b1f618874b177e089b7682729b8e884fc64",
+              "info": []
+            },
+            "control": {
+              "bytes": 29938,
+              "compress": 0.3801,
+              "decompress": 0.04996,
+              "sha256": "95434e5085513a1c76158fb4422f5b1f618874b177e089b7682729b8e884fc64",
+              "info": []
+            }
+          }
+        },
+        {
+          "group": "skimage",
+          "minimum_s2": 80,
+          "source_manifest_sha256": "fce4a9a9a105812b6fd3206760950704b6c8795d058f2fbc9e915796639248ae",
+          "quality_check": {
+            "images": 3,
+            "source_bytes": 1498773,
+            "unique_source": 3,
+            "combined_changed": 0,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 3,
+            "shared_matches_control": 3,
+            "local_guard_passed": 3,
+            "s2_measured": 3,
+            "control_s2": 81.1525257,
+            "combined_s2": 81.1525257,
+            "min_s2": 80.455873,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "both": {
+              "bytes": 107818,
+              "compress": 1.81338,
+              "decompress": 0.11917,
+              "sha256": "b672254f3c81350c1e50cb021ad1db2a3221747a401c86c8932a3d9e66a71af7",
+              "info": [
+                "图集联合选码 0/2 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "joint": {
+              "bytes": 107818,
+              "compress": 1.83723,
+              "decompress": 0.11473,
+              "sha256": "b672254f3c81350c1e50cb021ad1db2a3221747a401c86c8932a3d9e66a71af7",
+              "info": [
+                "图集联合选码 0/2 帧，增配 0 帧，最差背景损失上界合计 0 毫分，帧节省 0 B"
+              ]
+            },
+            "shared": {
+              "bytes": 107818,
+              "compress": 1.62175,
+              "decompress": 0.1156,
+              "sha256": "b672254f3c81350c1e50cb021ad1db2a3221747a401c86c8932a3d9e66a71af7",
+              "info": []
+            },
+            "control": {
+              "bytes": 107818,
+              "compress": 1.63563,
+              "decompress": 0.12024,
+              "sha256": "b672254f3c81350c1e50cb021ad1db2a3221747a401c86c8932a3d9e66a71af7",
+              "info": []
+            }
+          }
+        },
+        {
+          "group": "heldout",
+          "minimum_s2": 80,
+          "source_manifest_sha256": "dd665adde42dab2a6c45266e79fdf3d6e8028b09859f85dd49f3786ae4c8284f",
+          "quality_check": {
+            "images": 18,
+            "source_bytes": 10773668,
+            "unique_source": 18,
+            "combined_changed": 1,
+            "combined_rgba_exact": 0,
+            "alpha_exact": 18,
+            "shared_matches_control": 18,
+            "local_guard_passed": 18,
+            "s2_measured": 18,
+            "control_s2": 80.6918024,
+            "combined_s2": 80.6850434,
+            "min_s2": 80.00995,
+            "worst_delta": -0.1216615,
+            "declined": 1,
+            "improved": 0,
+            "declined_over_008": 1
+          },
+          "methods": {
+            "both": {
+              "bytes": 1192108,
+              "compress": 26.00225,
+              "decompress": 1.27844,
+              "sha256": "4dd0043b0611e358758358be0f8cfe83c5359803ef1421df93fe990d9ef67911",
+              "info": [
+                "图集联合选码 1/14 帧，增配 0 帧，最差背景损失上界合计 122 毫分，帧节省 346 B",
+                "图集联合净节省 346 B"
+              ]
+            },
+            "joint": {
+              "bytes": 1192108,
+              "compress": 25.72704,
+              "decompress": 1.27142,
+              "sha256": "4dd0043b0611e358758358be0f8cfe83c5359803ef1421df93fe990d9ef67911",
+              "info": [
+                "图集联合选码 1/14 帧，增配 0 帧，最差背景损失上界合计 122 毫分，帧节省 346 B",
+                "图集联合净节省 346 B"
+              ]
+            },
+            "shared": {
+              "bytes": 1192454,
+              "compress": 23.00166,
+              "decompress": 1.27398,
+              "sha256": "aa3e9540c0809aced157b66407197f768bc56632a1b09816ba7122601ebdcdb1",
+              "info": []
+            },
+            "control": {
+              "bytes": 1192454,
+              "compress": 22.09042,
+              "decompress": 1.27645,
+              "sha256": "aa3e9540c0809aced157b66407197f768bc56632a1b09816ba7122601ebdcdb1",
+              "info": []
+            }
+          }
+        },
+        {
+          "group": "game",
+          "minimum_s2": 80,
+          "source_manifest_sha256": "cdb63b2cf93bb591bdbedb0cf8a4e7fb21a4eb1fb9ed8208aeadde39d38673d6",
+          "quality_check": {
+            "images": 447,
+            "source_bytes": 159436,
+            "unique_source": 446,
+            "combined_changed": 0,
+            "combined_rgba_exact": 447,
+            "alpha_exact": 447,
+            "shared_matches_control": 447,
+            "local_guard_passed": 447,
+            "s2_measured": 447,
+            "control_s2": 100.0,
+            "combined_s2": 100.0,
+            "min_s2": 100.0,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "both": {
+              "bytes": 79491,
+              "compress": 2.38793,
+              "decompress": 0.5177,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": [
+                "共享纹理 10 张 / 7 个遮罩，XZ 2304 B，概率原序 2684 B / 感知序 2684 B，采用 2304 B，整段 122028 → 122032 B"
+              ]
+            },
+            "joint": {
+              "bytes": 79491,
+              "compress": 2.41199,
+              "decompress": 0.53444,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": []
+            },
+            "shared": {
+              "bytes": 79491,
+              "compress": 2.41624,
+              "decompress": 0.54288,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": [
+                "共享纹理 10 张 / 7 个遮罩，XZ 2304 B，概率原序 2684 B / 感知序 2684 B，采用 2304 B，整段 122028 → 122032 B"
+              ]
+            },
+            "control": {
+              "bytes": 79491,
+              "compress": 2.42654,
+              "decompress": 0.55648,
+              "sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+              "info": []
+            }
+          }
+        }
+      ],
+      "total": {
+        "both": {
+          "bytes": 3479330,
+          "compress": 128.4431,
+          "decompress": 3.0485,
+          "saved_bytes": 163411,
+          "saved_pct": 4.48594,
+          "rate_vs_source_pct": 13.52119,
+          "encode_change_pct": 10.02175,
+          "mib_s": 0.19106
+        },
+        "joint": {
+          "bytes": 3639913,
+          "compress": 124.52333,
+          "decompress": 2.95855,
+          "saved_bytes": 2828,
+          "saved_pct": 0.07763,
+          "rate_vs_source_pct": 14.14524,
+          "encode_change_pct": 6.66416,
+          "mib_s": 0.19707
+        },
+        "shared": {
+          "bytes": 3482235,
+          "compress": 117.3206,
+          "decompress": 3.06804,
+          "saved_bytes": 160506,
+          "saved_pct": 4.40619,
+          "rate_vs_source_pct": 13.53248,
+          "encode_change_pct": 0.49444,
+          "mib_s": 0.20917
+        },
+        "control": {
+          "bytes": 3642741,
+          "compress": 116.74337,
+          "decompress": 3.01219,
+          "saved_bytes": 0,
+          "saved_pct": 0.0,
+          "rate_vs_source_pct": 14.15623,
+          "encode_change_pct": 0.0,
+          "mib_s": 0.21021
+        }
+      }
+    },
+    {
+      "name": "extra",
+      "quality_check": {
+        "images": 394,
+        "source_bytes": 484561,
+        "unique_source": 392,
+        "combined_changed": 4,
+        "combined_rgba_exact": 356,
+        "alpha_exact": 394,
+        "shared_matches_control": 394,
+        "local_guard_passed": 394,
+        "s2_measured": 394,
+        "control_s2": 95.8494507,
+        "combined_s2": 95.8483807,
+        "min_s2": 43.8779045,
+        "worst_delta": -0.3145328,
+        "declined": 3,
+        "improved": 1,
+        "declined_over_008": 2
+      },
+      "datasets": [
+        {
+          "group": "units",
+          "minimum_s2": 0,
+          "source_manifest_sha256": "845497acdb6db0f8a117adf4f240f30378be8b15899a16c2c38146199f2292a2",
+          "quality_check": {
+            "images": 394,
+            "source_bytes": 484561,
+            "unique_source": 392,
+            "combined_changed": 4,
+            "combined_rgba_exact": 356,
+            "alpha_exact": 394,
+            "shared_matches_control": 394,
+            "local_guard_passed": 394,
+            "s2_measured": 394,
+            "control_s2": 95.8494507,
+            "combined_s2": 95.8483807,
+            "min_s2": 43.8779045,
+            "worst_delta": -0.3145328,
+            "declined": 3,
+            "improved": 1,
+            "declined_over_008": 2
+          },
+          "methods": {
+            "control": {
+              "bytes": 325600,
+              "compress": 4.84971,
+              "decompress": 0.21982,
+              "sha256": "afb71311af6d35e9a49305a63e697ddfd68fea0fadd3bd058c2fd41d6c703dbe",
+              "info": []
+            },
+            "shared": {
+              "bytes": 321085,
+              "compress": 5.02617,
+              "decompress": 0.23471,
+              "sha256": "9c0191cfc8e6f7c3f53734008d668bac431c93ff93e528c3eaeba1e63d2699a4",
+              "info": [
+                "共享纹理 35 张 / 35 个遮罩，XZ 3612 B，概率原序 1510 B / 感知序 1471 B，采用 1471 B，整段 323484 → 318867 B",
+                "共享 PNG 伽马与色度，含段头 102 B"
+              ]
+            },
+            "both": {
+              "bytes": 320999,
+              "compress": 5.0574,
+              "decompress": 0.24006,
+              "sha256": "c1ff45a39c2b6da1dacd597d0c64d14302f716482f00474ad85909f6620bcf7d",
+              "info": [
+                "共享纹理 35 张 / 35 个遮罩，XZ 3612 B，概率原序 1510 B / 感知序 1471 B，采用 1471 B，整段 323484 → 318867 B",
+                "图集联合选码 4/9 帧，增配 0 帧，最差背景损失上界合计 434 毫分，帧节省 86 B",
+                "共享纹理 35 张 / 35 个遮罩，XZ 3612 B，概率原序 1510 B / 感知序 1471 B，采用 1471 B，整段 323398 → 318781 B",
+                "图集联合净节省 86 B",
+                "共享 PNG 伽马与色度，含段头 102 B"
+              ]
+            }
+          }
+        }
+      ],
+      "total": {
+        "control": {
+          "bytes": 325600,
+          "compress": 4.84971,
+          "decompress": 0.21982,
+          "saved_bytes": 0,
+          "saved_pct": 0.0,
+          "rate_vs_source_pct": 67.19484,
+          "encode_change_pct": 0.0,
+          "mib_s": 0.09529
+        },
+        "shared": {
+          "bytes": 321085,
+          "compress": 5.02617,
+          "decompress": 0.23471,
+          "saved_bytes": 4515,
+          "saved_pct": 1.38667,
+          "rate_vs_source_pct": 66.26307,
+          "encode_change_pct": 3.63857,
+          "mib_s": 0.09194
+        },
+        "both": {
+          "bytes": 320999,
+          "compress": 5.0574,
+          "decompress": 0.24006,
+          "saved_bytes": 4601,
+          "saved_pct": 1.41308,
+          "rate_vs_source_pct": 66.24532,
+          "encode_change_pct": 4.28252,
+          "mib_s": 0.09137
+        }
+      },
+      "unit_file_s2": {
+        "min": 43.8779045,
+        "mean": 95.84033958850254,
+        "below_85": 32,
+        "control_below_85": 388
+      }
+    },
+    {
+      "name": "protected",
+      "quality_check": {
+        "images": 394,
+        "source_bytes": 484561,
+        "unique_source": 392,
+        "combined_changed": 0,
+        "combined_rgba_exact": 387,
+        "alpha_exact": 394,
+        "shared_matches_control": 394,
+        "local_guard_passed": 394,
+        "s2_measured": 394,
+        "control_s2": 100.0,
+        "combined_s2": 100.0,
+        "min_s2": 100.0,
+        "worst_delta": 0.0,
+        "declined": 0,
+        "improved": 0,
+        "declined_over_008": 0
+      },
+      "datasets": [
+        {
+          "group": "units",
+          "minimum_s2": 85,
+          "source_manifest_sha256": "845497acdb6db0f8a117adf4f240f30378be8b15899a16c2c38146199f2292a2",
+          "quality_check": {
+            "images": 394,
+            "source_bytes": 484561,
+            "unique_source": 392,
+            "combined_changed": 0,
+            "combined_rgba_exact": 387,
+            "alpha_exact": 394,
+            "shared_matches_control": 394,
+            "local_guard_passed": 394,
+            "s2_measured": 394,
+            "control_s2": 100.0,
+            "combined_s2": 100.0,
+            "min_s2": 100.0,
+            "worst_delta": 0.0,
+            "declined": 0,
+            "improved": 0,
+            "declined_over_008": 0
+          },
+          "methods": {
+            "control": {
+              "bytes": 301580,
+              "compress": 9.46223,
+              "decompress": 0.23354,
+              "sha256": "ab48c89c337e0d188b2a034d1d01f9ab9e291b814546ec4b29bf43063c65ec49",
+              "info": []
+            },
+            "shared": {
+              "bytes": 300917,
+              "compress": 9.25333,
+              "decompress": 0.22686,
+              "sha256": "992f8c0893c37d5f5a813c9315ecd8aa99805c306c1900aa18528ab017f39672",
+              "info": [
+                "共享纹理 3 张 / 3 个遮罩，XZ 220 B，概率原序 57 B / 感知序 57 B，采用 57 B，整段 299464 → 298699 B",
+                "共享 PNG 伽马与色度，含段头 102 B"
+              ]
+            },
+            "both": {
+              "bytes": 300917,
+              "compress": 9.1371,
+              "decompress": 0.2272,
+              "sha256": "992f8c0893c37d5f5a813c9315ecd8aa99805c306c1900aa18528ab017f39672",
+              "info": [
+                "共享纹理 3 张 / 3 个遮罩，XZ 220 B，概率原序 57 B / 感知序 57 B，采用 57 B，整段 299464 → 298699 B",
+                "共享 PNG 伽马与色度，含段头 102 B"
+              ]
+            }
+          }
+        }
+      ],
+      "total": {
+        "control": {
+          "bytes": 301580,
+          "compress": 9.46223,
+          "decompress": 0.23354,
+          "saved_bytes": 0,
+          "saved_pct": 0.0,
+          "rate_vs_source_pct": 62.23778,
+          "encode_change_pct": 0.0,
+          "mib_s": 0.04884
+        },
+        "shared": {
+          "bytes": 300917,
+          "compress": 9.25333,
+          "decompress": 0.22686,
+          "saved_bytes": 663,
+          "saved_pct": 0.21984,
+          "rate_vs_source_pct": 62.10095,
+          "encode_change_pct": -2.20772,
+          "mib_s": 0.04994
+        },
+        "both": {
+          "bytes": 300917,
+          "compress": 9.1371,
+          "decompress": 0.2272,
+          "saved_bytes": 663,
+          "saved_pct": 0.21984,
+          "rate_vs_source_pct": 62.10095,
+          "encode_change_pct": -3.43608,
+          "mib_s": 0.05058
+        }
+      },
+      "unit_file_s2": {
+        "min": 100.0,
+        "mean": 100.0,
+        "below_85": 0,
+        "control_below_85": 362
+      }
+    }
+  ]
+}

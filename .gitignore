@@ -1,0 +1,26 @@
+# 构建产物与临时文件
+/target
+/target_test
+/dist
+*.exe
+*.pdb
+*.lib
+*.obj
+
+# 输出归档
+*.imgp
+*.imgp.partial
+*.m22f
+*.m22d
+
+# Optional Python tooling and local development
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.spec
+.env
+.DS_Store
+Thumbs.db
+/benchmarks/local/
+/build/

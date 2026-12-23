@@ -1,0 +1,3478 @@
+{
+  "date": "2026-12-22",
+  "real": [
+    "game",
+    "tone",
+    "dense",
+    "skimage",
+    "graf",
+    "kodak",
+    "heldout"
+  ],
+  "settings": {
+    "platform": "Windows x64, i5-14600K, RTX 3060",
+    "level": "bytes",
+    "threads": 1,
+    "memory_mib": 2048,
+    "internal_verify": false,
+    "independent_path_and_byte_check": true,
+    "notes": "Independent archives, concurrent pinned processes. Do not compare across CPU indices. Trial binary predates CUDA only. Random noise, extras, single, timing, ablations excluded from main totals."
+  },
+  "build": {
+    "baseline": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+    "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+    "gui": "cda693210f0b0ec58aa67b9c6f70be32d50f705c41539c68b7cb2ac5e9b3360c",
+    "lite": "3caaa461f5acd91a3b7620671e72d96d45a409a7dfa550182388bccc34f90c57",
+    "cpu_only_trial": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+    "zero": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+    "size_bytes": {
+      "nnCLI": 21411328,
+      "nnGUI": 26068992,
+      "texCLI": 21386752,
+      "texGUI": 26044416
+    }
+  },
+  "training": {
+    "numpy": "2.4.4",
+    "pillow": "13.0.0",
+    "images": 19,
+    "samples": 1216000,
+    "excluded_unique_digests": 1318,
+    "model_bytes": 1864,
+    "sha256": "4d9793d3f42d8d4bb94ab30bfbb5d6464400517df7a4478bc65947a506c200c5",
+    "sources": [
+      {
+        "file_sha256": "a37491a5e479e191cfe547b484426037455ce8aacff7ab15f91925330c24864f",
+        "rgb_sha256": "005958c6a9f0c40bf99ac102c4c1b8f8d475f1834a4be74d316da9cb4a6e6b0f",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "c964d30b68b9703d20f1392413663d2d6f387cfa3523938ed474e22993bc8fc8",
+        "rgb_sha256": "43316c812ce1ebcd3b07004a1e0ea6dcf2a7a9628fc110aa86e770fe2435bbae",
+        "size": [
+          280,
+          175
+        ]
+      },
+      {
+        "file_sha256": "6610e4c12b5ccaa2906e7584339786378d921cbaf7c4b3bc5bd585e3f955b685",
+        "rgb_sha256": "4bee7a717669c0f0e46c910c1739a9d24411cf8bf1fe3c2ee2b20cdce7396f79",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "25f520fc92151159441a816e29e2e225362cc0b25538ef7d5d52b13166d86a58",
+        "rgb_sha256": "7ea9fb331a89288569fb3a0323391f25bf389cd630526bed997c5f962675280b",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "433d253458c754ddd0d85c0b648569ae8bf8e42d9a47cae178b8125fa85ca734",
+        "rgb_sha256": "ecfb33dd3dbcddc0a9bc032c341d7d289cfb780b21e843ddf095e3b22975d5e1",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "38795e3adab04932e79a87bdd33ec5724a16106cbcb6e8b0aafba7916f4396bb",
+        "rgb_sha256": "927a9f531c1d10ae9c4108d4f568c29b53190399ae0f31403ef0660d4a7f2395",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "fdaaa298801726cab1e9a0a36c9dd2eb758a99ad66ddd54b8aafcdbbb1eab517",
+        "rgb_sha256": "e12ee2a3a70c35ec57c0db3502f537eb4ba8a9785c1ae267a4f8673a794757c6",
+        "size": [
+          3840,
+          2401
+        ]
+      },
+      {
+        "file_sha256": "9f56f69ee6d80fcd612e8ff43f23ed9744114868575a873f840191ddbdd48289",
+        "rgb_sha256": "1518ef9aa756bd6b669ce08b98c55b9393e5e471385544dfcadfac185b2b47d3",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "885793edb838c1a313fb171b5e954635ef52b5249ff463a8903f870937d4552d",
+        "rgb_sha256": "3fd200c57b61e283d35d4f366b038abaafd0108714b20e4d590f2db7cf115e8b",
+        "size": [
+          3841,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "923836595dfbc7b2cf48663ea0016ec051ff2d0763b1417027e9e9d125b6550f",
+        "rgb_sha256": "5e418f8ac39303bbc0da2ae76ba2bf7cc221e3925f672216f3fdcb2b06ba22d3",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "27786bd11e2313373246a42c7173bb953d3982665267744766e6a6649b20f3e0",
+        "rgb_sha256": "1bd6499f775ea9d4cbe58b0fdbc3b34db94d3514d125f6455753b521f5f36f32",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "7d82931777aff713a5cbaf76988ee9eaa1fcc7d2f6c528bd1da8e685f3d2d209",
+        "rgb_sha256": "b5df500725e60356bb6535698f49faaa19df6244c36359a0109ae863a8e31510",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "6f4748bf44f714286bdb1ac749623015137e5c82146e6d62e38fcc343c8b0eb5",
+        "rgb_sha256": "4e33fead021696cdd296bfbc730a2a34a479355a9ff4a1d765972cf1f2a47b77",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "0b3a106ef42c13190b061e21af6602fa30980c7aee6f91e4cea529c830dbb803",
+        "rgb_sha256": "19c07fa97842c136d27d9356882e12ed66bd7d0a234449ab40f22e40ebfb3175",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "2b8a86eea1db88b953e20a10b9209344c42771a3a9e6436c0da96a7838a124d9",
+        "rgb_sha256": "c1996e5c6b74a4a05828cd4a12f48b847d1fbe8217a8d6713bc931a0831a02cb",
+        "size": [
+          3841,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "538deaec8ceba75f7947abe8108a963e2bf9141b63c4dc41a9cae598a51e0f6d",
+        "rgb_sha256": "b8997dd6bdf17b3558bd581111621bec57b4a8381c064582e9d03613cc817388",
+        "size": [
+          3841,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "9d97034b71b2ee7b3639b4b590f4fef978f2041d0627f7f0c5fe1187bce735ef",
+        "rgb_sha256": "94bef140c1363c772bd803550e703fcbaa4b0326f137f99a801795265ee6fcae",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "d73d1b767321c258138626b345d51f36751d2a3fc14d313bf811c6983d19c11b",
+        "rgb_sha256": "c09df5ddf5ef403915a3d501ac78fae6539758a1c46b9dc2beaeff6bf647b8da",
+        "size": [
+          3840,
+          2400
+        ]
+      },
+      {
+        "file_sha256": "d54262032574b15ccf541e40fa13475ffb39d8682c19383e917f3ed5e8bbca71",
+        "rgb_sha256": "5ead30ae9483808b9d3cd0b3d6b4c25ba8aeaefdf9bda7176065a4aba38b7b33",
+        "size": [
+          3840,
+          2400
+        ]
+      }
+    ],
+    "seed": 49157,
+    "epochs": 12,
+    "optimizer": "Adam",
+    "source": "local Windows Web/Wallpaper, deduplicated by decoded RGB",
+    "training_tool_sha256": "5f1272caac6d79d64451942e15bd8186ed2651b5017d57fa00258c843267cd6c",
+    "repeat_identical": true
+  },
+  "summary": {
+    "n": 658,
+    "unique": 656,
+    "src": 20417927,
+    "previous": 10007556,
+    "pretrained": 9992248,
+    "saved": 15308,
+    "net_one_model": 13444,
+    "net_per_archive": 2260,
+    "old_saving": 50.986424821677545,
+    "saving": 51.061398152711575,
+    "relative": 0.1529644200841844,
+    "ratio": 2.043376725637714,
+    "identical_cpu_gpu": 7,
+    "gpu_device": {
+      "image_passes": 615,
+      "samples": 46997244,
+      "calls": 4262,
+      "total_us": 5837287,
+      "fallbacks": 0
+    },
+    "old_pixl": 9932655,
+    "new_pixl": 9917347
+  },
+  "groups": {
+    "previous": {
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 49.974775,
+        "dec": 1.250885,
+        "size": 84577,
+        "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 10,
+        "exact": 447,
+        "log": [
+          "files=447 coded=443 raw=4 shards=1 input=159436 output=84577 ratio=1.8851 time=49.9s png(zlib=285 modeled=158 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 27144 B",
+          "纹理预测候选 非局部 26990 B",
+          "纹理预测候选 深度条件 26965 B",
+          "纹理预测候选 区域择优 26967 B",
+          "子带系数与小波包候选 Tree 27165 B",
+          "子带系数与小波包候选 Shared 27165 B",
+          "子带系数与小波包候选 Joint 27159 B",
+          "纹理预测候选 稀疏字典 58640 B",
+          "纹理预测候选 非局部 57943 B",
+          "纹理预测候选 深度条件 57777 B",
+          "纹理预测候选 区域择优 57750 B",
+          "子带系数与小波包候选 Tree 58794 B",
+          "子带系数与小波包候选 Shared 58802 B",
+          "子带系数与小波包候选 Joint 58795 B",
+          "纹理预测候选 稀疏字典 65133 B",
+          "纹理预测候选 非局部 64565 B",
+          "纹理预测候选 深度条件 64431 B",
+          "纹理预测候选 区域择优 64397 B",
+          "子带系数与小波包候选 Tree 65255 B",
+          "子带系数与小波包候选 Shared 65262 B",
+          "子带系数与小波包候选 Joint 65254 B",
+          "纹理预测候选 稀疏字典 63353 B",
+          "纹理预测候选 非局部 62789 B",
+          "纹理预测候选 深度条件 62677 B",
+          "纹理预测候选 区域择优 62627 B",
+          "子带系数与小波包候选 Tree 63407 B",
+          "子带系数与小波包候选 Shared 63424 B",
+          "子带系数与小波包候选 Joint 63411 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23680,
+          "TOKN": 1289,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "f06833d08e44f013817492a9301da5c70971aa35c5a8936c5285d075915f2d5e",
+          "TOKN": "9d30dc936228bdc699cbd269aed41aba9db978ef8bb4ceaf859b89167f9a779e",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 67.123766,
+        "dec": 28.837859,
+        "size": 581380,
+        "archive": "49ca34fc458ff61b3130dffe66125362e39efbf8f50e32a72ecbb4cc26286c37",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 6,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=581380 ratio=2.2369 time=67.0s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 577831,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "2036b3391ea00cfa6a6b834eaa6a147082e30d3600736e0ea721df9e1e0859ed",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 46.452714,
+        "dec": 0.956055,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 10,
+        "exact": 150,
+        "log": [
+          "files=150 coded=150 raw=0 shards=1 input=137392 output=62360 ratio=2.2032 time=46.3s png(zlib=0 modeled=150 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 9 B",
+          "纹理预测候选 非局部 9 B",
+          "纹理预测候选 深度条件 9 B",
+          "纹理预测候选 区域择优 9 B",
+          "子带系数与小波包候选 Tree 9 B",
+          "子带系数与小波包候选 Shared 9 B",
+          "子带系数与小波包候选 Joint 9 B",
+          "纹理预测候选 稀疏字典 43041 B",
+          "纹理预测候选 非局部 42949 B",
+          "纹理预测候选 深度条件 42936 B",
+          "纹理预测候选 区域择优 42938 B",
+          "子带系数与小波包候选 Tree 43059 B",
+          "子带系数与小波包候选 Shared 43070 B",
+          "子带系数与小波包候选 Joint 43059 B",
+          "纹理预测候选 稀疏字典 42802 B",
+          "纹理预测候选 非局部 42737 B",
+          "纹理预测候选 深度条件 42727 B",
+          "纹理预测候选 区域择优 42722 B",
+          "子带系数与小波包候选 Tree 42831 B",
+          "子带系数与小波包候选 Shared 42824 B",
+          "子带系数与小波包候选 Joint 42817 B",
+          "纹理预测候选 稀疏字典 46318 B",
+          "纹理预测候选 非局部 46293 B",
+          "纹理预测候选 深度条件 46284 B",
+          "纹理预测候选 区域择优 46279 B",
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 7.719769,
+        "dec": 0.03269,
+        "size": 295877,
+        "archive": "f02c6907c6cf054167c322ba186b01f9aa8def0848935a080fa63c2a91268928",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 6,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295877 ratio=1.0008 time=7.7s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 296024 B",
+          "纹理预测候选 非局部 296024 B",
+          "纹理预测候选 深度条件 296523 B",
+          "纹理预测候选 区域择优 296020 B",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295553,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "b36f30057df73245b93586f8c757156e59c80a65167c6c3dbde9e41472e3ef13",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4631335210",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 89.119706,
+        "dec": 53.376389,
+        "size": 1311755,
+        "archive": "e7f6878826b9e096846dcc9aa38bda1d66bd796993880ace3b1e37848d9e5613",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 8,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1311755 ratio=1.4694 time=88.9s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 1311999 B",
+          "纹理预测候选 非局部 1311965 B",
+          "纹理预测候选 深度条件 1311579 B",
+          "纹理预测候选 区域择优 1311417 B",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1311427,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "a8babd46be1bfdfb76d53c21e872ad7b83692ce1d6aae83a80e9f50356bacb6e",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 81.50161,
+        "dec": 36.925198,
+        "size": 720125,
+        "archive": "613368254a4d9efc71d2ab60a501f2fe8e3eea60349ca58d795d318ada89cc6d",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 8,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=720125 ratio=2.0813 time=81.4s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 715018 B",
+          "纹理预测候选 非局部 714980 B",
+          "纹理预测候选 深度条件 714778 B",
+          "纹理预测候选 区域择优 714577 B",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714587,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "dead21596270af2e25726db9d5c6ce92571d22edeaec3dbec49f2732a057ab6f",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 232.536073,
+        "dec": 110.155066,
+        "size": 2240972,
+        "archive": "f9e59d1b31c8ac2edad9023b6f65a8ad7104779214ddf6f4df86e1d518062e36",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 4,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=4620637 output=2240972 ratio=2.0619 time=232.3s png(zlib=6 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 2243397 B",
+          "纹理预测候选 非局部 2243031 B",
+          "纹理预测候选 深度条件 2240561 B",
+          "纹理预测候选 区域择优 2240522 B",
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2240532,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "ad2eca3d027dc3c42d6ffd828f8cf6d44ae8c37724a3a43cf48c3bc89b0eb946",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "texAuto",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 590.811465,
+        "dec": 218.321619,
+        "size": 5006387,
+        "archive": "6cebe2cb14c199dd4d239b21c2fed0d2e80f83edbafd1489893dee4f18c4ef03",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 2,
+        "exact": 18,
+        "log": [
+          "files=18 coded=18 raw=0 shards=1 input=10773668 output=5006387 ratio=2.1520 time=590.6s png(zlib=18 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 5014676 B",
+          "纹理预测候选 非局部 5013728 B",
+          "纹理预测候选 深度条件 5005749 B",
+          "纹理预测候选 区域择优 5005924 B",
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 5005759,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "ce52ac58c42c36a8d2f093c900cca6861b58e05c9ed4a616b63c3d73aacbfe68",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4317fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "pretrained_cpu": {
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 109.36507,
+        "dec": 1.938381,
+        "size": 84577,
+        "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 14,
+        "exact": 447,
+        "log": [
+          "files=447 coded=443 raw=4 shards=1 input=159436 output=84577 ratio=1.8851 time=109.3s png(zlib=285 modeled=158 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 27144 B",
+          "纹理预测候选 非局部 26990 B",
+          "纹理预测候选 深度条件 26965 B",
+          "纹理预测候选 区域择优 26967 B",
+          "纹理预测候选 离线预训练 26965 B",
+          "子带系数与小波包候选 Tree 27165 B",
+          "子带系数与小波包候选 Shared 27165 B",
+          "子带系数与小波包候选 Joint 27159 B",
+          "纹理预测候选 稀疏字典 58640 B",
+          "纹理预测候选 非局部 57943 B",
+          "纹理预测候选 深度条件 57777 B",
+          "纹理预测候选 区域择优 57750 B",
+          "纹理预测候选 离线预训练 57765 B",
+          "子带系数与小波包候选 Tree 58794 B",
+          "子带系数与小波包候选 Shared 58802 B",
+          "子带系数与小波包候选 Joint 58795 B",
+          "纹理预测候选 稀疏字典 65133 B",
+          "纹理预测候选 非局部 64565 B",
+          "纹理预测候选 深度条件 64431 B",
+          "纹理预测候选 区域择优 64397 B",
+          "纹理预测候选 离线预训练 64432 B",
+          "子带系数与小波包候选 Tree 65255 B",
+          "子带系数与小波包候选 Shared 65262 B",
+          "子带系数与小波包候选 Joint 65254 B",
+          "纹理预测候选 稀疏字典 63353 B",
+          "纹理预测候选 非局部 62789 B",
+          "纹理预测候选 深度条件 62677 B",
+          "纹理预测候选 区域择优 62627 B",
+          "纹理预测候选 离线预训练 62674 B",
+          "子带系数与小波包候选 Tree 63407 B",
+          "子带系数与小波包候选 Shared 63424 B",
+          "子带系数与小波包候选 Joint 63411 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23680,
+          "TOKN": 1289,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "f06833d08e44f013817492a9301da5c70971aa35c5a8936c5285d075915f2d5e",
+          "TOKN": "9d30dc936228bdc699cbd269aed41aba9db978ef8bb4ceaf859b89167f9a779e",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 87.727335,
+        "dec": 1.426326,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 14,
+        "exact": 150,
+        "log": [
+          "files=150 coded=150 raw=0 shards=1 input=137392 output=62360 ratio=2.2032 time=87.7s png(zlib=0 modeled=150 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 9 B",
+          "纹理预测候选 非局部 9 B",
+          "纹理预测候选 深度条件 9 B",
+          "纹理预测候选 区域择优 9 B",
+          "纹理预测候选 离线预训练 9 B",
+          "子带系数与小波包候选 Tree 9 B",
+          "子带系数与小波包候选 Shared 9 B",
+          "子带系数与小波包候选 Joint 9 B",
+          "纹理预测候选 稀疏字典 43041 B",
+          "纹理预测候选 非局部 42949 B",
+          "纹理预测候选 深度条件 42936 B",
+          "纹理预测候选 区域择优 42938 B",
+          "纹理预测候选 离线预训练 42931 B",
+          "子带系数与小波包候选 Tree 43059 B",
+          "子带系数与小波包候选 Shared 43070 B",
+          "子带系数与小波包候选 Joint 43059 B",
+          "纹理预测候选 稀疏字典 42802 B",
+          "纹理预测候选 非局部 42737 B",
+          "纹理预测候选 深度条件 42727 B",
+          "纹理预测候选 区域择优 42722 B",
+          "纹理预测候选 离线预训练 42727 B",
+          "子带系数与小波包候选 Tree 42831 B",
+          "子带系数与小波包候选 Shared 42824 B",
+          "子带系数与小波包候选 Joint 42817 B",
+          "纹理预测候选 稀疏字典 46318 B",
+          "纹理预测候选 非局部 46293 B",
+          "纹理预测候选 深度条件 46284 B",
+          "纹理预测候选 区域择优 46279 B",
+          "纹理预测候选 离线预训练 46286 B",
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 161.716018,
+        "dec": 88.706665,
+        "size": 1308451,
+        "archive": "c374455c1985744d0eb4c6701bf73a77ef2a736ee775f63d934cde08d5e1bb55",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 12,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1308451 ratio=1.4731 time=161.7s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 1311999 B",
+          "纹理预测候选 非局部 1311965 B",
+          "纹理预测候选 深度条件 1311579 B",
+          "纹理预测候选 区域择优 1311417 B",
+          "纹理预测候选 离线预训练 1308113 B",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1308123,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "ae27a4fca2051dea17402fad414762860527a35f8aaf098c8e01666b4e8d10e9",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 14.896664,
+        "dec": 0.045388,
+        "size": 295877,
+        "archive": "f02c6907c6cf054167c322ba186b01f9aa8def0848935a080fa63c2a91268928",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 12,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295877 ratio=1.0008 time=14.9s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 296024 B",
+          "纹理预测候选 非局部 296024 B",
+          "纹理预测候选 深度条件 296523 B",
+          "纹理预测候选 区域择优 296020 B",
+          "纹理预测候选 离线预训练 296525 B",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295553,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "b36f30057df73245b93586f8c757156e59c80a65167c6c3dbde9e41472e3ef13",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4631335210",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 131.913496,
+        "dec": 54.139678,
+        "size": 580269,
+        "archive": "faa0551bc87c2b8ae5502dfbfd3b7b6de551fb3fcfddeb16d01d7c15f4702c47",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 14,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=580269 ratio=2.2412 time=131.9s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "纹理预测候选 离线预训练 576710 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 576720,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "bee7253b5ac1395dcaaf04eff56e38d72cfcd5addf312876773bb76bb0f04bc6",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 247.344116,
+        "dec": 151.254237,
+        "size": 2238253,
+        "archive": "92403258260556c6dfb006049ab4c969816c7319e9bb080535c4f9904baa953a",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 6,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=4620637 output=2238253 ratio=2.0644 time=247.3s png(zlib=6 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 2243397 B",
+          "纹理预测候选 非局部 2243031 B",
+          "纹理预测候选 深度条件 2240561 B",
+          "纹理预测候选 区域择优 2240522 B",
+          "纹理预测候选 离线预训练 2237803 B",
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2237813,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "c56758688161df3c78ae559b0216386c6cee635e13a3dc6aa5687fa71454927a",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "nnCPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 80.668161,
+        "dec": 35.768374,
+        "size": 718074,
+        "archive": "8c39d220ad5e87932f9149dadddae2b187e798ed570a781865902cc8337b1eed",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 6,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=718074 ratio=2.0872 time=80.6s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 715018 B",
+          "纹理预测候选 非局部 714980 B",
+          "纹理预测候选 深度条件 714778 B",
+          "纹理预测候选 区域择优 714577 B",
+          "纹理预测候选 离线预训练 712526 B",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 712536,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "a1b71156637feb5e93ae7c2f5fd85312d5e60d5f46b74ef2e7a33ea6c2669a39",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "nnPilot",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 697.463062,
+        "dec": 254.415847,
+        "size": 5000264,
+        "archive": "6890ee8ee3ee12876ae53aa3882f057da6262b95342a9cf3e528df12643db158",
+        "cli": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "decoder": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "cpu": 2,
+        "exact": 18,
+        "log": [
+          "files=18 coded=18 raw=0 shards=1 input=10773668 output=5000264 ratio=2.1546 time=697.1s png(zlib=18 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 5014676 B",
+          "纹理预测候选 非局部 5013728 B",
+          "纹理预测候选 深度条件 5005749 B",
+          "纹理预测候选 区域择优 5005924 B",
+          "纹理预测候选 离线预训练 4999626 B",
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 4999636,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0b22008f185b452a8a13f3a76ee217694fb40c47ad767c76c9c5364fc8ce8f88",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "pretrained_gpu": {
+      "single": {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 17.052535,
+        "dec": 17.343044,
+        "size": 441281,
+        "archive": "b6e08f259b49eb358e794ede0ab79431e5612d55709aa3a11032518b3e92616b",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 4,
+        "exact": 1,
+        "log": [
+          "files=1 coded=1 raw=0 shards=1 input=822712 output=441281 ratio=1.8644 time=16.7s png(zlib=1 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 441432 B",
+          "纹理预测候选 非局部 441408 B",
+          "纹理预测候选 深度条件 441301 B",
+          "纹理预测候选 区域择优 441212 B",
+          "纹理预测候选 离线预训练 440927 B",
+          "子带系数与小波包候选 Tree 441440 B",
+          "子带系数与小波包候选 Shared 441600 B",
+          "子带系数与小波包候选 Joint 441440 B"
+        ],
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "sections": {
+          "TABL": 96,
+          "PIXL": 440937,
+          "STRU": 178,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "516579871823e58c0c4739d112780d59cde43ddde9d01d0ecc3b653f61e231b9",
+          "PIXL": "3e6d4bbfade0b422b8fdbb40c2aefbe5c3f7ea77668d1eb01fbf94dfb0b69b39",
+          "STRU": "3f4ea869d6b09bc971e57e753b302d892a918820928c2accb197068bc373afc9",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 1,
+          "samples": 1168920,
+          "calls": 96,
+          "total_us": 279140,
+          "fallbacks": 0
+        }
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 89.734433,
+        "dec": 35.036685,
+        "size": 580269,
+        "archive": "faa0551bc87c2b8ae5502dfbfd3b7b6de551fb3fcfddeb16d01d7c15f4702c47",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 0,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=580269 ratio=2.2412 time=89.4s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "纹理预测候选 离线预训练 576710 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 576720,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "bee7253b5ac1395dcaaf04eff56e38d72cfcd5addf312876773bb76bb0f04bc6",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 32,
+          "samples": 2741760,
+          "calls": 224,
+          "total_us": 247739,
+          "fallbacks": 0
+        }
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 9.723938,
+        "dec": 0.034755,
+        "size": 295877,
+        "archive": "f02c6907c6cf054167c322ba186b01f9aa8def0848935a080fa63c2a91268928",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 0,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295877 ratio=1.0008 time=9.6s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 296024 B",
+          "纹理预测候选 非局部 296024 B",
+          "纹理预测候选 深度条件 296523 B",
+          "纹理预测候选 区域择优 296020 B",
+          "纹理预测候选 离线预训练 296525 B",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295553,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "b36f30057df73245b93586f8c757156e59c80a65167c6c3dbde9e41472e3ef13",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4631335210",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 6,
+          "samples": 281232,
+          "calls": 24,
+          "total_us": 341655,
+          "fallbacks": 0
+        }
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 93.166704,
+        "dec": 48.644173,
+        "size": 1308451,
+        "archive": "c374455c1985744d0eb4c6701bf73a77ef2a736ee775f63d934cde08d5e1bb55",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 10,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1308451 ratio=1.4731 time=92.8s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 1311999 B",
+          "纹理预测候选 非局部 1311965 B",
+          "纹理预测候选 深度条件 1311579 B",
+          "纹理预测候选 区域择优 1311417 B",
+          "纹理预测候选 离线预训练 1308113 B",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1308123,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "ae27a4fca2051dea17402fad414762860527a35f8aaf098c8e01666b4e8d10e9",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 2,
+          "samples": 3047088,
+          "calls": 248,
+          "total_us": 552573,
+          "fallbacks": 0
+        }
+      },
+      "tone": {
+        "ds": "tone",
+        "n": 150,
+        "src": 137392,
+        "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 64.244279,
+        "dec": 1.345442,
+        "size": 62360,
+        "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 0,
+        "exact": 150,
+        "log": [
+          "files=150 coded=150 raw=0 shards=1 input=137392 output=62360 ratio=2.2032 time=64.1s png(zlib=0 modeled=150 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 9 B",
+          "纹理预测候选 非局部 9 B",
+          "纹理预测候选 深度条件 9 B",
+          "纹理预测候选 区域择优 9 B",
+          "纹理预测候选 离线预训练 9 B",
+          "子带系数与小波包候选 Tree 9 B",
+          "子带系数与小波包候选 Shared 9 B",
+          "子带系数与小波包候选 Joint 9 B",
+          "纹理预测候选 稀疏字典 43041 B",
+          "纹理预测候选 非局部 42949 B",
+          "纹理预测候选 深度条件 42936 B",
+          "纹理预测候选 区域择优 42938 B",
+          "纹理预测候选 离线预训练 42931 B",
+          "子带系数与小波包候选 Tree 43059 B",
+          "子带系数与小波包候选 Shared 43070 B",
+          "子带系数与小波包候选 Joint 43059 B",
+          "纹理预测候选 稀疏字典 42802 B",
+          "纹理预测候选 非局部 42737 B",
+          "纹理预测候选 深度条件 42727 B",
+          "纹理预测候选 区域择优 42722 B",
+          "纹理预测候选 离线预训练 42727 B",
+          "子带系数与小波包候选 Tree 42831 B",
+          "子带系数与小波包候选 Shared 42824 B",
+          "子带系数与小波包候选 Joint 42817 B",
+          "纹理预测候选 稀疏字典 46318 B",
+          "纹理预测候选 非局部 46293 B",
+          "纹理预测候选 深度条件 46284 B",
+          "纹理预测候选 区域择优 46279 B",
+          "纹理预测候选 离线预训练 46286 B",
+          "子带系数与小波包候选 Tree 46330 B",
+          "子带系数与小波包候选 Shared 46323 B",
+          "子带系数与小波包候选 Joint 46321 B"
+        ],
+        "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+        "sections": {
+          "TABL": 664,
+          "PIXL": 27791,
+          "STRU": 19881,
+          "TOKN": 13968,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "bbbe52cd85888931a50ab7fe77b2b8d36b80384b7a33cd9c3ccf751f7c51226f",
+          "PIXL": "cdc2dbf61ec882d98ecb37f2becd1942e722f3cd9d3a58dc1022e7717127d6d5",
+          "STRU": "7c0fd6ed8752fded5cf5292230c662739a96f2317cdf6587d1a65d77c23b3ad1",
+          "TOKN": "0e9ef758ff9a667465ab60966ca1a3c6fef6567c6d18e84a58d1b2350bc4ff46"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 450,
+          "samples": 6426000,
+          "calls": 900,
+          "total_us": 861914,
+          "fallbacks": 0
+        }
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 75.198026,
+        "dec": 41.454447,
+        "size": 718074,
+        "archive": "8c39d220ad5e87932f9149dadddae2b187e798ed570a781865902cc8337b1eed",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 10,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=718074 ratio=2.0872 time=75.1s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 715018 B",
+          "纹理预测候选 非局部 714980 B",
+          "纹理预测候选 深度条件 714778 B",
+          "纹理预测候选 区域择优 714577 B",
+          "纹理预测候选 离线预训练 712526 B",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 712536,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "a1b71156637feb5e93ae7c2f5fd85312d5e60d5f46b74ef2e7a33ea6c2669a39",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 3,
+          "samples": 1888482,
+          "calls": 155,
+          "total_us": 387116,
+          "fallbacks": 0
+        }
+      },
+      "game": {
+        "ds": "game",
+        "n": 447,
+        "src": 159436,
+        "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 94.916897,
+        "dec": 2.526316,
+        "size": 84577,
+        "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 0,
+        "exact": 447,
+        "log": [
+          "files=447 coded=443 raw=4 shards=1 input=159436 output=84577 ratio=1.8851 time=94.8s png(zlib=285 modeled=158 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 27144 B",
+          "纹理预测候选 非局部 26990 B",
+          "纹理预测候选 深度条件 26965 B",
+          "纹理预测候选 区域择优 26967 B",
+          "纹理预测候选 离线预训练 26965 B",
+          "子带系数与小波包候选 Tree 27165 B",
+          "子带系数与小波包候选 Shared 27165 B",
+          "子带系数与小波包候选 Joint 27159 B",
+          "纹理预测候选 稀疏字典 58640 B",
+          "纹理预测候选 非局部 57943 B",
+          "纹理预测候选 深度条件 57777 B",
+          "纹理预测候选 区域择优 57750 B",
+          "纹理预测候选 离线预训练 57765 B",
+          "子带系数与小波包候选 Tree 58794 B",
+          "子带系数与小波包候选 Shared 58802 B",
+          "子带系数与小波包候选 Joint 58795 B",
+          "纹理预测候选 稀疏字典 65133 B",
+          "纹理预测候选 非局部 64565 B",
+          "纹理预测候选 深度条件 64431 B",
+          "纹理预测候选 区域择优 64397 B",
+          "纹理预测候选 离线预训练 64432 B",
+          "子带系数与小波包候选 Tree 65255 B",
+          "子带系数与小波包候选 Shared 65262 B",
+          "子带系数与小波包候选 Joint 65254 B",
+          "纹理预测候选 稀疏字典 63353 B",
+          "纹理预测候选 非局部 62789 B",
+          "纹理预测候选 深度条件 62677 B",
+          "纹理预测候选 区域择优 62627 B",
+          "纹理预测候选 离线预训练 62674 B",
+          "子带系数与小波包候选 Tree 63407 B",
+          "子带系数与小波包候选 Shared 63424 B",
+          "子带系数与小波包候选 Joint 63411 B"
+        ],
+        "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 54728,
+          "STRU": 23680,
+          "TOKN": 1289,
+          "RAWF": 724,
+          "headers": 68
+        },
+        "section_sha256": {
+          "TABL": "de94d0dd78c2436878c6d76011a40753e1ef7360d9e83dec6ed4d366f1cbd00f",
+          "PIXL": "e57394313f9b12fc04670d9dc7a045ce96b165b64c271bbfcb7bdc6c95d191ff",
+          "STRU": "f06833d08e44f013817492a9301da5c70971aa35c5a8936c5285d075915f2d5e",
+          "TOKN": "9d30dc936228bdc699cbd269aed41aba9db978ef8bb4ceaf859b89167f9a779e",
+          "RAWF": "d9b29db822b7c194a79be7c47c5707c0cbd1b0c08969f2f4837376823c316453"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 104,
+          "samples": 4849050,
+          "calls": 431,
+          "total_us": 701274,
+          "fallbacks": 0
+        }
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 246.34599,
+        "dec": 146.917642,
+        "size": 2238253,
+        "archive": "92403258260556c6dfb006049ab4c969816c7319e9bb080535c4f9904baa953a",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 4,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=4620637 output=2238253 ratio=2.0644 time=246.2s png(zlib=6 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 2243397 B",
+          "纹理预测候选 非局部 2243031 B",
+          "纹理预测候选 深度条件 2240561 B",
+          "纹理预测候选 区域择优 2240522 B",
+          "纹理预测候选 离线预训练 2237803 B",
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2237813,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "c56758688161df3c78ae559b0216386c6cee635e13a3dc6aa5687fa71454927a",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 6,
+          "samples": 7011984,
+          "calls": 576,
+          "total_us": 847401,
+          "fallbacks": 0
+        }
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "nnGPU",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained --gpu",
+        "enc": 692.427648,
+        "dec": 256.673478,
+        "size": 5000264,
+        "archive": "6890ee8ee3ee12876ae53aa3882f057da6262b95342a9cf3e528df12643db158",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 8,
+        "exact": 18,
+        "log": [
+          "files=18 coded=18 raw=0 shards=1 input=10773668 output=5000264 ratio=2.1546 time=692.0s png(zlib=18 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 5014676 B",
+          "纹理预测候选 非局部 5013728 B",
+          "纹理预测候选 深度条件 5005749 B",
+          "纹理预测候选 区域择优 5005924 B",
+          "纹理预测候选 离线预训练 4999626 B",
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 4999636,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0b22008f185b452a8a13f3a76ee217694fb40c47ad767c76c9c5364fc8ce8f88",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false,
+        "device": {
+          "image_passes": 18,
+          "samples": 21032880,
+          "calls": 1728,
+          "total_us": 2239270,
+          "fallbacks": 0
+        }
+      }
+    },
+    "pretrained_cpu_trial": {
+      "single": {
+        "ds": "single",
+        "n": 1,
+        "src": 822712,
+        "manifest": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "tag": "nnPilot",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 16.9259,
+        "dec": 15.910481,
+        "size": 441281,
+        "archive": "b6e08f259b49eb358e794ede0ab79431e5612d55709aa3a11032518b3e92616b",
+        "cli": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "decoder": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "cpu": 4,
+        "exact": 1,
+        "log": [
+          "files=1 coded=1 raw=0 shards=1 input=822712 output=441281 ratio=1.8644 time=16.6s png(zlib=1 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 441432 B",
+          "纹理预测候选 非局部 441408 B",
+          "纹理预测候选 深度条件 441301 B",
+          "纹理预测候选 区域择优 441212 B",
+          "纹理预测候选 离线预训练 440927 B",
+          "子带系数与小波包候选 Tree 441440 B",
+          "子带系数与小波包候选 Shared 441600 B",
+          "子带系数与小波包候选 Joint 441440 B"
+        ],
+        "restored": "8bd051ce6ff3b8f60bcd9dddf690a7b3ff0b75d6b6539277f01eab2379d41766",
+        "sections": {
+          "TABL": 96,
+          "PIXL": 440937,
+          "STRU": 178,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "516579871823e58c0c4739d112780d59cde43ddde9d01d0ecc3b653f61e231b9",
+          "PIXL": "3e6d4bbfade0b422b8fdbb40c2aefbe5c3f7ea77668d1eb01fbf94dfb0b69b39",
+          "STRU": "3f4ea869d6b09bc971e57e753b302d892a918820928c2accb197068bc373afc9",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "nnPilot",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 68.203304,
+        "dec": 28.757092,
+        "size": 580269,
+        "archive": "faa0551bc87c2b8ae5502dfbfd3b7b6de551fb3fcfddeb16d01d7c15f4702c47",
+        "cli": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "decoder": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "cpu": 6,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=580269 ratio=2.2412 time=67.9s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "纹理预测候选 离线预训练 576710 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 576720,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "bee7253b5ac1395dcaaf04eff56e38d72cfcd5addf312876773bb76bb0f04bc6",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "heldout": {
+        "ds": "heldout",
+        "n": 18,
+        "src": 10773668,
+        "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "tag": "nnPilot",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 697.463062,
+        "dec": 254.415847,
+        "size": 5000264,
+        "archive": "6890ee8ee3ee12876ae53aa3882f057da6262b95342a9cf3e528df12643db158",
+        "cli": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "decoder": "4d210964b5e69767e15772480cf2c598538813787d6004e3f64c03bcdc72d0b0",
+        "cpu": 2,
+        "exact": 18,
+        "log": [
+          "files=18 coded=18 raw=0 shards=1 input=10773668 output=5000264 ratio=2.1546 time=697.1s png(zlib=18 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 5014676 B",
+          "纹理预测候选 非局部 5013728 B",
+          "纹理预测候选 深度条件 5005749 B",
+          "纹理预测候选 区域择优 5005924 B",
+          "纹理预测候选 离线预训练 4999626 B",
+          "子带系数与小波包候选 Tree 5015777 B",
+          "子带系数与小波包候选 Shared 5016656 B",
+          "子带系数与小波包候选 Joint 5014666 B"
+        ],
+        "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+        "sections": {
+          "TABL": 204,
+          "PIXL": 4999636,
+          "STRU": 354,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "08a19f5d775aede5b6229c970a6587dcbd4c7c151f45c05a476a7df09dcc089e",
+          "PIXL": "0b22008f185b452a8a13f3a76ee217694fb40c47ad767c76c9c5364fc8ce8f88",
+          "STRU": "3785fe78b06e1cdd587316eca986519c8bd580f0b273764034f6218c7f70cdc2",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "zero_model": {
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "nnNull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 126.319776,
+        "dec": 50.634472,
+        "size": 581380,
+        "archive": "49ca34fc458ff61b3130dffe66125362e39efbf8f50e32a72ecbb4cc26286c37",
+        "cli": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "decoder": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "cpu": 16,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=581380 ratio=2.2369 time=125.9s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "纹理预测候选 离线预训练 578174 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 577831,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "2036b3391ea00cfa6a6b834eaa6a147082e30d3600736e0ea721df9e1e0859ed",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "skimage": {
+        "ds": "skimage",
+        "n": 3,
+        "src": 1498773,
+        "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "tag": "nnNull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 96.208483,
+        "dec": 48.532756,
+        "size": 720125,
+        "archive": "613368254a4d9efc71d2ab60a501f2fe8e3eea60349ca58d795d318ada89cc6d",
+        "cli": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "decoder": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "cpu": 16,
+        "exact": 3,
+        "log": [
+          "files=3 coded=3 raw=0 shards=1 input=1498773 output=720125 ratio=2.0813 time=96.1s png(zlib=2 modeled=1 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 715018 B",
+          "纹理预测候选 非局部 714980 B",
+          "纹理预测候选 深度条件 714778 B",
+          "纹理预测候选 区域择优 714577 B",
+          "纹理预测候选 离线预训练 714895 B",
+          "子带系数与小波包候选 Tree 714944 B",
+          "子带系数与小波包候选 Shared 715313 B",
+          "子带系数与小波包候选 Joint 715017 B"
+        ],
+        "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+        "sections": {
+          "TABL": 132,
+          "PIXL": 714587,
+          "STRU": 5336,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "aa38eb4de6c50eed9f5beada9862c39566379301f298eb5ca3da5517c8e806db",
+          "PIXL": "dead21596270af2e25726db9d5c6ce92571d22edeaec3dbec49f2732a057ab6f",
+          "STRU": "2ce571a08980a38b6916de283d188b3216feabceeb0c5cc4f6c3b296ea41998c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "kodak": {
+        "ds": "kodak",
+        "n": 6,
+        "src": 4620637,
+        "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "tag": "nnNull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 333.771019,
+        "dec": 161.352867,
+        "size": 2240972,
+        "archive": "f9e59d1b31c8ac2edad9023b6f65a8ad7104779214ddf6f4df86e1d518062e36",
+        "cli": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "decoder": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "cpu": 18,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=4620637 output=2240972 ratio=2.0619 time=333.3s png(zlib=6 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 2243397 B",
+          "纹理预测候选 非局部 2243031 B",
+          "纹理预测候选 深度条件 2240561 B",
+          "纹理预测候选 区域择优 2240522 B",
+          "纹理预测候选 离线预训练 2240844 B",
+          "子带系数与小波包候选 Tree 2243637 B",
+          "子带系数与小波包候选 Shared 2244082 B",
+          "子带系数与小波包候选 Joint 2243489 B"
+        ],
+        "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+        "sections": {
+          "TABL": 136,
+          "PIXL": 2240532,
+          "STRU": 234,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "a6ca3d160ccd98756b7c5adb7ba5ae0dd902147c36589ac2ec9245804ae38995",
+          "PIXL": "ad2eca3d027dc3c42d6ffd828f8cf6d44ae8c37724a3a43cf48c3bc89b0eb946",
+          "STRU": "7fb38635a1b50e612bec80814c61f99225aae4774415a8ad5929ad220fc9789e",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "graf": {
+        "ds": "graf",
+        "n": 2,
+        "src": 1927532,
+        "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "tag": "nnNull",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 141.735097,
+        "dec": 69.49534,
+        "size": 1311755,
+        "archive": "e7f6878826b9e096846dcc9aa38bda1d66bd796993880ace3b1e37848d9e5613",
+        "cli": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "decoder": "034c5f41d72d6c0e121009288755bf710d2ad158290dbf821d3761e6d48974ea",
+        "cpu": 18,
+        "exact": 2,
+        "log": [
+          "files=2 coded=2 raw=0 shards=1 input=1927532 output=1311755 ratio=1.4694 time=141.6s png(zlib=2 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 1311999 B",
+          "纹理预测候选 非局部 1311965 B",
+          "纹理预测候选 深度条件 1311579 B",
+          "纹理预测候选 区域择优 1311417 B",
+          "纹理预测候选 离线预训练 1311727 B",
+          "子带系数与小波包候选 Tree 1312078 B",
+          "子带系数与小波包候选 Shared 1312416 B",
+          "子带系数与小波包候选 Joint 1312110 B"
+        ],
+        "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+        "sections": {
+          "TABL": 100,
+          "PIXL": 1311427,
+          "STRU": 158,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "63ed9a0e849e0cb828502f1b43dbb011575fabf802e4ad2b3f6fa89c68e5dcf0",
+          "PIXL": "a8babd46be1bfdfb76d53c21e872ad7b83692ce1d6aae83a80e9f50356bacb6e",
+          "STRU": "e047d7d9d9f33e5dd4be71bc1625756911447829ab872be5fe0f06e0dc33c164",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "extra_baseline": {
+      "extra_emoji": {
+        "ds": "extra_emoji",
+        "n": 64,
+        "src": 56724,
+        "manifest": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "tag": "texExtraOn",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 42.719254,
+        "dec": 0.543461,
+        "size": 39468,
+        "archive": "d7f5661bbef7eb316f2fc18a621ca75bf443ba6670ae2a945fd58a2487ed292f",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 6,
+        "exact": 64,
+        "log": [],
+        "restored": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "sections": {
+          "TABL": 608,
+          "PIXL": 21571,
+          "STRU": 10461,
+          "TOKN": 6772,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "ec3d63566cb2578169116d6bf3bae63020fb384eea949c63b23baf43b7dc1061",
+          "PIXL": "0038e100d362a6c624cc0dc18a89e13cadbe7ee85ee9aeb69c7a6d52beb2d10e",
+          "STRU": "9ed62a8eb4e7382019f701ad9e1e1b18869e1c5017899137ed1695e0605b84eb",
+          "TOKN": "830ad0fcec8fa7267df4c3df2de157e636d7d4c98ca66e314667599ee12c4d19"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "extra_icons": {
+        "ds": "extra_icons",
+        "n": 32,
+        "src": 901112,
+        "manifest": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "tag": "texExtraOn",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 48.891683,
+        "dec": 24.752777,
+        "size": 414682,
+        "archive": "b888af222abf8b0987a362144b11dd276c02aa9d7b4476eebf9b0dc5f4c23fda",
+        "cli": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "decoder": "50eb5d5f070bc35f3d234a088692cf009c639d89500aa135dfd4c7dda77f86cc",
+        "cpu": 0,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=901112 output=414682 ratio=2.1730 time=48.8s png(zlib=32 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 411966 B",
+          "纹理预测候选 非局部 411589 B",
+          "纹理预测候选 深度条件 411527 B",
+          "纹理预测候选 区域择优 411390 B",
+          "子带系数与小波包候选 Tree 412505 B",
+          "子带系数与小波包候选 Shared 412516 B",
+          "子带系数与小波包候选 Joint 412455 B"
+        ],
+        "restored": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "sections": {
+          "TABL": 628,
+          "PIXL": 411400,
+          "STRU": 2584,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "2ec0fa99213e978e8fa1f0f4ea58f522a1fb52024fa849e0935968d9219cc4ce",
+          "PIXL": "fc872f340604e8f9ad1b0788a942b0003c67dbfca1d0c980ed5366f4b587fe81",
+          "STRU": "e1ad74c7505c071309ed457ab5d1892972a2cd07ad240d089f19355f1fa90f50",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "extra_pretrained": {
+      "extra_emoji": {
+        "ds": "extra_emoji",
+        "n": 64,
+        "src": 56724,
+        "manifest": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "tag": "nnExtra",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 71.374664,
+        "dec": 0.788625,
+        "size": 39468,
+        "archive": "d7f5661bbef7eb316f2fc18a621ca75bf443ba6670ae2a945fd58a2487ed292f",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 13,
+        "exact": 64,
+        "log": [],
+        "restored": "7bab3ad615d564d273c97184413ed152f8001db73a5a73056a12ca69f216c66b",
+        "sections": {
+          "TABL": 608,
+          "PIXL": 21571,
+          "STRU": 10461,
+          "TOKN": 6772,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "ec3d63566cb2578169116d6bf3bae63020fb384eea949c63b23baf43b7dc1061",
+          "PIXL": "0038e100d362a6c624cc0dc18a89e13cadbe7ee85ee9aeb69c7a6d52beb2d10e",
+          "STRU": "9ed62a8eb4e7382019f701ad9e1e1b18869e1c5017899137ed1695e0605b84eb",
+          "TOKN": "830ad0fcec8fa7267df4c3df2de157e636d7d4c98ca66e314667599ee12c4d19"
+        },
+        "pixel_header": "4246414308",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "extra_icons": {
+        "ds": "extra_icons",
+        "n": 32,
+        "src": 901112,
+        "manifest": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "tag": "nnExtra",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode pretrained",
+        "enc": 92.892812,
+        "dec": 50.360216,
+        "size": 413682,
+        "archive": "a8cc3f6379e6266a5a06c0138b4b22864b72faca501dc7998d59c6ba366346a2",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 12,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=901112 output=413682 ratio=2.1783 time=92.9s png(zlib=32 modeled=0 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 411966 B",
+          "纹理预测候选 非局部 411589 B",
+          "纹理预测候选 深度条件 411527 B",
+          "纹理预测候选 区域择优 411390 B",
+          "纹理预测候选 离线预训练 410390 B",
+          "子带系数与小波包候选 Tree 412505 B",
+          "子带系数与小波包候选 Shared 412516 B",
+          "子带系数与小波包候选 Joint 412455 B"
+        ],
+        "restored": "8e8c8511529c718b1df6a43c03630bbead6c0d77c75fea068d3f67c1e9b2c586",
+        "sections": {
+          "TABL": 628,
+          "PIXL": 410400,
+          "STRU": 2584,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "2ec0fa99213e978e8fa1f0f4ea58f522a1fb52024fa849e0935968d9219cc4ce",
+          "PIXL": "2c6ade0ce3d782d1afead97fd04e3b54fcbef88cf78d04b91e518cd4e2ddfdd7",
+          "STRU": "e1ad74c7505c071309ed457ab5d1892972a2cd07ad240d089f19355f1fa90f50",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4d4c4319fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    },
+    "baseline_recheck": {
+      "dense": {
+        "ds": "dense",
+        "n": 32,
+        "src": 1300489,
+        "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "tag": "nnBase",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 70.34459,
+        "dec": 26.664072,
+        "size": 581380,
+        "archive": "49ca34fc458ff61b3130dffe66125362e39efbf8f50e32a72ecbb4cc26286c37",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 6,
+        "exact": 32,
+        "log": [
+          "files=32 coded=32 raw=0 shards=1 input=1300489 output=581380 ratio=2.2369 time=70.3s png(zlib=30 modeled=2 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 578418 B",
+          "纹理预测候选 非局部 578014 B",
+          "纹理预测候选 深度条件 578076 B",
+          "纹理预测候选 区域择优 577821 B",
+          "子带系数与小波包候选 Tree 578818 B",
+          "子带系数与小波包候选 Shared 578773 B",
+          "子带系数与小波包候选 Joint 578727 B"
+        ],
+        "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+        "sections": {
+          "TABL": 516,
+          "PIXL": 577831,
+          "STRU": 2657,
+          "TOKN": 320,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "f94aca40871e5849ff9c48d58cab6e02ddcd18f71dbe04243bc8d74b95744b96",
+          "PIXL": "2036b3391ea00cfa6a6b834eaa6a147082e30d3600736e0ea721df9e1e0859ed",
+          "STRU": "8728268afa61f4d312bf6f47c7ef82dcd6663a76ab313613f5f9b5cac22c6f6e",
+          "TOKN": "078b0cd3f264b222e040f19f03f0aed42fd4ca9de1074390967f6ac665b3db45"
+        },
+        "pixel_header": "4d4c4318fe",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      },
+      "noise": {
+        "ds": "noise",
+        "n": 6,
+        "src": 296118,
+        "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "tag": "nnBase",
+        "kind": "bytes",
+        "options": "--speed max --local-bands --packet-mode auto --shared-bases --deflate-replay --texture-mode auto",
+        "enc": 7.202044,
+        "dec": 0.029392,
+        "size": 295877,
+        "archive": "f02c6907c6cf054167c322ba186b01f9aa8def0848935a080fa63c2a91268928",
+        "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+        "cpu": 6,
+        "exact": 6,
+        "log": [
+          "files=6 coded=6 raw=0 shards=1 input=296118 output=295877 ratio=1.0008 time=7.2s png(zlib=3 modeled=3 raw_zlib=0) verify=skipped",
+          "纹理预测候选 稀疏字典 296024 B",
+          "纹理预测候选 非局部 296024 B",
+          "纹理预测候选 深度条件 296523 B",
+          "纹理预测候选 区域择优 296020 B",
+          "子带系数与小波包候选 Tree 296026 B",
+          "子带系数与小波包候选 Shared 296069 B",
+          "子带系数与小波包候选 Joint 296018 B"
+        ],
+        "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+        "sections": {
+          "TABL": 104,
+          "PIXL": 295553,
+          "STRU": 150,
+          "TOKN": 14,
+          "headers": 56
+        },
+        "section_sha256": {
+          "TABL": "9e863660f2ab555fef0d38f566b74abd2e8fd33586d78d31d95bde64fb6bec6d",
+          "PIXL": "b36f30057df73245b93586f8c757156e59c80a65167c6c3dbde9e41472e3ef13",
+          "STRU": "b475e944b881a42310d9a0d41c2f7eaadf7f232a51caf2cf314c238011fd858c",
+          "TOKN": "da737ac49c6b649b2110b85b58743f068204d92643d258c6469d08a22fa5004a"
+        },
+        "pixel_header": "4631335210",
+        "independent_check": "All extracted relative paths and bytes equal to source",
+        "internal_verify": false
+      }
+    }
+  },
+  "timings": {
+    "photo": {
+      "rows": [
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 21.56394,
+          "dec": 20.992356,
+          "size": 222669,
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 23.092585,
+          "dec": 21.438954,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 21.810192,
+          "dec": 20.627693,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 23.092942,
+          "dec": 21.490494,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 21.174391,
+          "dec": 20.423763,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 21.437496,
+          "dec": 16.644563,
+          "size": 222669,
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 19.384722,
+          "dec": 19.607918,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 15.428052,
+          "dec": 13.9194,
+          "size": 222669,
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        },
+        {
+          "ds": "photo",
+          "n": 1,
+          "src": 502888,
+          "manifest": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785",
+          "tag": "nnTimephoto",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 16.314406,
+          "dec": 14.014967,
+          "size": 222297,
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 10,
+          "verified": false,
+          "exact": 1,
+          "restored": "78f9bb031b22283e9f036b7b4632019f49c427ee5d1312773239a05645d58785"
+        }
+      ],
+      "median": {
+        "baseline": {
+          "size": 222669,
+          "enc": 21.437496,
+          "dec": 16.644563
+        },
+        "cpu": {
+          "size": 222297,
+          "enc": 23.092585,
+          "dec": 21.438954
+        },
+        "gpu": {
+          "size": 222297,
+          "enc": 21.174391,
+          "dec": 20.423763
+        }
+      }
+    },
+    "short": {
+      "rows": [
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 10.921732,
+          "dec": 4.250924,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 10.147636,
+          "dec": 4.830105,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 12.716599,
+          "dec": 5.282149,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 10.127752,
+          "dec": 4.584544,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 10.612627,
+          "dec": 4.778229,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 9.730137,
+          "dec": 4.064249,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 10.46023,
+          "dec": 5.091065,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 11.827512,
+          "dec": 5.038763,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnTimeshort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 10.260833,
+          "dec": 4.468494,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        }
+      ],
+      "median": {
+        "baseline": {
+          "size": 68648,
+          "enc": 10.921732,
+          "dec": 4.250924
+        },
+        "cpu": {
+          "size": 68504,
+          "enc": 10.147636,
+          "dec": 4.584544
+        },
+        "gpu": {
+          "size": 68504,
+          "enc": 10.612627,
+          "dec": 5.091065
+        }
+      }
+    },
+    "permuted_short": {
+      "rows": [
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 7.965613,
+          "dec": 3.46623,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 8.35483,
+          "dec": 3.920316,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 7.513613,
+          "dec": 3.669637,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 7.05377,
+          "dec": 3.154007,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 7.322914,
+          "dec": 3.642219,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 7.110154,
+          "dec": 3.687809,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 6.942993,
+          "dec": 3.523253,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 6.750817,
+          "dec": 3.018809,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 7.028848,
+          "dec": 3.350739,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 6.74893,
+          "dec": 3.453507,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 6.927893,
+          "dec": 3.426219,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 6.495813,
+          "dec": 2.982706,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 7.280649,
+          "dec": 3.616329,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 6.739188,
+          "dec": 3.054445,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 7.081147,
+          "dec": 3.586088,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained --gpu",
+          "enc": 7.180205,
+          "dec": 3.520709,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode pretrained",
+          "enc": 7.026143,
+          "dec": 3.548865,
+          "size": 68504,
+          "archive": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "short",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "nnOrdershort",
+          "kind": "bytes",
+          "options": "--speed max --shared-bases --local-bands --packet-mode auto --deflate-replay --texture-mode auto",
+          "enc": 6.639431,
+          "dec": 3.079112,
+          "size": 68648,
+          "archive": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+          "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+          "cpu": 0,
+          "verified": false,
+          "exact": 4,
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        }
+      ],
+      "median": {
+        "baseline": {
+          "size": 68648.0,
+          "enc": 6.7450025,
+          "dec": 3.0667785
+        },
+        "cpu": {
+          "size": 68504.0,
+          "enc": 7.0536449999999995,
+          "dec": 3.5674765
+        },
+        "gpu": {
+          "size": 68504.0,
+          "enc": 7.230427000000001,
+          "dec": 3.568519
+        }
+      }
+    },
+    "permuted_photo": {
+      "rows": [
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 14.777109,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 15.624594,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 15.070954,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 14.377112,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 15.054194,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.650116,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 15.45452,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 13.712172,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.415906,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.327538,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 13.985757,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 13.31733,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.220069,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 13.320442,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.094739,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "gpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 13.968777,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "cpu",
+          "archive": "c428899039165e0599bee71c89c4e5cdaead483c21e5bf539193e537191e1e08",
+          "cpu": 10,
+          "enc": 14.189242,
+          "size": 222297,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        },
+        {
+          "mode": "baseline",
+          "archive": "126e86be7db1b345da316232c713f3f694dc0866ba9089613984ff3e0b7b5ddb",
+          "cpu": 10,
+          "enc": 13.209631,
+          "size": 222669,
+          "tag": "nnStable",
+          "ds": "photo",
+          "n": 1
+        }
+      ],
+      "median": {
+        "baseline": {
+          "size": 222669,
+          "enc": 13.516307000000001
+        },
+        "cpu": {
+          "size": 222297,
+          "enc": 14.488827
+        },
+        "gpu": {
+          "size": 222297,
+          "enc": 14.317987500000001
+        }
+      }
+    }
+  },
+  "tests": {
+    "native_test": {
+      "passed": 181,
+      "failed": 0,
+      "ignored": 3
+    },
+    "native_bonus": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "lite_test": {
+      "passed": 179,
+      "failed": 0,
+      "ignored": 3
+    },
+    "lite_bonus": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "device_inference": {
+    "native": {
+      "batch": 12288,
+      "first_gpu_us": 76206,
+      "median_cpu_ns": 5573200,
+      "median_gpu_ns": 282200,
+      "ratio": 19.749114103472714,
+      "rows_i_cpu_ns_gpu_ns": [
+        [
+          0,
+          5517400,
+          262900
+        ],
+        [
+          1,
+          5713200,
+          298700
+        ],
+        [
+          2,
+          5597700,
+          262500
+        ],
+        [
+          3,
+          5691400,
+          268900
+        ],
+        [
+          4,
+          5337700,
+          292300
+        ],
+        [
+          5,
+          5404100,
+          284700
+        ],
+        [
+          6,
+          5573200,
+          282200
+        ],
+        [
+          7,
+          5564100,
+          303100
+        ],
+        [
+          8,
+          5433700,
+          284300
+        ],
+        [
+          9,
+          5276800,
+          287100
+        ],
+        [
+          10,
+          5192900,
+          253800
+        ],
+        [
+          11,
+          5277800,
+          301000
+        ],
+        [
+          12,
+          5866600,
+          284600
+        ],
+        [
+          13,
+          5785300,
+          239600
+        ],
+        [
+          14,
+          5720600,
+          236300
+        ],
+        [
+          15,
+          5991400,
+          243800
+        ],
+        [
+          16,
+          6092400,
+          280300
+        ],
+        [
+          17,
+          5710000,
+          309700
+        ],
+        [
+          18,
+          5579500,
+          280900
+        ],
+        [
+          19,
+          5241600,
+          260500
+        ],
+        [
+          20,
+          5248900,
+          450000
+        ]
+      ]
+    },
+    "lite": {
+      "batch": 12288,
+      "first_gpu_us": 54187,
+      "median_cpu_ns": 4695200,
+      "median_gpu_ns": 220300,
+      "ratio": 21.312755333635952,
+      "rows_i_cpu_ns_gpu_ns": [
+        [
+          0,
+          4633700,
+          230100
+        ],
+        [
+          1,
+          4593200,
+          229700
+        ],
+        [
+          2,
+          4705900,
+          187500
+        ],
+        [
+          3,
+          4697300,
+          199500
+        ],
+        [
+          4,
+          4660800,
+          208000
+        ],
+        [
+          5,
+          4670500,
+          209000
+        ],
+        [
+          6,
+          4865400,
+          211000
+        ],
+        [
+          7,
+          4601400,
+          220300
+        ],
+        [
+          8,
+          4614200,
+          251400
+        ],
+        [
+          9,
+          4644600,
+          212400
+        ],
+        [
+          10,
+          4695200,
+          198800
+        ],
+        [
+          11,
+          4644400,
+          214900
+        ],
+        [
+          12,
+          5184800,
+          792200
+        ],
+        [
+          13,
+          5536400,
+          277300
+        ],
+        [
+          14,
+          5529600,
+          239500
+        ],
+        [
+          15,
+          5584200,
+          240200
+        ],
+        [
+          16,
+          5560300,
+          225200
+        ],
+        [
+          17,
+          5437800,
+          249200
+        ],
+        [
+          18,
+          4725400,
+          205700
+        ],
+        [
+          19,
+          4597100,
+          230600
+        ],
+        [
+          20,
+          4569000,
+          188000
+        ]
+      ]
+    }
+  },
+  "extra_pixel_check": [
+    {
+      "ds": "plain",
+      "n": 4,
+      "src": 167539,
+      "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+      "tag": "nnPixel",
+      "kind": "pixel",
+      "options": "--speed max --texture-mode pretrained",
+      "enc": 11.750406,
+      "dec": 5.874769,
+      "size": 67327,
+      "archive": "d4e1f4176e753e3b62bb28e869483cbd81d79147c4034abef6896ff841422f1d",
+      "cli": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+      "decoder": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+      "cpu": 15,
+      "verified": true,
+      "exact": 0,
+      "px": 118336,
+      "rgba": 4,
+      "visible": 4,
+      "alpha": 4,
+      "hidden": 0,
+      "log": [
+        "files=4 coded=4 raw=0 shards=1 input=167539 output=67327 ratio=2.4884 time=6.0s png(zlib=0 modeled=0 raw_zlib=0) verify=ok 5.7s",
+        "纹理预测候选 稀疏字典 67284 B",
+        "纹理预测候选 非局部 67277 B",
+        "纹理预测候选 深度条件 67312 B",
+        "纹理预测候选 区域择优 67280 B",
+        "纹理预测候选 离线预训练 67133 B",
+        "子带系数与小波包候选 Tree 67317 B",
+        "子带系数与小波包候选 Shared 67336 B",
+        "子带系数与小波包候选 Joint 67310 B",
+        "局部子带模型候选 67345 B",
+        "多尺度网络 67606 B",
+        "门控网络 68005 B",
+        "纹理预测 70119 B，原像素流 73681 B"
+      ],
+      "tag_hits": 0,
+      "restored": "bf7faaefae8e558d2e26678549cd11cf25edb6d3b5210323ed3c03d8bb9e336f"
+    }
+  ],
+  "example_script_output": [
+    {
+      "run": 1,
+      "flags": [
+        "--level",
+        "bytes",
+        "--threads",
+        "1",
+        "--memory-mib",
+        "2048",
+        "--no-resume",
+        "--no-verify",
+        "--speed",
+        "max",
+        "--shared-bases",
+        "--local-bands",
+        "--packet-mode",
+        "auto",
+        "--deflate-replay",
+        "--texture-mode",
+        "auto"
+      ],
+      "count": 4,
+      "source_bytes": 167539,
+      "archive_bytes": 68648,
+      "archive_sha256": "4cbe75f69edb1d2e690cc74392e423f6d8e6d9f2300244247e6d97e30d775072",
+      "encoder_sha256": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+      "cuda_prior_calls": 0,
+      "cuda_prior_fallbacks": 0,
+      "encode_s": 10.767162,
+      "decode_s": 5.048361,
+      "verified": true
+    },
+    {
+      "run": 1,
+      "flags": [
+        "--level",
+        "bytes",
+        "--threads",
+        "1",
+        "--memory-mib",
+        "2048",
+        "--no-resume",
+        "--no-verify",
+        "--speed",
+        "max",
+        "--shared-bases",
+        "--local-bands",
+        "--packet-mode",
+        "auto",
+        "--deflate-replay",
+        "--texture-mode",
+        "pretrained"
+      ],
+      "count": 4,
+      "source_bytes": 167539,
+      "archive_bytes": 68504,
+      "archive_sha256": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+      "encoder_sha256": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+      "cuda_prior_calls": 0,
+      "cuda_prior_fallbacks": 0,
+      "encode_s": 10.825173,
+      "decode_s": 5.614539,
+      "verified": true
+    },
+    {
+      "run": 1,
+      "flags": [
+        "--level",
+        "bytes",
+        "--threads",
+        "1",
+        "--memory-mib",
+        "2048",
+        "--no-resume",
+        "--no-verify",
+        "--speed",
+        "max",
+        "--shared-bases",
+        "--local-bands",
+        "--packet-mode",
+        "auto",
+        "--deflate-replay",
+        "--texture-mode",
+        "pretrained",
+        "--gpu"
+      ],
+      "count": 4,
+      "source_bytes": 167539,
+      "archive_bytes": 68504,
+      "archive_sha256": "1e66d2b6c9a643d5b8fc6590c49916fb605502ca509af6c27ed32c5aadd4a2c2",
+      "encoder_sha256": "3998f8dd82c93e01b9e3ab6b69c7ac446fc6ed081652c2230af595fb7b488d4b",
+      "cuda_prior_calls": 4,
+      "cuda_prior_fallbacks": 0,
+      "encode_s": 10.715087,
+      "decode_s": 5.62393,
+      "verified": true
+    },
+    {
+      "run": 1,
+      "saved_bytes": 144,
+      "identical_gpu": true,
+      "saved_percent": 0.209766
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+[
+  {
+    "dataset": "icons",
+    "files": 283,
+    "source_bytes": 8589529,
+    "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 8548918,
+        "encode_s": 0.308,
+        "decode_s": 0.1909,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 8323392,
+        "encode_s": 2.3045,
+        "decode_s": 0.9605,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 8245885,
+        "encode_s": 3.1983,
+        "decode_s": 0.5351,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 8319337,
+        "encode_s": 2.0938,
+        "decode_s": 0.3201,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 8344976,
+        "encode_s": 2.764,
+        "decode_s": 2.9393,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 8488913,
+        "encode_s": 0.1522,
+        "decode_s": 0.1872,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 4369317,
+        "encode_s": 23.6076,
+        "decode_s": 20.2114,
+        "verified": true
+      },
+      {
+        "method": "max",
+        "archive_bytes": 4029569,
+        "encode_s": 249.5947,
+        "decode_s": 87.8091,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "dataset": "silk",
+    "files": 1001,
+    "source_bytes": 1046786,
+    "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 1170613,
+        "encode_s": 0.3157,
+        "decode_s": 0.3227,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 940404,
+        "encode_s": 0.7481,
+        "decode_s": 1.221,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 941843,
+        "encode_s": 1.8674,
+        "decode_s": 1.2744,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 934920,
+        "encode_s": 0.4769,
+        "decode_s": 0.4647,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 940877,
+        "encode_s": 0.4932,
+        "decode_s": 0.65,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 953111,
+        "encode_s": 0.3314,
+        "decode_s": 0.6177,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 204042,
+        "encode_s": 3.6584,
+        "decode_s": 1.3436,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "dataset": "game",
+    "files": 447,
+    "source_bytes": 159436,
+    "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 230412,
+        "encode_s": 0.1488,
+        "decode_s": 0.1741,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 129964,
+        "encode_s": 0.2717,
+        "decode_s": 0.4734,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 133594,
+        "encode_s": 0.802,
+        "decode_s": 0.7456,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 127159,
+        "encode_s": 0.2986,
+        "decode_s": 0.2648,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 131796,
+        "encode_s": 0.1903,
+        "decode_s": 0.2839,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 136175,
+        "encode_s": 0.1989,
+        "decode_s": 0.3002,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 96733,
+        "encode_s": 1.3841,
+        "decode_s": 0.5465,
+        "verified": true
+      },
+      {
+        "method": "high",
+        "archive_bytes": 95052,
+        "encode_s": 10.3174,
+        "decode_s": 14.4503,
+        "verified": true
+      },
+      {
+        "method": "max",
+        "archive_bytes": 94865,
+        "encode_s": 47.014,
+        "decode_s": 6.3379,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "dataset": "emoji512",
+    "files": 512,
+    "source_bytes": 465772,
+    "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 518099,
+        "encode_s": 0.2179,
+        "decode_s": 0.2726,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 411500,
+        "encode_s": 0.4755,
+        "decode_s": 0.7971,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 410137,
+        "encode_s": 1.1068,
+        "decode_s": 0.8619,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 407914,
+        "encode_s": 0.2798,
+        "decode_s": 0.3506,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 412817,
+        "encode_s": 0.3126,
+        "decode_s": 0.4864,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 425551,
+        "encode_s": 0.2231,
+        "decode_s": 0.5327,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 345405,
+        "encode_s": 7.0015,
+        "decode_s": 1.1717,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "dataset": "open512",
+    "files": 512,
+    "source_bytes": 906720,
+    "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 883651,
+        "encode_s": 0.2671,
+        "decode_s": 0.2959,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 728296,
+        "encode_s": 0.7052,
+        "decode_s": 0.829,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 732898,
+        "encode_s": 1.2311,
+        "decode_s": 0.8385,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 722454,
+        "encode_s": 0.4069,
+        "decode_s": 0.3841,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 723566,
+        "encode_s": 0.3847,
+        "decode_s": 0.43,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 790217,
+        "encode_s": 0.1951,
+        "decode_s": 0.2894,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 548475,
+        "encode_s": 2.5598,
+        "decode_s": 1.1755,
+        "verified": true
+      }
+    ]
+  },
+  {
+    "dataset": "noise",
+    "files": 16,
+    "source_bytes": 1051872,
+    "manifest_sha256": "57ae63123d5e840976fe15797ca4e21fc427641ef877ea2f719d6d4980c07ff6",
+    "environment": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "zlib": "1.3.1.zlib-ng",
+      "milc_sha256": "94be53ace8ff0899d05d6b63dd90d054257cd728e737cc109138efe26f6ac6f0",
+      "threads": 1,
+      "zstd": "1.5.7",
+      "seven": "7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12"
+    },
+    "results": [
+      {
+        "method": "zip",
+        "archive_bytes": 1053636,
+        "encode_s": 0.0289,
+        "decode_s": 0.0127,
+        "verified": true
+      },
+      {
+        "method": "tar-xz",
+        "archive_bytes": 1064300,
+        "encode_s": 0.2471,
+        "decode_s": 0.0831,
+        "verified": true
+      },
+      {
+        "method": "tar-zstd",
+        "archive_bytes": 1051738,
+        "encode_s": 0.3898,
+        "decode_s": 0.0324,
+        "verified": true
+      },
+      {
+        "method": "7z-lzma2",
+        "archive_bytes": 1052181,
+        "encode_s": 0.2384,
+        "decode_s": 0.0484,
+        "verified": true
+      },
+      {
+        "method": "7z-ppmd",
+        "archive_bytes": 1078778,
+        "encode_s": 0.3726,
+        "decode_s": 0.4275,
+        "verified": true
+      },
+      {
+        "method": "fast",
+        "archive_bytes": 1052219,
+        "encode_s": 0.0488,
+        "decode_s": 0.0421,
+        "verified": true
+      },
+      {
+        "method": "balanced",
+        "archive_bytes": 1049975,
+        "encode_s": 0.7973,
+        "decode_s": 0.0924,
+        "verified": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[package]
+name = "milc"
+authors = ["云泽"]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/yunzeforbetter/MILC"
+keywords = ["png", "compression", "archive", "lossless", "image"]
+categories = ["compression", "multimedia::images", "command-line-utilities"]
+description = "MILC 多图编解码（视觉无损 / 像素无损 / 文件字节无损 / 可调有损）"
+
+[target.'cfg(windows)'.dependencies]
+libloading = "0.8"
+
+[lib]
+name = "milc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "milc-gui"
+path = "src/bin/gui.rs"
+
+[[bin]]
+name = "milc-cli"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "pngdiag"
+path = "src/bin/pngdiag.rs"
+
+[features]
+native-codecs = []
+
+[dependencies]
+crc32fast = "1"
+flate2 = "1"
+sha2 = "0.10.9"
+lz4_flex = { version = "0.13", default-features = false, features = ["std", "safe-encode", "safe-decode"] }
+tempfile = "3"
+eframe = "0.31"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png", "bmp", "tga"] }
+xz2 = { version = "0.1", features = ["static"] }
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

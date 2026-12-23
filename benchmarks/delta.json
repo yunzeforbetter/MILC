@@ -1,0 +1,199 @@
+{
+  "before": {
+    "executable_sha256": "1de9b7d6ae5a8237cfbaa9f9c743b08d214b3ed443a38e0c73719187b3cf3d41",
+    "groups": [
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4346253,
+        "encode_s": 35.823,
+        "decode_s": 18.006,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B"
+        ]
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 92488,
+        "encode_s": 1.577,
+        "decode_s": 0.658,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B"
+        ]
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 4.482,
+        "decode_s": 1.71,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B"
+        ]
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 338584,
+        "encode_s": 7.428,
+        "decode_s": 1.146,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B"
+        ]
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 536638,
+        "encode_s": 3.941,
+        "decode_s": 1.499,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B"
+        ]
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 1195727,
+        "encode_s": 34.454,
+        "decode_s": 4.127,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B"
+        ]
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 2688886,
+        "encode_s": 0.043,
+        "decode_s": 0.052,
+        "verified": true,
+        "diagnostics": []
+      }
+    ]
+  },
+  "after": {
+    "executable_sha256": "47de3adc9e8b9f3f2bb9cb5f1a65a7e3f8e2653565f3bec1fd514aa7e1ba13b7",
+    "groups": [
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4346253,
+        "encode_s": 33.986,
+        "decode_s": 17.321,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享"
+        ]
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 92488,
+        "encode_s": 1.662,
+        "decode_s": 0.666,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享"
+        ]
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 4.969,
+        "decode_s": 1.428,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B"
+        ]
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 7.221,
+        "decode_s": 1.175,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B"
+        ]
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 535894,
+        "encode_s": 4.374,
+        "decode_s": 1.459,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B"
+        ]
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 34.211,
+        "decode_s": 3.831,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B"
+        ]
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 1470803,
+        "encode_s": 3.552,
+        "decode_s": 0.226,
+        "verified": true,
+        "diagnostics": [
+          "TGA 分离前 XZ 1693044 B，原候选 2688339 B",
+          "TGA 分离 64 张，候选 1470256 B"
+        ]
+      }
+    ]
+  }
+}

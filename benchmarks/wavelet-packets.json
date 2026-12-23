@@ -1,0 +1,3543 @@
+{
+  "date": "2026-12-21",
+  "settings": {
+    "platform": "Windows x64, i5-14600K",
+    "flags": "--level bytes --threads 1 --memory-mib 2048 --no-verify --no-resume --speed max --local-bands",
+    "verification": "Independent decompression, full relative-path and byte comparisons for all rows. --no-verify skips the additional built-in check only.",
+    "timing": "Wall seconds under concurrent system load. Use paired_speed for matched CPU comparisons.",
+    "baseline": "All main local archives matched previous local-bands.json hashes. Shared-bases baseline retained from that run and hashes rechecked.",
+    "builds": "Local, shared, tree and joint ablations used the single-mode build. Heldout local used previous. Auto and paired speed used shipping CLI. Controls used a temporary instrumented build with TST tags."
+  },
+  "unique_file_hashes": 656,
+  "inputs": {
+    "game": "447 张游戏纹理，392 张 16×16，324 张索引色。",
+    "tone": "同源 Twemoji 肤色变体目录按文件名取前 150 张，72×72。",
+    "dense": "本地 283 张中已有的 32 张高色数子集，均为 172×172 RGBA。",
+    "skimage": "scikit-image 既有 3 张 PNG。",
+    "graf": "OpenCV 既有 2 张 PNG。",
+    "kodak": "kodim01 / 05 / 08 / 13 / 18 / 24，RGB。",
+    "heldout": "Kodak 其余 18 张。与 6 张组互斥，整套每张 393,216 像素。",
+    "noise": "固定种子 55622026，6 张 128×128 伪随机 RGB。"
+  },
+  "build": {
+    "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+    "gui": "93e8c89c49b3ab61654a2c7d70ecbdf09a0b18bca8c1e0e0c120be012fe7f1ad",
+    "lite": "675d3d9a78978f13d05b04f0020ba284c75c012fd0ecb76d52a0fbb67354f8b4",
+    "ablation_cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+    "previous": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+    "controls": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5"
+  },
+  "tests": {
+    "native": {
+      "passed": 169,
+      "failed": 0,
+      "ignored": 2
+    },
+    "lite": {
+      "passed": 167,
+      "failed": 0,
+      "ignored": 2
+    }
+  },
+  "groups": {
+    "main": [
+      {
+        "ds": "game",
+        "rows": {
+          "local": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 82.699434,
+            "dec": 20.799664,
+            "size": 89735,
+            "archive": "aee2f0d525e86ce6e97f1706d2334211932111631b486bcc85b8108d219309f7",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 447,
+            "log": [
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 58804
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 59.87072,
+            "dec": 14.877807,
+            "size": 89733,
+            "archive": "b68fba8d25f3fd725bf7230b00629b5650612e9cde5cc32e436bb1d307b47361",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Shared 65262 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Shared 63424 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 58802
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 59.437655,
+            "dec": 15.257688,
+            "size": 89725,
+            "archive": "c8c72323af3c7279ee277c487a979dcaadb09fed38d0375456c5798771f6cb6e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Tree 65255 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Tree 63407 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 58794
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 44.300832,
+            "dec": 11.295603,
+            "size": 89726,
+            "archive": "e410275612e228c372e750ae145e1f92e66a72defbf4448ade6fcbc450931ea0",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 4,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Joint 65254 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Joint 63411 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 58795
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 88.119576,
+            "dec": 21.984145,
+            "size": 89725,
+            "archive": "c8c72323af3c7279ee277c487a979dcaadb09fed38d0375456c5798771f6cb6e",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 19,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Tree 65255 B",
+              "子带系数与小波包候选 Shared 65262 B",
+              "子带系数与小波包候选 Joint 65254 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Tree 63407 B",
+              "子带系数与小波包候选 Shared 63424 B",
+              "子带系数与小波包候选 Joint 63411 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 58794
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 2,
+          "tree": 10,
+          "joint": 9,
+          "auto": 10
+        }
+      },
+      {
+        "ds": "tone",
+        "rows": {
+          "local": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 73.004027,
+            "dec": 10.958244,
+            "size": 84708,
+            "archive": "9a625312ddd5154dd2fb774765ccc990cafcedf128ff918daaf5feb1a0a90fd3",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 150,
+            "log": [
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 42842
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 57.20525,
+            "dec": 6.018444,
+            "size": 84690,
+            "archive": "316e288879d6a224b568303627c97e4f501225efc11904c5b340b09ad2f87830",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Shared 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Shared 43070 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Shared 42824 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Shared 46323 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 42824
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 54.131617,
+            "dec": 6.233852,
+            "size": 84697,
+            "archive": "abe561ff51ef45c5c949c924fadc2b38eb3037bc9694d11c636dea74eddcbad3",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Tree 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Tree 43059 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Tree 42831 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Tree 46330 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 42831
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 44.958643,
+            "dec": 7.342026,
+            "size": 84683,
+            "archive": "5629f1a9c1e8f4b8d719f9eb688024ad03136dfa9f41df5d9767d2fa18206495",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 4,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Joint 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Joint 43059 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Joint 42817 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Joint 46321 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 42817
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 76.561719,
+            "dec": 11.57609,
+            "size": 84683,
+            "archive": "5629f1a9c1e8f4b8d719f9eb688024ad03136dfa9f41df5d9767d2fa18206495",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 19,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Tree 9 B",
+              "子带系数与小波包候选 Shared 9 B",
+              "子带系数与小波包候选 Joint 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Tree 43059 B",
+              "子带系数与小波包候选 Shared 43070 B",
+              "子带系数与小波包候选 Joint 43059 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Tree 42831 B",
+              "子带系数与小波包候选 Shared 42824 B",
+              "子带系数与小波包候选 Joint 42817 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Tree 46330 B",
+              "子带系数与小波包候选 Shared 46323 B",
+              "子带系数与小波包候选 Joint 46321 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 42817
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 18,
+          "tree": 11,
+          "joint": 25,
+          "auto": 25
+        }
+      },
+      {
+        "ds": "dense",
+        "rows": {
+          "local": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 62.675283,
+            "dec": 38.288954,
+            "size": 583061,
+            "archive": "571376d1550dee36ab8c376eca2a066b7fc08300b7694121318b242d9ad3e84e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 32,
+            "log": [
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 578933
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 38.245457,
+            "dec": 26.326304,
+            "size": 582901,
+            "archive": "f0e7a5213dfa9b10ce9677feb7fb7043b89f899cd75b8896d8fb70b81b6eee95",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578773 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 578773
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 39.628067,
+            "dec": 23.111434,
+            "size": 582946,
+            "archive": "665a5ee9daf37d566411d304e6f4a684547cd1762eab71f3c147c1f68b96e44c",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578818 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 578818
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 38.074921,
+            "dec": 27.257554,
+            "size": 582855,
+            "archive": "769b7d86eea6a56654809f790e9c4c17a0d32406515de24324935d4981fe042e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 2,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Joint 578727 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 578727
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 65.295744,
+            "dec": 42.843215,
+            "size": 582855,
+            "archive": "769b7d86eea6a56654809f790e9c4c17a0d32406515de24324935d4981fe042e",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 18,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578818 B",
+              "子带系数与小波包候选 Shared 578773 B",
+              "子带系数与小波包候选 Joint 578727 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 578727
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 160,
+          "tree": 115,
+          "joint": 206,
+          "auto": 206
+        }
+      },
+      {
+        "ds": "skimage",
+        "rows": {
+          "local": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 55.902651,
+            "dec": 37.8712,
+            "size": 720948,
+            "archive": "946be4391e07eba3ec1a7ae1664a621e962f2b236b25d7f3faef7053cff18a8f",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 3,
+            "log": [
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 715400
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 31.497026,
+            "dec": 25.499279,
+            "size": 720861,
+            "archive": "8454751e1dda03a4d1cd7f30d6f78d476a23dc1ac4e9eff285800ffbfb05b6e2",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715313 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 715313
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 33.799622,
+            "dec": 26.950796,
+            "size": 720492,
+            "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Tree 714944 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 714944
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 39.164703,
+            "dec": 29.107595,
+            "size": 720565,
+            "archive": "486fa3e89ecf1e45bcee843917e67719b4033753982f5d724cc6f7e7c8dd5f1e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 2,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Joint 715017 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 715017
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 61.642887,
+            "dec": 40.796537,
+            "size": 720492,
+            "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 18,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Tree 714944 B",
+              "子带系数与小波包候选 Shared 715313 B",
+              "子带系数与小波包候选 Joint 715017 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 714944
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 87,
+          "tree": 456,
+          "joint": 383,
+          "auto": 456
+        }
+      },
+      {
+        "ds": "graf",
+        "rows": {
+          "local": {
+            "ds": "graf",
+            "n": 2,
+            "src": 1927532,
+            "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 94.017705,
+            "dec": 63.085574,
+            "size": 1312908,
+            "archive": "5a8bea2b90a6688e9efe5253323124375d4c0f5b8c20f1b9d4862b7845a36248",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 2,
+            "log": [
+              "局部子带模型候选 1312570 B",
+              "多尺度网络 1320015 B",
+              "门控网络 1332707 B",
+              "纹理预测 1378213 B，原像素流 1413265 B"
+            ],
+            "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 1312570
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "graf",
+            "n": 2,
+            "src": 1927532,
+            "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 58.792367,
+            "dec": 39.585254,
+            "size": 1312754,
+            "archive": "c3dfb68ad9d9725132e758e6daa4857afd8443cff20b9ed25018b0f6fc45bdcb",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 2,
+            "log": [
+              "子带系数与小波包候选 Shared 1312416 B",
+              "局部子带模型候选 1312570 B",
+              "多尺度网络 1320015 B",
+              "门控网络 1332707 B",
+              "纹理预测 1378213 B，原像素流 1413265 B"
+            ],
+            "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 1312416
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "graf",
+            "n": 2,
+            "src": 1927532,
+            "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 61.440115,
+            "dec": 44.747771,
+            "size": 1312416,
+            "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 2,
+            "log": [
+              "子带系数与小波包候选 Tree 1312078 B",
+              "局部子带模型候选 1312570 B",
+              "多尺度网络 1320015 B",
+              "门控网络 1332707 B",
+              "纹理预测 1378213 B，原像素流 1413265 B"
+            ],
+            "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 1312078
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "graf",
+            "n": 2,
+            "src": 1927532,
+            "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 77.067008,
+            "dec": 55.448939,
+            "size": 1312448,
+            "archive": "28b57d10b5241bb10a322dbc526fd2f0cfc1452e7b383962972674fd10c1a93d",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 4,
+            "exact": 2,
+            "log": [
+              "子带系数与小波包候选 Joint 1312110 B",
+              "局部子带模型候选 1312570 B",
+              "多尺度网络 1320015 B",
+              "门控网络 1332707 B",
+              "纹理预测 1378213 B，原像素流 1413265 B"
+            ],
+            "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 1312110
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "graf",
+            "n": 2,
+            "src": 1927532,
+            "manifest": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 98.81951,
+            "dec": 65.820705,
+            "size": 1312416,
+            "archive": "123eac764bbfc6ebbed95dd57d3b7a1b68ce93e7f9d820cbd4677934c1694bb4",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 18,
+            "exact": 2,
+            "log": [
+              "子带系数与小波包候选 Tree 1312078 B",
+              "子带系数与小波包候选 Shared 1312416 B",
+              "子带系数与小波包候选 Joint 1312110 B",
+              "局部子带模型候选 1312570 B",
+              "多尺度网络 1320015 B",
+              "门控网络 1332707 B",
+              "纹理预测 1378213 B，原像素流 1413265 B"
+            ],
+            "restored": "f77fc11ada988a1e58e47ccba127ffde0edde3d9fb043e4c6742cfe759e9f9ac",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 1312078
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 154,
+          "tree": 492,
+          "joint": 460,
+          "auto": 492
+        }
+      },
+      {
+        "ds": "kodak",
+        "rows": {
+          "local": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 175.18943,
+            "dec": 134.455559,
+            "size": 2283802,
+            "archive": "b83de23b8f8a7d16306b09ee804d5a11a04b282ca7cbb59c2a3d49eba7f44485",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 6,
+            "log": [
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 2245027
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 144.295535,
+            "dec": 148.950142,
+            "size": 2282857,
+            "archive": "7c95fbb148c5fab6ed5d9783d648933902053547c1cc17a9812b7a802f129e4d",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Shared 2244082 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 2244082
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 145.54165,
+            "dec": 158.748233,
+            "size": 2282412,
+            "archive": "effbf0dba9c4315060590c24b370b4b4c22faa4058b8ef3c3fa1dea6c3cf2d62",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Tree 2243637 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 2243637
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 149.036704,
+            "dec": 95.874864,
+            "size": 2282264,
+            "archive": "f519e6b3c03cc9546e48969c7713622985cc1b27847ac800f8274019d0a388a3",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 2,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Joint 2243489 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 2243489
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 186.659647,
+            "dec": 143.275693,
+            "size": 2282264,
+            "archive": "f519e6b3c03cc9546e48969c7713622985cc1b27847ac800f8274019d0a388a3",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 19,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Tree 2243637 B",
+              "子带系数与小波包候选 Shared 2244082 B",
+              "子带系数与小波包候选 Joint 2243489 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 2243489
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 945,
+          "tree": 1390,
+          "joint": 1538,
+          "auto": 1538
+        }
+      },
+      {
+        "ds": "heldout",
+        "rows": {
+          "local": {
+            "ds": "heldout",
+            "n": 18,
+            "src": 10773668,
+            "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "tag": "packetRef",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 280.444117,
+            "dec": 253.184775,
+            "size": 5560678,
+            "archive": "eb62ea626acf3ccfeed892da219430469bdfd4e5a047a888cc55164fc5b5fd19",
+            "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "cpu": 6,
+            "exact": 18,
+            "log": [
+              "局部子带模型候选 5020106 B",
+              "多尺度网络 5042629 B",
+              "门控网络 5096619 B",
+              "纹理预测 5258382 B，原像素流 5560822 B"
+            ],
+            "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 5020106
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "heldout",
+            "n": 18,
+            "src": 10773668,
+            "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 574.914121,
+            "dec": 367.158085,
+            "size": 5557228,
+            "archive": "7585b4dce906ab6aaff7248ee40e4992d0c30b52e90000c7f825db5ceb892a67",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 14,
+            "exact": 18,
+            "log": [
+              "子带系数与小波包候选 Shared 5016656 B",
+              "局部子带模型候选 5020106 B",
+              "多尺度网络 5042629 B",
+              "门控网络 5096619 B",
+              "纹理预测 5258382 B，原像素流 5560822 B"
+            ],
+            "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 5016656
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "heldout",
+            "n": 18,
+            "src": 10773668,
+            "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 599.590093,
+            "dec": 375.514079,
+            "size": 5556349,
+            "archive": "6edeb16f80b064790df10e6a5f1fc5130cc6cebe975f13b321b79e06c4414f95",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 12,
+            "exact": 18,
+            "log": [
+              "子带系数与小波包候选 Tree 5015777 B",
+              "局部子带模型候选 5020106 B",
+              "多尺度网络 5042629 B",
+              "门控网络 5096619 B",
+              "纹理预测 5258382 B，原像素流 5560822 B"
+            ],
+            "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 5015777
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "joint": {
+            "ds": "heldout",
+            "n": 18,
+            "src": 10773668,
+            "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "tag": "packetJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode joint",
+            "enc": 466.76682,
+            "dec": 624.347884,
+            "size": 5555238,
+            "archive": "5e653764069fc96f19aa7ba7e56c19ab66b6aa4da2039de62dc5e5bdd3490e0e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 0,
+            "exact": 18,
+            "log": [
+              "子带系数与小波包候选 Joint 5014666 B",
+              "局部子带模型候选 5020106 B",
+              "多尺度网络 5042629 B",
+              "门控网络 5096619 B",
+              "纹理预测 5258382 B，原像素流 5560822 B"
+            ],
+            "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "decode_affinity_note": "Start CPU 0, then CPU 2 to avoid contention. Not used as paired timing.",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 5014666
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "heldout",
+            "n": 18,
+            "src": 10773668,
+            "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 515.115404,
+            "dec": 239.40828,
+            "size": 5555238,
+            "archive": "5e653764069fc96f19aa7ba7e56c19ab66b6aa4da2039de62dc5e5bdd3490e0e",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 4,
+            "exact": 18,
+            "log": [
+              "子带系数与小波包候选 Tree 5015777 B",
+              "子带系数与小波包候选 Shared 5016656 B",
+              "子带系数与小波包候选 Joint 5014666 B",
+              "局部子带模型候选 5020106 B",
+              "多尺度网络 5042629 B",
+              "门控网络 5096619 B",
+              "纹理预测 5258382 B，原像素流 5560822 B"
+            ],
+            "restored": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 5014666
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 3450,
+          "tree": 4329,
+          "joint": 5440,
+          "auto": 5440
+        }
+      }
+    ],
+    "shared_bases": [
+      {
+        "ds": "game",
+        "rows": {
+          "local": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "bandsJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --shared-bases",
+            "enc": 50.45674,
+            "dec": 1.300501,
+            "size": 84672,
+            "archive": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+            "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "cpu": 2,
+            "exact": 447,
+            "log": [
+              "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4246414308",
+                "bytes": 54718
+              }
+            ],
+            "local_subband_shards": 0,
+            "internal_verify": false,
+            "external_check": "all paths and file bytes"
+          },
+          "auto": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetBasePlus",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+            "enc": 66.78828,
+            "dec": 2.135291,
+            "size": 84672,
+            "archive": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 6,
+            "exact": 447,
+            "log": [
+              "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4246414308",
+                "bytes": 54718
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "auto": 0
+        }
+      },
+      {
+        "ds": "tone",
+        "rows": {
+          "local": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "bandsJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --shared-bases",
+            "enc": 70.855929,
+            "dec": 1.11659,
+            "size": 62360,
+            "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+            "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "cpu": 2,
+            "exact": 150,
+            "log": [
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B",
+              "共享基础图 72，引用 95，指令 728 B，候选 53506 B，原像素流 51532 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4246414308",
+                "bytes": 27781
+              }
+            ],
+            "local_subband_shards": 0,
+            "internal_verify": false,
+            "external_check": "all paths and file bytes"
+          },
+          "auto": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetBasePlus",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+            "enc": 71.367994,
+            "dec": 1.383327,
+            "size": 62360,
+            "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 6,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Tree 46330 B",
+              "子带系数与小波包候选 Shared 46323 B",
+              "子带系数与小波包候选 Joint 46321 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B",
+              "共享基础图 72，引用 95，指令 728 B，候选 53506 B，原像素流 51532 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4246414308",
+                "bytes": 27781
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "auto": 0
+        }
+      },
+      {
+        "ds": "dense",
+        "rows": {
+          "local": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "bandsJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --shared-bases",
+            "enc": 82.124532,
+            "dec": 23.113862,
+            "size": 582492,
+            "archive": "9dd900f79fc501d98c2f3152fec4290d362de1588494105e6d3bd027da1e2ce0",
+            "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "cpu": 2,
+            "exact": 32,
+            "log": [
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B",
+              "共享基础图 3，引用 3，指令 58 B，候选 690383 B，原像素流 672743 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 578933
+              }
+            ],
+            "local_subband_shards": 1,
+            "internal_verify": false,
+            "external_check": "all paths and file bytes"
+          },
+          "auto": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetBasePlus",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+            "enc": 96.791575,
+            "dec": 35.925314,
+            "size": 582286,
+            "archive": "910f8590054b34bed57d260db072b4de2761954a16660dd7c5fba15f590c13ee",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 6,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578818 B",
+              "子带系数与小波包候选 Shared 578773 B",
+              "子带系数与小波包候选 Joint 578727 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B",
+              "共享基础图 3，引用 3，指令 58 B，候选 690383 B，原像素流 672743 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 578727
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "auto": 206
+        }
+      },
+      {
+        "ds": "kodak",
+        "rows": {
+          "local": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "bandsJoint",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --shared-bases",
+            "enc": 173.184649,
+            "dec": 70.747135,
+            "size": 2266299,
+            "archive": "821f950c3c2730f1beb4d97acea58bc7e3f1ebbb6183d8e6b472c5df9fdc0c64",
+            "cli": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "decoder": "77571baaed22e0d096d7b6601a2971f53146711fed2d373dfaccdac77c510895",
+            "cpu": 2,
+            "exact": 6,
+            "log": [
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 2245027
+              }
+            ],
+            "local_subband_shards": 1,
+            "internal_verify": false,
+            "external_check": "all paths and file bytes"
+          },
+          "auto": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetBasePlus",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto --shared-bases",
+            "enc": 240.545424,
+            "dec": 88.125059,
+            "size": 2264761,
+            "archive": "95b3a28cc92d11280c9414054cd1a8bdd5ceba8fe18cf2ca61b2900a66eddc08",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 6,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Tree 2243637 B",
+              "子带系数与小波包候选 Shared 2244082 B",
+              "子带系数与小波包候选 Joint 2243489 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4314fe",
+                "bytes": 2243489
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "auto": 1538
+        }
+      }
+    ],
+    "noise": [
+      {
+        "ds": "noise",
+        "rows": {
+          "local": {
+            "ds": "noise",
+            "n": 6,
+            "src": 296118,
+            "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 6.863911,
+            "dec": 2.223751,
+            "size": 295913,
+            "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 6,
+            "log": [
+              "局部子带模型候选 296105 B",
+              "多尺度网络 296762 B",
+              "门控网络 296668 B",
+              "纹理预测 297531 B，原像素流 295579 B"
+            ],
+            "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+            "streams": [
+              {
+                "header": "4d4c4309fe",
+                "bytes": 295579
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "auto": {
+            "ds": "noise",
+            "n": 6,
+            "src": 296118,
+            "manifest": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+            "tag": "packetAuto",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode auto",
+            "enc": 7.88088,
+            "dec": 2.348587,
+            "size": 295913,
+            "archive": "32a7c1e29c9f3547295d52f1c7849dc696cc51d11f349889eb1f748a5206c532",
+            "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+            "cpu": 18,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Tree 296026 B",
+              "子带系数与小波包候选 Shared 296069 B",
+              "子带系数与小波包候选 Joint 296018 B",
+              "局部子带模型候选 296105 B",
+              "多尺度网络 296762 B",
+              "门控网络 296668 B",
+              "纹理预测 297531 B，原像素流 295579 B"
+            ],
+            "restored": "79ac2ef5e931a185a7a8df48aa1e2997cc9b6342d005eeba22316b1bfde99c96",
+            "streams": [
+              {
+                "header": "4d4c4309fe",
+                "bytes": 295579
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "auto": 0
+        }
+      }
+    ],
+    "controls": [
+      {
+        "ds": "dense",
+        "rows": {
+          "local": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 62.675283,
+            "dec": 38.288954,
+            "size": 583061,
+            "archive": "571376d1550dee36ab8c376eca2a066b7fc08300b7694121318b242d9ad3e84e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 32,
+            "log": [
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 578933
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 39.628067,
+            "dec": 23.111434,
+            "size": 582946,
+            "archive": "665a5ee9daf37d566411d304e6f4a684547cd1762eab71f3c147c1f68b96e44c",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578818 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 578818
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 38.245457,
+            "dec": 26.326304,
+            "size": 582901,
+            "archive": "f0e7a5213dfa9b10ce9677feb7fb7043b89f899cd75b8896d8fb70b81b6eee95",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578773 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 578773
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "FixedFirst": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetFixedFirst",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 146.534761,
+            "dec": 83.505963,
+            "size": 583061,
+            "archive": "571376d1550dee36ab8c376eca2a066b7fc08300b7694121318b242d9ad3e84e",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 0,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578940 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 578933
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "FixedFull": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetFixedFull",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 58.022019,
+            "dec": 41.577621,
+            "size": 583003,
+            "archive": "8e207daef8129c8d722a23e710418372457702a933eaab74ce2dbb6f2049f7e7",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 2,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Tree 578875 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "54535413fe",
+                "bytes": 578875
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 87.077824,
+            "dec": 34.240415,
+            "size": 582933,
+            "archive": "c84136021e62ba1b635a8eeee29c32ffc611f04e08ac17844d093defbae7a78d",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578805 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 578805
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 97.388542,
+            "dec": 35.610905,
+            "size": 582911,
+            "archive": "367271f055fff316c5f6eb24a70b4e8ca31f339b1769ecfd92a64b404dda879d",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 8,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578783 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 578783
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "tree": 115,
+          "shared": 160,
+          "FixedFirst": 0,
+          "FixedFull": 58,
+          "NoCoefficients": 128,
+          "HistOnly": 150
+        }
+      },
+      {
+        "ds": "skimage",
+        "rows": {
+          "local": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 55.902651,
+            "dec": 37.8712,
+            "size": 720948,
+            "archive": "946be4391e07eba3ec1a7ae1664a621e962f2b236b25d7f3faef7053cff18a8f",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 3,
+            "log": [
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 715400
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "tree": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetTree",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 33.799622,
+            "dec": 26.950796,
+            "size": 720492,
+            "archive": "87a0add5911ba752f61cc5828bf59280702bc4ff88e4be199369630c6685aceb",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 8,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Tree 714944 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4313fe",
+                "bytes": 714944
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 31.497026,
+            "dec": 25.499279,
+            "size": 720861,
+            "archive": "8454751e1dda03a4d1cd7f30d6f78d476a23dc1ac4e9eff285800ffbfb05b6e2",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715313 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 715313
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "FixedFirst": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetFixedFirst",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 157.382677,
+            "dec": 25.023268,
+            "size": 720634,
+            "archive": "36b461be090365719deb3a1473af3cb16793f0c7674fa193d34d6d3b1a583c19",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 0,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Tree 715086 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "encode_affinity_note": "Start CPU 0, then CPU 14 to avoid contention. Not used as paired timing.",
+            "streams": [
+              {
+                "header": "54535413fe",
+                "bytes": 715086
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "FixedFull": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetFixedFull",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode tree",
+            "enc": 58.851052,
+            "dec": 32.822863,
+            "size": 720484,
+            "archive": "d9672c398247d153a54eb45a6b619cbd3bd1526e0fb65af38990e06ce98186a3",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 2,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Tree 714936 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "54535413fe",
+                "bytes": 714936
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 47.913347,
+            "dec": 28.381651,
+            "size": 720808,
+            "archive": "7938ba7c807980eeb18d06b1608fbb84821da93a9e2602d8df70809f7f0bc325",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715260 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 715260
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 47.72112,
+            "dec": 25.89814,
+            "size": 720804,
+            "archive": "8e20abc3faefaa3a813fd5be52e0a6e809fc9907f4403103ad7547c130d09752",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 8,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715256 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 715256
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "tree": 456,
+          "shared": 87,
+          "FixedFirst": 314,
+          "FixedFull": 464,
+          "NoCoefficients": 140,
+          "HistOnly": 144
+        }
+      }
+    ],
+    "cross_controls": [
+      {
+        "ds": "game",
+        "rows": {
+          "local": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 82.699434,
+            "dec": 20.799664,
+            "size": 89735,
+            "archive": "aee2f0d525e86ce6e97f1706d2334211932111631b486bcc85b8108d219309f7",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 447,
+            "log": [
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 58804
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 59.87072,
+            "dec": 14.877807,
+            "size": 89733,
+            "archive": "b68fba8d25f3fd725bf7230b00629b5650612e9cde5cc32e436bb1d307b47361",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Shared 65262 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Shared 63424 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 58802
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 40.345416,
+            "dec": 12.928332,
+            "size": 89731,
+            "archive": "d52354428e5da9e0df596a511749b95242b7832aa1e6d200ba019a186675e765",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Shared 65263 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Shared 63421 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 58800
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "game",
+            "n": 447,
+            "src": 159436,
+            "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 81.401242,
+            "dec": 20.334422,
+            "size": 89733,
+            "archive": "2c60ffa6d2130c577716519fa2a3673ce4abcb5175492f3a0e43cebfa9022efa",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 18,
+            "exact": 447,
+            "log": [
+              "子带系数与小波包候选 Shared 65262 B",
+              "局部子带模型候选 65267 B",
+              "多尺度网络 65362 B",
+              "门控网络 65393 B",
+              "纹理预测 65627 B，原像素流 66149 B",
+              "子带系数与小波包候选 Shared 63422 B",
+              "局部子带模型候选 63423 B",
+              "多尺度网络 63557 B",
+              "门控网络 63576 B",
+              "纹理预测 63818 B，原像素流 64127 B"
+            ],
+            "restored": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 58802
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 2,
+          "NoCoefficients": 4,
+          "HistOnly": 2
+        }
+      },
+      {
+        "ds": "tone",
+        "rows": {
+          "local": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 73.004027,
+            "dec": 10.958244,
+            "size": 84708,
+            "archive": "9a625312ddd5154dd2fb774765ccc990cafcedf128ff918daaf5feb1a0a90fd3",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 150,
+            "log": [
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 42842
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 57.20525,
+            "dec": 6.018444,
+            "size": 84690,
+            "archive": "316e288879d6a224b568303627c97e4f501225efc11904c5b340b09ad2f87830",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Shared 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Shared 43070 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Shared 42824 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Shared 46323 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 42824
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 40.796293,
+            "dec": 5.602044,
+            "size": 84697,
+            "archive": "1fc26656f49af69370305ee9c26bf941030117c2da1074fae21ffb0d86362800",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Shared 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Shared 43068 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Shared 42831 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Shared 46320 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 42831
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "tone",
+            "n": 150,
+            "src": 137392,
+            "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 71.414406,
+            "dec": 10.191268,
+            "size": 84697,
+            "archive": "287caf5544a54e8e3cce95d1cf94dc8303e64da1fcc68b7a8aef9893bc5800c7",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 18,
+            "exact": 150,
+            "log": [
+              "子带系数与小波包候选 Shared 9 B",
+              "局部子带模型候选 9 B",
+              "多尺度网络 9 B",
+              "门控网络 9 B",
+              "纹理预测 9 B，原像素流 9 B",
+              "子带系数与小波包候选 Shared 43068 B",
+              "局部子带模型候选 43073 B",
+              "多尺度网络 43125 B",
+              "门控网络 43113 B",
+              "纹理预测 43218 B，原像素流 43672 B",
+              "子带系数与小波包候选 Shared 42831 B",
+              "局部子带模型候选 42842 B",
+              "多尺度网络 42914 B",
+              "门控网络 42881 B",
+              "纹理预测 42932 B，原像素流 43839 B",
+              "子带系数与小波包候选 Shared 46320 B",
+              "局部子带模型候选 46335 B",
+              "多尺度网络 46423 B",
+              "门控网络 46373 B",
+              "纹理预测 46397 B，原像素流 47468 B"
+            ],
+            "restored": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 42831
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 18,
+          "NoCoefficients": 11,
+          "HistOnly": 11
+        }
+      },
+      {
+        "ds": "dense",
+        "rows": {
+          "local": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 62.675283,
+            "dec": 38.288954,
+            "size": 583061,
+            "archive": "571376d1550dee36ab8c376eca2a066b7fc08300b7694121318b242d9ad3e84e",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 32,
+            "log": [
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 578933
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 38.245457,
+            "dec": 26.326304,
+            "size": 582901,
+            "archive": "f0e7a5213dfa9b10ce9677feb7fb7043b89f899cd75b8896d8fb70b81b6eee95",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578773 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 578773
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 87.077824,
+            "dec": 34.240415,
+            "size": 582933,
+            "archive": "c84136021e62ba1b635a8eeee29c32ffc611f04e08ac17844d093defbae7a78d",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578805 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 578805
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "dense",
+            "n": 32,
+            "src": 1300489,
+            "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 97.388542,
+            "dec": 35.610905,
+            "size": 582911,
+            "archive": "367271f055fff316c5f6eb24a70b4e8ca31f339b1769ecfd92a64b404dda879d",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 8,
+            "exact": 32,
+            "log": [
+              "子带系数与小波包候选 Shared 578783 B",
+              "局部子带模型候选 578933 B",
+              "多尺度网络 581140 B",
+              "门控网络 583452 B",
+              "纹理预测 598534 B，原像素流 630479 B"
+            ],
+            "restored": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 578783
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 160,
+          "NoCoefficients": 128,
+          "HistOnly": 150
+        }
+      },
+      {
+        "ds": "skimage",
+        "rows": {
+          "local": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 55.902651,
+            "dec": 37.8712,
+            "size": 720948,
+            "archive": "946be4391e07eba3ec1a7ae1664a621e962f2b236b25d7f3faef7053cff18a8f",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 3,
+            "log": [
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 715400
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 31.497026,
+            "dec": 25.499279,
+            "size": 720861,
+            "archive": "8454751e1dda03a4d1cd7f30d6f78d476a23dc1ac4e9eff285800ffbfb05b6e2",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715313 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 715313
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 47.913347,
+            "dec": 28.381651,
+            "size": 720808,
+            "archive": "7938ba7c807980eeb18d06b1608fbb84821da93a9e2602d8df70809f7f0bc325",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715260 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 715260
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "skimage",
+            "n": 3,
+            "src": 1498773,
+            "manifest": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 47.72112,
+            "dec": 25.89814,
+            "size": 720804,
+            "archive": "8e20abc3faefaa3a813fd5be52e0a6e809fc9907f4403103ad7547c130d09752",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 8,
+            "exact": 3,
+            "log": [
+              "子带系数与小波包候选 Shared 715256 B",
+              "局部子带模型候选 715400 B",
+              "多尺度网络 717219 B",
+              "门控网络 720295 B",
+              "纹理预测 737737 B，原像素流 759894 B"
+            ],
+            "restored": "5b9d9892c32824fe80817a2af04779d90af6230950dbd3635a0d87c9294c83cc",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 715256
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 87,
+          "NoCoefficients": 140,
+          "HistOnly": 144
+        }
+      },
+      {
+        "ds": "kodak",
+        "rows": {
+          "local": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetLocal",
+            "kind": "bytes",
+            "options": "--speed max --local-bands",
+            "enc": 175.18943,
+            "dec": 134.455559,
+            "size": 2283802,
+            "archive": "b83de23b8f8a7d16306b09ee804d5a11a04b282ca7cbb59c2a3d49eba7f44485",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 16,
+            "exact": 6,
+            "log": [
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4311fe",
+                "bytes": 2245027
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "shared": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetShared",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 144.295535,
+            "dec": 148.950142,
+            "size": 2282857,
+            "archive": "7c95fbb148c5fab6ed5d9783d648933902053547c1cc17a9812b7a802f129e4d",
+            "cli": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "decoder": "45a20ee0ca552bb2f878c199a80e11f938b653f02678bf68134bed742f086157",
+            "cpu": 10,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Shared 2244082 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "4d4c4312fe",
+                "bytes": 2244082
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "NoCoefficients": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetNoCoefficients",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 112.471926,
+            "dec": 83.073275,
+            "size": 2282792,
+            "archive": "f1f454c1fa32036397fa9377e1df7ca92a7c9ca6b9d5a3740272c00042b384bc",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 10,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Shared 2244017 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 2244017
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          },
+          "HistOnly": {
+            "ds": "kodak",
+            "n": 6,
+            "src": 4620637,
+            "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "tag": "packetHistOnly",
+            "kind": "bytes",
+            "options": "--speed max --local-bands --packet-mode shared",
+            "enc": 166.552352,
+            "dec": 126.826018,
+            "size": 2282634,
+            "archive": "1f074dfdfb253ffe543617a1a2df665d37ed0151dea34eefc70e4abcfdd4b68e",
+            "cli": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "decoder": "5bfda122350c894a6a6a7e891b21c3eaee288369923ce2211c4bae0b277676f5",
+            "cpu": 18,
+            "exact": 6,
+            "log": [
+              "子带系数与小波包候选 Shared 2243859 B",
+              "局部子带模型候选 2245027 B",
+              "多尺度网络 2254961 B",
+              "门控网络 2278430 B",
+              "纹理预测 2351587 B，原像素流 2488847 B"
+            ],
+            "restored": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0",
+            "streams": [
+              {
+                "header": "54535412fe",
+                "bytes": 2243859
+              }
+            ],
+            "internal_verify": false,
+            "external_check": "independent extraction, relative paths and full original file bytes"
+          }
+        },
+        "delta_bytes": {
+          "local": 0,
+          "shared": 945,
+          "NoCoefficients": 1010,
+          "HistOnly": 1168
+        }
+      }
+    ]
+  },
+  "summary": {
+    "main": {
+      "n": 658,
+      "src": 20417927,
+      "local": 10635840,
+      "shared": 10631024,
+      "tree": 10629037,
+      "joint": 10627779,
+      "auto": 10627673
+    },
+    "shared_bases": {
+      "n": 635,
+      "src": 6217954,
+      "local": 2995823,
+      "auto": 2994079
+    },
+    "noise": {
+      "n": 6,
+      "src": 296118,
+      "local": 295913,
+      "auto": 295913
+    },
+    "controls": {
+      "n": 35,
+      "src": 2799262,
+      "local": 1304009,
+      "tree": 1303438,
+      "shared": 1303762,
+      "FixedFirst": 1303695,
+      "FixedFull": 1303487,
+      "NoCoefficients": 1303741,
+      "HistOnly": 1303715
+    },
+    "cross_controls": {
+      "n": 638,
+      "src": 7716727,
+      "local": 3762254,
+      "shared": 3761042,
+      "NoCoefficients": 3760961,
+      "HistOnly": 3760779
+    }
+  },
+  "paired_speed": {
+    "dense": {
+      "medians": {
+        "local": {
+          "enc": 2.58837,
+          "dec": 2.41352,
+          "size": 68866
+        },
+        "auto": {
+          "enc": 2.907698,
+          "dec": 2.667925,
+          "size": 68831
+        }
+      },
+      "runs": [
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 2.520696,
+          "dec": 2.315075,
+          "size": 68866,
+          "archive": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 2.837242,
+          "dec": 2.67811,
+          "size": 68831,
+          "archive": "190ee23519d485e427566798a7e140ca4a37159b0a5f7c9cda232f5d81b68443",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "子带系数与小波包候选 Tree 67317 B",
+            "子带系数与小波包候选 Shared 67336 B",
+            "子带系数与小波包候选 Joint 67310 B",
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 2.925739,
+          "dec": 2.667925,
+          "size": 68831,
+          "archive": "190ee23519d485e427566798a7e140ca4a37159b0a5f7c9cda232f5d81b68443",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "子带系数与小波包候选 Tree 67317 B",
+            "子带系数与小波包候选 Shared 67336 B",
+            "子带系数与小波包候选 Joint 67310 B",
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 2.58837,
+          "dec": 2.404684,
+          "size": 68866,
+          "archive": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 2.553365,
+          "dec": 2.437511,
+          "size": 68866,
+          "archive": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 2.907698,
+          "dec": 2.646215,
+          "size": 68831,
+          "archive": "190ee23519d485e427566798a7e140ca4a37159b0a5f7c9cda232f5d81b68443",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "子带系数与小波包候选 Tree 67317 B",
+            "子带系数与小波包候选 Shared 67336 B",
+            "子带系数与小波包候选 Joint 67310 B",
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 2.900279,
+          "dec": 2.656923,
+          "size": 68831,
+          "archive": "190ee23519d485e427566798a7e140ca4a37159b0a5f7c9cda232f5d81b68443",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "子带系数与小波包候选 Tree 67317 B",
+            "子带系数与小波包候选 Shared 67336 B",
+            "子带系数与小波包候选 Joint 67310 B",
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 2.601843,
+          "dec": 2.428535,
+          "size": 68866,
+          "archive": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 2.687339,
+          "dec": 2.41352,
+          "size": 68866,
+          "archive": "ed8a2c46f9436efa88b4b6a1679b97f0099132c1732a8e05afed0ae64b6ac755",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        },
+        {
+          "ds": "dense",
+          "n": 4,
+          "src": 167539,
+          "manifest": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 3.061408,
+          "dec": 2.783879,
+          "size": 68831,
+          "archive": "190ee23519d485e427566798a7e140ca4a37159b0a5f7c9cda232f5d81b68443",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 4,
+          "log": [
+            "子带系数与小波包候选 Tree 67317 B",
+            "子带系数与小波包候选 Shared 67336 B",
+            "子带系数与小波包候选 Joint 67310 B",
+            "局部子带模型候选 67345 B",
+            "多尺度网络 67606 B",
+            "门控网络 68005 B",
+            "纹理预测 70119 B，原像素流 73681 B"
+          ],
+          "restored": "ca49d0bbd43ea26133aa94fa510c8f3b32bafad66e3fb0c9d280f75341efeb20"
+        }
+      ]
+    },
+    "skimage": {
+      "medians": {
+        "local": {
+          "enc": 21.355036,
+          "dec": 14.243425,
+          "size": 418065
+        },
+        "auto": {
+          "enc": 23.328167,
+          "dec": 14.811707,
+          "size": 417817
+        }
+      },
+      "runs": [
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 23.820558,
+          "dec": 14.371379,
+          "size": 418065,
+          "archive": "fa4585e13aa98e7dbee8b507393bd9b5b16c38c02be68f152f4b9fdfe5a0085a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        },
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 24.514974,
+          "dec": 15.420224,
+          "size": 417817,
+          "archive": "87f01ee0cd4ae96dca7240b11d705bb7c860328c52d12a4cc60adc26b571af5a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "子带系数与小波包候选 Tree 412335 B",
+            "子带系数与小波包候选 Shared 412540 B",
+            "子带系数与小波包候选 Joint 412322 B",
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        },
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 23.328167,
+          "dec": 14.811707,
+          "size": 417817,
+          "archive": "87f01ee0cd4ae96dca7240b11d705bb7c860328c52d12a4cc60adc26b571af5a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "子带系数与小波包候选 Tree 412335 B",
+            "子带系数与小波包候选 Shared 412540 B",
+            "子带系数与小波包候选 Joint 412322 B",
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        },
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 21.355036,
+          "dec": 14.243425,
+          "size": 418065,
+          "archive": "fa4585e13aa98e7dbee8b507393bd9b5b16c38c02be68f152f4b9fdfe5a0085a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        },
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands",
+          "enc": 19.663068,
+          "dec": 12.818521,
+          "size": 418065,
+          "archive": "fa4585e13aa98e7dbee8b507393bd9b5b16c38c02be68f152f4b9fdfe5a0085a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        },
+        {
+          "ds": "skimage",
+          "n": 2,
+          "src": 1032067,
+          "manifest": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b",
+          "tag": "packetTime",
+          "kind": "bytes",
+          "options": "--speed max --local-bands --packet-mode auto",
+          "enc": 21.138406,
+          "dec": 14.07635,
+          "size": 417817,
+          "archive": "87f01ee0cd4ae96dca7240b11d705bb7c860328c52d12a4cc60adc26b571af5a",
+          "cli": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "decoder": "607c4eb71865ef4e0df0348aadf7eefd846513da7b2508f86000ea9408eb0b42",
+          "cpu": 8,
+          "exact": 2,
+          "log": [
+            "子带系数与小波包候选 Tree 412335 B",
+            "子带系数与小波包候选 Shared 412540 B",
+            "子带系数与小波包候选 Joint 412322 B",
+            "局部子带模型候选 412570 B",
+            "多尺度网络 413913 B",
+            "门控网络 415721 B",
+            "纹理预测 423559 B，原像素流 436971 B"
+          ],
+          "restored": "2172d15246912e4b3fd565600087031a032465901bacd987681974b78e4fe94b"
+        }
+      ]
+    }
+  }
+}

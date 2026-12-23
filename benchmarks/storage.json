@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-18",
+  "settings": {
+    "level": "bytes",
+    "speed": "balanced",
+    "threads": 1,
+    "memory_mib": 2048,
+    "gpu": false,
+    "verification": "external path, length, SHA-256"
+  },
+  "units": {
+    "size": "bytes",
+    "source": "bytes",
+    "sections": "bytes",
+    "encode": "seconds",
+    "decode": "seconds"
+  },
+  "observations": [
+    {
+      "baseline": {
+        "dataset": "icons",
+        "source": 8589529,
+        "count": 283,
+        "input_sha": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "size": 4369317,
+        "encode": 19.5103,
+        "decode": 16.4333,
+        "sections": {
+          "TABL": 3060,
+          "PIXL": 4348636,
+          "STRU": 15894,
+          "TOKN": 1484
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "icons",
+        "source": 8589529,
+        "count": 283,
+        "input_sha": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "size": 4368359,
+        "encode": 21.3767,
+        "decode": 18.8556,
+        "sections": {
+          "TABL": 3060,
+          "PIXL": 4348636,
+          "STRU": 14936,
+          "TOKN": 1484
+        },
+        "verified": true
+      }
+    },
+    {
+      "baseline": {
+        "dataset": "game",
+        "source": 159436,
+        "count": 447,
+        "input_sha": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "size": 96733,
+        "encode": 1.3843,
+        "decode": 0.5286,
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 61513,
+          "STRU": 28558,
+          "TOKN": 1595,
+          "RAWF": 724
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "game",
+        "source": 159436,
+        "count": 447,
+        "input_sha": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "size": 92850,
+        "encode": 1.3656,
+        "decode": 0.6138,
+        "sections": {
+          "TABL": 4088,
+          "PIXL": 61513,
+          "STRU": 24675,
+          "TOKN": 1595,
+          "RAWF": 724
+        },
+        "verified": true
+      }
+    },
+    {
+      "baseline": {
+        "dataset": "silk",
+        "source": 1046786,
+        "count": 1001,
+        "input_sha": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "size": 204042,
+        "encode": 3.2232,
+        "decode": 1.2468,
+        "sections": {
+          "TABL": 7140,
+          "PIXL": 160428,
+          "STRU": 20606,
+          "TOKN": 33,
+          "RAWF": 15580
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "silk",
+        "source": 1046786,
+        "count": 1001,
+        "input_sha": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "size": 200365,
+        "encode": 3.4895,
+        "decode": 1.3607,
+        "sections": {
+          "TABL": 7140,
+          "PIXL": 160428,
+          "STRU": 16929,
+          "TOKN": 33,
+          "RAWF": 15580
+        },
+        "verified": true
+      }
+    },
+    {
+      "baseline": {
+        "dataset": "emoji512",
+        "source": 465772,
+        "count": 512,
+        "input_sha": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "size": 345405,
+        "encode": 5.7444,
+        "decode": 0.956,
+        "sections": {
+          "TABL": 2952,
+          "PIXL": 188805,
+          "STRU": 93594,
+          "TOKN": 59811
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "emoji512",
+        "source": 465772,
+        "count": 512,
+        "input_sha": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "size": 338584,
+        "encode": 6.3891,
+        "decode": 1.118,
+        "sections": {
+          "TABL": 2952,
+          "PIXL": 188805,
+          "STRU": 86773,
+          "TOKN": 59811
+        },
+        "verified": true
+      }
+    },
+    {
+      "baseline": {
+        "dataset": "open512",
+        "source": 906720,
+        "count": 512,
+        "input_sha": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "size": 548475,
+        "encode": 2.1696,
+        "decode": 1.0608,
+        "sections": {
+          "TABL": 3184,
+          "PIXL": 319988,
+          "STRU": 225046,
+          "TOKN": 14
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "open512",
+        "source": 906720,
+        "count": 512,
+        "input_sha": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "size": 536638,
+        "encode": 2.8568,
+        "decode": 1.3705,
+        "sections": {
+          "TABL": 3184,
+          "PIXL": 319988,
+          "STRU": 213209,
+          "TOKN": 14
+        },
+        "verified": true
+      }
+    },
+    {
+      "baseline": {
+        "dataset": "noise",
+        "source": 1051872,
+        "count": 16,
+        "input_sha": "57ae63123d5e840976fe15797ca4e21fc427641ef877ea2f719d6d4980c07ff6",
+        "size": 1049975,
+        "encode": 0.7351,
+        "decode": 0.0671,
+        "sections": {
+          "TABL": 128,
+          "PIXL": 1049432,
+          "STRU": 158,
+          "TOKN": 14
+        },
+        "verified": true
+      },
+      "current": {
+        "dataset": "noise",
+        "source": 1051872,
+        "count": 16,
+        "input_sha": "57ae63123d5e840976fe15797ca4e21fc427641ef877ea2f719d6d4980c07ff6",
+        "size": 1049975,
+        "encode": 0.7071,
+        "decode": 0.0835,
+        "sections": {
+          "TABL": 128,
+          "PIXL": 1049432,
+          "STRU": 158,
+          "TOKN": 14
+        },
+        "verified": true
+      }
+    }
+  ]
+}

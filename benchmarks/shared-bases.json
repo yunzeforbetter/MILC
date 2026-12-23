@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-18",
+  "platform": "Windows x64",
+  "level": "bytes",
+  "speed": "balanced",
+  "threads": 1,
+  "memory_mib": 2048,
+  "units": {
+    "sizes": "bytes",
+    "encode": "seconds",
+    "decode": "seconds"
+  },
+  "trial_columns": [
+    "bases",
+    "links",
+    "commands_with_header",
+    "candidate_pixels",
+    "baseline_pixels"
+  ],
+  "real": [
+    {
+      "group": "icon",
+      "files": 283,
+      "source": 8589529,
+      "balanced": {
+        "size": 4368359,
+        "encode": 21.288,
+        "decode": 18.164,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 4346253,
+        "encode": 38.303,
+        "decode": 20.085,
+        "verified": true
+      },
+      "trials": [
+        [
+          17,
+          21,
+          417,
+          4326520,
+          4348626
+        ]
+      ],
+      "saved": 22106
+    },
+    {
+      "group": "game",
+      "files": 447,
+      "source": 159436,
+      "balanced": {
+        "size": 92850,
+        "encode": 1.424,
+        "decode": 0.648,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 92488,
+        "encode": 1.7,
+        "decode": 0.606,
+        "verified": true
+      },
+      "trials": [
+        [
+          100,
+          192,
+          1603,
+          61141,
+          61503
+        ]
+      ],
+      "saved": 362
+    },
+    {
+      "group": "silk",
+      "files": 1001,
+      "source": 1046786,
+      "balanced": {
+        "size": 200365,
+        "encode": 3.845,
+        "decode": 1.554,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 200365,
+        "encode": 5.011,
+        "decode": 1.579,
+        "verified": true
+      },
+      "trials": [
+        [
+          267,
+          366,
+          3136,
+          222291,
+          160418
+        ]
+      ],
+      "saved": 0
+    },
+    {
+      "group": "emoji512",
+      "files": 512,
+      "source": 465772,
+      "balanced": {
+        "size": 338584,
+        "encode": 7.278,
+        "decode": 1.243,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 338584,
+        "encode": 8.214,
+        "decode": 1.218,
+        "verified": true
+      },
+      "trials": [
+        [
+          70,
+          86,
+          1036,
+          193660,
+          188795
+        ]
+      ],
+      "saved": 0
+    },
+    {
+      "group": "open512",
+      "files": 512,
+      "source": 906720,
+      "balanced": {
+        "size": 536638,
+        "encode": 2.974,
+        "decode": 1.52,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 536638,
+        "encode": 4.003,
+        "decode": 1.513,
+        "verified": true
+      },
+      "trials": [
+        [
+          151,
+          203,
+          1738,
+          360005,
+          319978
+        ]
+      ],
+      "saved": 0
+    }
+  ],
+  "controls": [
+    {
+      "group": "variants",
+      "files": 32,
+      "source": 807247,
+      "balanced": {
+        "size": 149313,
+        "encode": 9.813,
+        "decode": 0.703,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 100802,
+        "encode": 10,
+        "decode": 0.543,
+        "verified": true
+      },
+      "trials": [
+        [
+          5,
+          31,
+          226,
+          80013,
+          128524
+        ]
+      ],
+      "saved": 48511
+    },
+    {
+      "group": "noise",
+      "files": 32,
+      "source": 3797203,
+      "balanced": {
+        "size": 3789686,
+        "encode": 2.206,
+        "decode": 0.19,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 3789686,
+        "encode": 2.243,
+        "decode": 0.2,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    }
+  ],
+  "outer_png": {
+    "group": "p_temp",
+    "files": 33,
+    "source": 2759403289,
+    "balanced": {
+      "size": 2194997038,
+      "encode": 103.553,
+      "decode": 47.886,
+      "verified": true
+    },
+    "dictionary": {
+      "size": 2194997038,
+      "encode": 92.092,
+      "decode": 32.982,
+      "verified": true
+    },
+    "trials": [],
+    "saved": 0
+  },
+  "other_controls": [
+    {
+      "group": "tint",
+      "files": 32,
+      "source": 587785,
+      "balanced": {
+        "size": 182476,
+        "encode": 4.85,
+        "decode": 0.698,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 182476,
+        "encode": 4.813,
+        "decode": 0.698,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    },
+    {
+      "group": "sparse",
+      "files": 32,
+      "source": 607591,
+      "balanced": {
+        "size": 192350,
+        "encode": 4.967,
+        "decode": 0.727,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 192350,
+        "encode": 4.834,
+        "decode": 0.687,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    },
+    {
+      "group": "grain",
+      "files": 32,
+      "source": 622591,
+      "balanced": {
+        "size": 253313,
+        "encode": 4.46,
+        "decode": 0.807,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 253313,
+        "encode": 4.469,
+        "decode": 0.759,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    },
+    {
+      "group": "stamps",
+      "files": 32,
+      "source": 702911,
+      "balanced": {
+        "size": 139014,
+        "encode": 3.046,
+        "decode": 0.518,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 139014,
+        "encode": 3.007,
+        "decode": 0.51,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    }
+  ],
+  "rejected_edge_gate": [
+    {
+      "group": "icon",
+      "files": 283,
+      "source": 8589529,
+      "balanced": {
+        "size": 4368359,
+        "encode": 23.8,
+        "decode": 20.247,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 4352597,
+        "encode": 41.722,
+        "decode": 19.314,
+        "verified": true
+      },
+      "trials": [
+        [
+          14,
+          16,
+          387,
+          4332864,
+          4348626
+        ]
+      ],
+      "saved": 15762
+    },
+    {
+      "group": "game",
+      "files": 447,
+      "source": 159436,
+      "balanced": {
+        "size": 92850,
+        "encode": 1.625,
+        "decode": 0.815,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 92850,
+        "encode": 2.042,
+        "decode": 0.832,
+        "verified": true
+      },
+      "trials": [
+        [
+          64,
+          87,
+          973,
+          64534,
+          61503
+        ]
+      ],
+      "saved": 0
+    },
+    {
+      "group": "silk",
+      "files": 1001,
+      "source": 1046786,
+      "balanced": {
+        "size": 200365,
+        "encode": 4.092,
+        "decode": 1.774,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 200365,
+        "encode": 5.518,
+        "decode": 1.752,
+        "verified": true
+      },
+      "trials": [
+        [
+          258,
+          346,
+          3016,
+          220219,
+          160418
+        ]
+      ],
+      "saved": 0
+    },
+    {
+      "group": "emoji512",
+      "files": 512,
+      "source": 465772,
+      "balanced": {
+        "size": 338584,
+        "encode": 7.319,
+        "decode": 1.364,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 337714,
+        "encode": 7.823,
+        "decode": 1.396,
+        "verified": true
+      },
+      "trials": [
+        [
+          36,
+          36,
+          736,
+          187925,
+          188795
+        ]
+      ],
+      "saved": 870
+    },
+    {
+      "group": "open512",
+      "files": 512,
+      "source": 906720,
+      "balanced": {
+        "size": 536638,
+        "encode": 3.491,
+        "decode": 1.802,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 536638,
+        "encode": 4.802,
+        "decode": 2.053,
+        "verified": true
+      },
+      "trials": [
+        [
+          26,
+          30,
+          700,
+          321480,
+          319978
+        ]
+      ],
+      "saved": 0
+    },
+    {
+      "group": "variants",
+      "files": 32,
+      "source": 807247,
+      "balanced": {
+        "size": 149313,
+        "encode": 8.863,
+        "decode": 0.958,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 100910,
+        "encode": 10.218,
+        "decode": 0.936,
+        "verified": true
+      },
+      "trials": [
+        [
+          5,
+          31,
+          226,
+          80121,
+          128524
+        ]
+      ],
+      "saved": 48403
+    },
+    {
+      "group": "noise",
+      "files": 32,
+      "source": 3797203,
+      "balanced": {
+        "size": 3789686,
+        "encode": 2.842,
+        "decode": 0.326,
+        "verified": true
+      },
+      "dictionary": {
+        "size": 3789686,
+        "encode": 2.916,
+        "decode": 0.315,
+        "verified": true
+      },
+      "trials": [],
+      "saved": 0
+    }
+  ],
+  "high_plane_probe": {
+    "files": 33,
+    "high_entries": 1,
+    "low_bytes": 2191404600,
+    "reused_bytes": 2953920,
+    "archive_bytes": 2192035779,
+    "verified": 33
+  }
+}

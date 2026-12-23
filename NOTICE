@@ -1,0 +1,14 @@
+MILC — Multi-Image Lossless Codec
+Copyright 2026 云泽
+Author / 作者  云泽
+
+Original MILC code and documentation are licensed under the Apache License,
+Version 2.0. See LICENSE for the terms.
+
+MILC includes adaptations of gated linear network models.
+Copyright 2020 DeepMind Technologies Limited.
+See THIRD-PARTY.md for upstream sources and a description of the changes.
+
+Other bundled software retains its own licenses and attribution notices.
+See THIRD-PARTY.md, docs/NATIVE-LICENSES.txt and, for Windows builds,
+docs/WINDOWS-NOTICES.txt. Binary bundles may place these files at the root.

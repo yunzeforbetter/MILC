@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-18",
+  "units": {
+    "size": "bytes",
+    "time": "seconds"
+  },
+  "input": {
+    "files": 33,
+    "png": 2759403289,
+    "zip": 10056275172,
+    "old_sealed": 1683267279
+  },
+  "index": {
+    "chunks": 482778,
+    "unique": 389998,
+    "duplicate_bytes": 1435440529,
+    "duplicates": 92780,
+    "index_bytes": 1799705
+  },
+  "archive": {
+    "references": 0,
+    "recipe": 50168,
+    "other": 1314437483,
+    "groups": {
+      "headers": {
+        "groups": 585,
+        "baseline": 1323317094,
+        "prefix_tried": 584,
+        "after_prefix": 1322020867,
+        "merged_xz": 85,
+        "merge_savings": 9383089,
+        "prefix_groups": 17,
+        "prefix_refs": 2454,
+        "prefix_metadata": 9952,
+        "selected": 1312637778,
+        "prefix_savings_before_merge": 1296227,
+        "merged_zstd": 50
+      }
+    },
+    "images": {
+      "strips": 481,
+      "source": 3570141056,
+      "whole_bytes": 360894315,
+      "best_bytes": 358094603,
+      "webp_bytes": 360907829,
+      "split_saved": 2799712,
+      "W": 424,
+      "S": 54,
+      "color_refs": 6,
+      "alpha_refs": 0,
+      "Z": 2,
+      "X": 1
+    },
+    "png": 4287,
+    "png_candidates": 5519,
+    "compact": 1672582342,
+    "omitted": 75277,
+    "omitted_bytes": 10039448606,
+    "percent": 100,
+    "base": 22,
+    "header": 5549,
+    "workers": 7,
+    "sealed": 1672587963,
+    "encode": 1298.028,
+    "verified_zip": true,
+    "through_zip": 1939.321,
+    "verified_stream": true,
+    "recompress": 1387.665,
+    "verified_volumes": 33,
+    "elapsed": 3406.005
+  },
+  "profile": {
+    "tga": {
+      "files": 129,
+      "size": 3570146732,
+      "stored": 3570146732
+    },
+    "png": {
+      "files": 5519,
+      "size": 1364246159,
+      "stored": 1364246159,
+      "duplicate_files": 106,
+      "duplicate_bytes": 2124039
+    },
+    "prefab": {
+      "files": 4698,
+      "size": 1196110648,
+      "stored": 1196110648,
+      "duplicate_files": 6,
+      "duplicate_bytes": 6446604
+    },
+    "anim": {
+      "files": 900,
+      "size": 1071931372,
+      "stored": 1071931372
+    },
+    "fbx": {
+      "files": 1955,
+      "size": 716524007,
+      "stored": 716524007,
+      "duplicate_files": 8,
+      "duplicate_bytes": 9455121
+    },
+    "other_binary": {
+      "files": 98,
+      "size": 456533662,
+      "stored": 456533662,
+      "duplicate_files": 1,
+      "duplicate_bytes": 596
+    },
+    "unity": {
+      "files": 178,
+      "size": 333441384,
+      "stored": 333441384,
+      "duplicate_files": 2,
+      "duplicate_bytes": 2000505
+    },
+    "bytes": {
+      "files": 1603,
+      "size": 256921717,
+      "stored": 256921717,
+      "duplicate_files": 131,
+      "duplicate_bytes": 18360029
+    },
+    "bundle": {
+      "files": 2,
+      "size": 199530544,
+      "stored": 199530544
+    },
+    "elf": {
+      "files": 27,
+      "size": 163172380,
+      "stored": 163172380
+    },
+    "asset": {
+      "files": 2753,
+      "size": 114250451,
+      "stored": 114250451
+    },
+    "db": {
+      "files": 2,
+      "size": 80982016,
+      "stored": 80982016
+    },
+    "zip": {
+      "files": 34,
+      "size": 78742006,
+      "stored": 78742006,
+      "duplicate_files": 2,
+      "duplicate_bytes": 22765725
+    },
+    "cs": {
+      "files": 12238,
+      "size": 78507179,
+      "stored": 78507179,
+      "duplicate_files": 46,
+      "duplicate_bytes": 123779
+    },
+    "json": {
+      "files": 623,
+      "size": 67274569,
+      "stored": 67274569,
+      "duplicate_files": 45,
+      "duplicate_bytes": 12018
+    },
+    "dll": {
+      "files": 59,
+      "size": 51901488,
+      "stored": 51901488
+    },
+    "bank": {
+      "files": 116,
+      "size": 45390828,
+      "stored": 45390828,
+      "duplicate_files": 57,
+      "duplicate_bytes": 22683380
+    },
+    "sqlite": {
+      "files": 1,
+      "size": 39157760,
+      "stored": 39157760
+    },
+    "meta": {
+      "files": 40631,
+      "size": 33376677,
+      "stored": 33376677,
+      "duplicate_files": 2,
+      "duplicate_bytes": 166
+    },
+    "other_ascii": {
+      "files": 1038,
+      "size": 23216742,
+      "stored": 23216742,
+      "duplicate_files": 17,
+      "duplicate_bytes": 19608
+    },
+    "otf": {
+      "files": 5,
+      "size": 19561676,
+      "stored": 19561676
+    },
+    "exe": {
+      "files": 2,
+      "size": 15740091,
+      "stored": 15740091
+    },
+    "mat": {
+      "files": 1986,
+      "size": 14629552,
+      "stored": 14629552,
+      "duplicate_files": 2,
+      "duplicate_bytes": 9299
+    },
+    "txt": {
+      "files": 99,
+      "size": 9310842,
+      "stored": 9310842,
+      "duplicate_files": 5,
+      "duplicate_bytes": 3269
+    },
+    "bin": {
+      "files": 1,
+      "size": 9245889,
+      "stored": 9245889
+    },
+    "ttf": {
+      "files": 4,
+      "size": 8188136,
+      "stored": 8188136
+    },
+    "pdf": {
+      "files": 12,
+      "size": 7341764,
+      "stored": 7341764
+    },
+    "xml": {
+      "files": 45,
+      "size": 4494791,
+      "stored": 4494791
+    },
+    "psd": {
+      "files": 53,
+      "size": 2126911,
+      "stored": 2126911
+    },
+    "html": {
+      "files": 57,
+      "size": 2120781,
+      "stored": 2120781
+    },
+    "js": {
+      "files": 25,
+      "size": 1501733,
+      "stored": 1501733
+    },
+    "shader": {
+      "files": 191,
+      "size": 1411364,
+      "stored": 1411364,
+      "duplicate_files": 1,
+      "duplicate_bytes": 10754
+    },
+    "gz": {
+      "files": 5,
+      "size": 947367,
+      "stored": 947367
+    },
+    "md": {
+      "files": 43,
+      "size": 769816,
+      "stored": 769816,
+      "duplicate_files": 1,
+      "duplicate_bytes": 8268
+    },
+    "py": {
+      "files": 48,
+      "size": 261660,
+      "stored": 261660
+    },
+    "bmp": {
+      "files": 7,
+      "size": 142042,
+      "stored": 142042
+    },
+    "h": {
+      "files": 73,
+      "size": 108364,
+      "stored": 108364
+    },
+    "jpg": {
+      "files": 2,
+      "size": 61374,
+      "stored": 61374
+    },
+    "ts": {
+      "files": 3,
+      "size": 39856,
+      "stored": 39856
+    },
+    "plist": {
+      "files": 5,
+      "size": 30917,
+      "stored": 30917
+    },
+    "wav": {
+      "files": 4,
+      "size": 30820,
+      "stored": 30820
+    },
+    "css": {
+      "files": 3,
+      "size": 24539,
+      "stored": 24539
+    }
+  },
+  "tiles": {
+    "side": 32,
+    "hash": "sha256_128",
+    "formats": {
+      "png": {
+        "images": 4957,
+        "raw": 6563516768,
+        "rgb_covered": 5676506112,
+        "rgb_flat": 1531951104,
+        "alpha_covered": 793352192,
+        "alpha_flat": 650141696,
+        "rgb_cross": 99078144,
+        "excluded_small": 475,
+        "alpha_cross": 21059584,
+        "excluded_mode": 87
+      },
+      "tga": {
+        "images": 126,
+        "raw": 3570140160,
+        "rgb_covered": 3090247680,
+        "rgb_flat": 410075136,
+        "alpha_covered": 479498240,
+        "alpha_flat": 157361152,
+        "excluded_small": 3,
+        "alpha_cross": 5426176,
+        "rgb_cross": 70751232
+      }
+    }
+  },
+  "training": [
+    {
+      "kind": "prefab",
+      "files": 4698,
+      "source": 1196110648,
+      "groups": 143,
+      "baseline": 11097742,
+      "dictionary": 65536,
+      "used": 39,
+      "trial": 11148827,
+      "saved": 0,
+      "verified": true
+    },
+    {
+      "kind": "anim",
+      "files": 900,
+      "source": 1071931372,
+      "groups": 128,
+      "baseline": 44466094,
+      "dictionary": 65536,
+      "used": 100,
+      "trial": 44318712,
+      "saved": 147382,
+      "verified": true
+    },
+    {
+      "kind": "unity",
+      "files": 178,
+      "source": 333441384,
+      "groups": 40,
+      "baseline": 3204292,
+      "dictionary": 65536,
+      "used": 26,
+      "trial": 3251245,
+      "saved": 0,
+      "verified": true
+    },
+    {
+      "kind": "asset",
+      "files": 2753,
+      "source": 114250451,
+      "groups": 14,
+      "baseline": 12540738,
+      "dictionary": 65536,
+      "used": 1,
+      "trial": 12599045,
+      "saved": 0,
+      "verified": true
+    },
+    {
+      "kind": "meta",
+      "files": 40631,
+      "source": 33376677,
+      "groups": 4,
+      "baseline": 952300,
+      "dictionary": 41265,
+      "used": 0,
+      "trial": 993573,
+      "saved": 0,
+      "verified": true
+    }
+  ]
+}

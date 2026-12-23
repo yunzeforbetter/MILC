@@ -1,0 +1,1080 @@
+{
+  "date": "2026-12-22",
+  "target": "x86_64-pc-windows-msvc",
+  "settings": "--level lossy --quality 80 --threads 2 --memory-mib 4096 --no-resume; native-codecs; default WebP method 6; verification on",
+  "definitions": {
+    "s2": "null means off. Each S2 pair is [mean, minimum] for the independent tool. Text references re-saved as untagged RGBA after verifying pixel identity.",
+    "region": "[visible pixels, baseline alpha-weighted RGB MAE, local alpha-weighted RGB MAE]",
+    "seconds": "Single wall-clock CLI invocation, includes verification.",
+    "dense": "Subset of icons. Not added to aggregates.",
+    "strict": "Minimum S2 85 for icons and text. 80 for photographs and game textures."
+  },
+  "baseline_cli": "507acc65d5c93530a7e7d86d7980c7ddf6b3eda84a05cc1337f712322f8019df",
+  "local_cli": "64e11337feb705fd96faa7915e852b22654d52662f992f177c174492f672bbdd",
+  "ssimulacra2": "6992794debd26006dfd38b5a1d55e8b540da445d56113ad377b6443f7c97db20",
+  "csv_sha256": "04ea201fbe7de088f40a67aa4bd7d66e126fecd4b520b2df29dd061929aa3636",
+  "plain": {
+    "files": 759,
+    "unique_sha256": 756,
+    "source_bytes": 25732426,
+    "old": 3098847,
+    "new": 3082847,
+    "saving": 16000,
+    "saving_pct": 0.5163,
+    "base_seconds": 32.3655,
+    "local_seconds": 48.3199,
+    "changed": 172,
+    "exact": 448,
+    "base_s2": [
+      93.251731,
+      67.854771
+    ],
+    "local_s2": [
+      93.279226,
+      67.854771
+    ],
+    "min_delta": -0.491721,
+    "lower": 85,
+    "higher": 87,
+    "region": {
+      "stroke": [
+        447354,
+        5.806762,
+        5.802816
+      ],
+      "contour": [
+        1986340,
+        4.960946,
+        4.97747
+      ],
+      "texture": [
+        5519188,
+        3.57686,
+        3.594652
+      ],
+      "smooth": [
+        6040772,
+        1.766399,
+        1.767987
+      ]
+    }
+  },
+  "strict": {
+    "files": 759,
+    "unique_sha256": 756,
+    "source_bytes": 25732426,
+    "old": 3676415,
+    "new": 3656405,
+    "saving": 20010,
+    "saving_pct": 0.5443,
+    "base_seconds": 77.1332,
+    "local_seconds": 95.067,
+    "changed": 143,
+    "exact": 448,
+    "base_s2": [
+      94.002379,
+      80.133741
+    ],
+    "local_s2": [
+      93.999093,
+      80.00995
+    ],
+    "min_delta": -0.462746,
+    "lower": 91,
+    "higher": 52,
+    "region": {
+      "stroke": [
+        447354,
+        5.2866,
+        5.285979
+      ],
+      "contour": [
+        1986340,
+        4.455901,
+        4.471364
+      ],
+      "texture": [
+        5519188,
+        2.947943,
+        2.972223
+      ],
+      "smooth": [
+        6040772,
+        1.594741,
+        1.595555
+      ]
+    }
+  },
+  "photo": {
+    "files": 24,
+    "unique_sha256": 24,
+    "source_bytes": 15394305,
+    "old": 1391698,
+    "new": 1385832,
+    "saving": 5866,
+    "saving_pct": 0.4215,
+    "base_seconds": 1.2959,
+    "local_seconds": 7.2978,
+    "changed": 14,
+    "exact": 0,
+    "base_s2": [
+      74.455274,
+      67.854771
+    ],
+    "local_s2": [
+      74.46256,
+      67.854771
+    ],
+    "min_delta": -0.451157,
+    "lower": 11,
+    "higher": 3,
+    "region": {
+      "stroke": [
+        219627,
+        4.621439,
+        4.629992
+      ],
+      "contour": [
+        850659,
+        4.207162,
+        4.226625
+      ],
+      "texture": [
+        4236173,
+        3.481859,
+        3.497171
+      ],
+      "smooth": [
+        4130725,
+        1.805775,
+        1.805053
+      ]
+    }
+  },
+  "text": {
+    "files": 2,
+    "unique_sha256": 2,
+    "source_bytes": 90383,
+    "old": 23402,
+    "new": 23262,
+    "saving": 140,
+    "saving_pct": 0.5982,
+    "base_seconds": 0.1174,
+    "local_seconds": 0.1963,
+    "changed": 2,
+    "exact": 0,
+    "base_s2": [
+      80.645627,
+      77.907134
+    ],
+    "local_s2": [
+      80.472367,
+      77.930932
+    ],
+    "min_delta": -0.370317,
+    "lower": 1,
+    "higher": 1,
+    "region": {
+      "stroke": [
+        8913,
+        3.063204,
+        2.903175
+      ],
+      "contour": [
+        13524,
+        3.206176,
+        3.043035
+      ],
+      "texture": [
+        49683,
+        3.061188,
+        3.049441
+      ],
+      "smooth": [
+        78280,
+        1.541437,
+        1.587698
+      ]
+    }
+  },
+  "results": [
+    {
+      "group": "icons",
+      "s2": null,
+      "files": 283,
+      "unique_sha256": 281,
+      "source_bytes": 8589529,
+      "old": 1502020,
+      "new": 1492556,
+      "saving": 9464,
+      "saving_pct": 0.6301,
+      "base_seconds": 28.1883,
+      "local_seconds": 37.4982,
+      "changed": 153,
+      "exact": 1,
+      "base_s2": [
+        84.421309,
+        72.944263
+      ],
+      "local_s2": [
+        84.49624,
+        72.944263
+      ],
+      "min_delta": -0.491721,
+      "lower": 71,
+      "higher": 82,
+      "region": {
+        "stroke": [
+          187114,
+          7.952403,
+          7.940398
+        ],
+        "contour": [
+          1022703,
+          5.859129,
+          5.876212
+        ],
+        "texture": [
+          910254,
+          4.270795,
+          4.298255
+        ],
+        "smooth": [
+          1222475,
+          2.148804,
+          2.151177
+        ]
+      },
+      "old_sha256": "71b51e04afbcd6343b27ae599598a87d50a792c97e99d4bb0a9fed4f970a412a",
+      "new_sha256": "7451464d5ff81b6a9dfcfb088e6b5d054e535796ba9592be9d0b8efa3ae35c1a"
+    },
+    {
+      "group": "kodak",
+      "s2": null,
+      "files": 6,
+      "unique_sha256": 6,
+      "source_bytes": 4620637,
+      "old": 558376,
+      "new": 556504,
+      "saving": 1872,
+      "saving_pct": 0.3353,
+      "base_seconds": 0.361,
+      "local_seconds": 1.995,
+      "changed": 5,
+      "exact": 0,
+      "base_s2": [
+        77.819495,
+        75.064314
+      ],
+      "local_s2": [
+        77.648098,
+        74.903679
+      ],
+      "min_delta": -0.406535,
+      "lower": 5,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          128719,
+          4.658577,
+          4.663132
+        ],
+        "contour": [
+          401428,
+          4.133664,
+          4.151801
+        ],
+        "texture": [
+          1318987,
+          3.475504,
+          3.505237
+        ],
+        "smooth": [
+          510162,
+          2.055833,
+          2.056515
+        ]
+      },
+      "old_sha256": "3077ac375c06b5c97616681c84eda15f83afa1dd7100b5575fd09c7b8be30bc1",
+      "new_sha256": "839b0ea855f003d178c09633f6fdd1e8226fe9860c12dd07066f0f8c37196e38"
+    },
+    {
+      "group": "heldout",
+      "s2": null,
+      "files": 18,
+      "unique_sha256": 18,
+      "source_bytes": 10773668,
+      "old": 833322,
+      "new": 829328,
+      "saving": 3994,
+      "saving_pct": 0.4793,
+      "base_seconds": 0.9349,
+      "local_seconds": 5.3028,
+      "changed": 9,
+      "exact": 0,
+      "base_s2": [
+        73.333868,
+        67.854771
+      ],
+      "local_s2": [
+        73.400714,
+        67.854771
+      ],
+      "min_delta": -0.451157,
+      "lower": 6,
+      "higher": 3,
+      "region": {
+        "stroke": [
+          90908,
+          4.568853,
+          4.583069
+        ],
+        "contour": [
+          449231,
+          4.272839,
+          4.293486
+        ],
+        "texture": [
+          2917186,
+          3.484732,
+          3.493524
+        ],
+        "smooth": [
+          3620563,
+          1.77054,
+          1.76962
+        ]
+      },
+      "old_sha256": "e57998e13934da28fb56614d6c901fe25c1e3a2d9d8b9f7221f561b9618802a8",
+      "new_sha256": "4ddbf6740ad1601ad58a737c0cc29c53aa69ae1d4860b2c71ee1a37ecabd1c4f"
+    },
+    {
+      "group": "skimage",
+      "s2": null,
+      "files": 3,
+      "unique_sha256": 3,
+      "source_bytes": 1498773,
+      "old": 102236,
+      "new": 101706,
+      "saving": 530,
+      "saving_pct": 0.5184,
+      "base_seconds": 0.3611,
+      "local_seconds": 0.8845,
+      "changed": 3,
+      "exact": 0,
+      "base_s2": [
+        79.538486,
+        76.78626
+      ],
+      "local_s2": [
+        79.483518,
+        77.321665
+      ],
+      "min_delta": -0.422813,
+      "lower": 2,
+      "higher": 1,
+      "region": {
+        "stroke": [
+          10970,
+          6.141963,
+          6.144576
+        ],
+        "contour": [
+          48196,
+          4.974611,
+          4.99538
+        ],
+        "texture": [
+          285667,
+          3.332569,
+          3.363808
+        ],
+        "smooth": [
+          292611,
+          1.5848,
+          1.605476
+        ]
+      },
+      "old_sha256": "ef88e05c515c57d29648186b485369621c82296173e1a5afb45f3be4126063ee",
+      "new_sha256": "6fd59c5b8d46ca203234205273adc4541f81398e06641b745d0bb8532a8a14c6"
+    },
+    {
+      "group": "text",
+      "s2": null,
+      "files": 2,
+      "unique_sha256": 2,
+      "source_bytes": 90383,
+      "old": 23402,
+      "new": 23262,
+      "saving": 140,
+      "saving_pct": 0.5982,
+      "base_seconds": 0.1174,
+      "local_seconds": 0.1963,
+      "changed": 2,
+      "exact": 0,
+      "base_s2": [
+        80.645627,
+        77.907134
+      ],
+      "local_s2": [
+        80.472367,
+        77.930932
+      ],
+      "min_delta": -0.370317,
+      "lower": 1,
+      "higher": 1,
+      "region": {
+        "stroke": [
+          8913,
+          3.063204,
+          2.903175
+        ],
+        "contour": [
+          13524,
+          3.206176,
+          3.043035
+        ],
+        "texture": [
+          49683,
+          3.061188,
+          3.049441
+        ],
+        "smooth": [
+          78280,
+          1.541437,
+          1.587698
+        ]
+      },
+      "old_sha256": "d604d7b3f86b866db6769eae37fb5f794594287af4c0bd6abbd48a4941546023",
+      "new_sha256": "329606231961d71db0c4d1374a9ab418a56ddc7cdb502c35832468639f1b82a8"
+    },
+    {
+      "group": "game",
+      "s2": null,
+      "files": 447,
+      "unique_sha256": 446,
+      "source_bytes": 159436,
+      "old": 79491,
+      "new": 79491,
+      "saving": 0,
+      "saving_pct": 0.0,
+      "base_seconds": 2.4028,
+      "local_seconds": 2.4431,
+      "changed": 0,
+      "exact": 447,
+      "base_s2": [
+        100.0,
+        100.0
+      ],
+      "local_s2": [
+        100.0,
+        100.0
+      ],
+      "min_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          20730,
+          0.0,
+          0.0
+        ],
+        "contour": [
+          51258,
+          0.0,
+          0.0
+        ],
+        "texture": [
+          37411,
+          0.0,
+          0.0
+        ],
+        "smooth": [
+          316681,
+          0.0,
+          0.0
+        ]
+      },
+      "old_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+      "new_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4"
+    },
+    {
+      "group": "icons",
+      "s2": 85,
+      "files": 283,
+      "unique_sha256": 281,
+      "source_bytes": 8589529,
+      "old": 1617808,
+      "new": 1609242,
+      "saving": 8566,
+      "saving_pct": 0.5295,
+      "base_seconds": 58.2095,
+      "local_seconds": 68.2898,
+      "changed": 121,
+      "exact": 1,
+      "base_s2": [
+        85.841679,
+        85.001193
+      ],
+      "local_s2": [
+        85.847411,
+        85.001157
+      ],
+      "min_delta": -0.462746,
+      "lower": 71,
+      "higher": 50,
+      "region": {
+        "stroke": [
+          187114,
+          7.577737,
+          7.56257
+        ],
+        "contour": [
+          1022703,
+          5.54148,
+          5.556682
+        ],
+        "texture": [
+          910254,
+          3.956035,
+          3.978565
+        ],
+        "smooth": [
+          1222475,
+          2.033188,
+          2.030325
+        ]
+      },
+      "old_sha256": "e93f4788dcad6f6b3e21016694c6b08f71a9403a7e7c2bd338b7b71bd5f18871",
+      "new_sha256": "82ed37ac38d6cef0e394052d5fdc8b33b4bd435b46eb3f01c3b45cfb9e8c48c9"
+    },
+    {
+      "group": "kodak",
+      "s2": 80,
+      "files": 6,
+      "unique_sha256": 6,
+      "source_bytes": 4620637,
+      "old": 633038,
+      "new": 630110,
+      "saving": 2928,
+      "saving_pct": 0.4625,
+      "base_seconds": 3.5352,
+      "local_seconds": 5.383,
+      "changed": 4,
+      "exact": 0,
+      "base_s2": [
+        80.568256,
+        80.373317
+      ],
+      "local_s2": [
+        80.355158,
+        80.064275
+      ],
+      "min_delta": -0.365187,
+      "lower": 4,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          128719,
+          4.205958,
+          4.216992
+        ],
+        "contour": [
+          401428,
+          3.681207,
+          3.697871
+        ],
+        "texture": [
+          1318987,
+          3.062127,
+          3.085987
+        ],
+        "smooth": [
+          510162,
+          1.898533,
+          1.898
+        ]
+      },
+      "old_sha256": "ba9be29142799f9727ba91adf47c1f0fcf8c32e505414e6028883f8342702026",
+      "new_sha256": "d4db23e7454f4981ac5e0c16d74ad2ae453ae5b7bd5f9611be690af12a594da3"
+    },
+    {
+      "group": "heldout",
+      "s2": 80,
+      "files": 18,
+      "unique_sha256": 18,
+      "source_bytes": 10773668,
+      "old": 1207878,
+      "new": 1199746,
+      "saving": 8132,
+      "saving_pct": 0.6732,
+      "base_seconds": 11.8774,
+      "local_seconds": 17.3092,
+      "changed": 15,
+      "exact": 0,
+      "base_s2": [
+        80.88161,
+        80.133741
+      ],
+      "local_s2": [
+        80.748993,
+        80.00995
+      ],
+      "min_delta": -0.410647,
+      "lower": 13,
+      "higher": 2,
+      "region": {
+        "stroke": [
+          90908,
+          3.498676,
+          3.511759
+        ],
+        "contour": [
+          449231,
+          3.211013,
+          3.230454
+        ],
+        "texture": [
+          2917186,
+          2.610341,
+          2.636917
+        ],
+        "smooth": [
+          3620563,
+          1.554347,
+          1.556048
+        ]
+      },
+      "old_sha256": "d4da3649f268fc5aded8af2b659c239237f4fc261de6279ea8b5588ae50e1837",
+      "new_sha256": "70a57ecc0e7a4408ba8469ddd4640267d88b7723c9a81a31fc1100fdec6ea301"
+    },
+    {
+      "group": "skimage",
+      "s2": 80,
+      "files": 3,
+      "unique_sha256": 3,
+      "source_bytes": 1498773,
+      "old": 108036,
+      "new": 107818,
+      "saving": 218,
+      "saving_pct": 0.2018,
+      "base_seconds": 0.8994,
+      "local_seconds": 1.3871,
+      "changed": 2,
+      "exact": 0,
+      "base_s2": [
+        81.300622,
+        80.455873
+      ],
+      "local_s2": [
+        81.152526,
+        80.455873
+      ],
+      "min_delta": -0.277499,
+      "lower": 2,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          10970,
+          5.970769,
+          5.97876
+        ],
+        "contour": [
+          48196,
+          4.779214,
+          4.783723
+        ],
+        "texture": [
+          285667,
+          3.176901,
+          3.191134
+        ],
+        "smooth": [
+          292611,
+          1.549465,
+          1.552585
+        ]
+      },
+      "old_sha256": "feb44fe5218b24d94d45c4a348a4cc45b3b075717a336d10e88d175949b0db63",
+      "new_sha256": "b672254f3c81350c1e50cb021ad1db2a3221747a401c86c8932a3d9e66a71af7"
+    },
+    {
+      "group": "text",
+      "s2": 85,
+      "files": 2,
+      "unique_sha256": 2,
+      "source_bytes": 90383,
+      "old": 30164,
+      "new": 29998,
+      "saving": 166,
+      "saving_pct": 0.5503,
+      "base_seconds": 0.2251,
+      "local_seconds": 0.3382,
+      "changed": 1,
+      "exact": 0,
+      "base_s2": [
+        85.714859,
+        85.455908
+      ],
+      "local_s2": [
+        85.71207,
+        85.45033
+      ],
+      "min_delta": -0.005579,
+      "lower": 1,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          8913,
+          2.483713,
+          2.468305
+        ],
+        "contour": [
+          13524,
+          2.446096,
+          2.411145
+        ],
+        "texture": [
+          49683,
+          2.173044,
+          2.18182
+        ],
+        "smooth": [
+          78280,
+          1.256847,
+          1.277533
+        ]
+      },
+      "old_sha256": "8887301f4c853a79373f21cb998051308fbb5b5cc79839cb12c6dd42b6c9824b",
+      "new_sha256": "143771c2c78d7e9be5fb9d88de06df1e288b8e4f9fe61a32db78fbab537dbeae"
+    },
+    {
+      "group": "game",
+      "s2": 80,
+      "files": 447,
+      "unique_sha256": 446,
+      "source_bytes": 159436,
+      "old": 79491,
+      "new": 79491,
+      "saving": 0,
+      "saving_pct": 0.0,
+      "base_seconds": 2.3866,
+      "local_seconds": 2.3597,
+      "changed": 0,
+      "exact": 447,
+      "base_s2": [
+        100.0,
+        100.0
+      ],
+      "local_s2": [
+        100.0,
+        100.0
+      ],
+      "min_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "region": {
+        "stroke": [
+          20730,
+          0.0,
+          0.0
+        ],
+        "contour": [
+          51258,
+          0.0,
+          0.0
+        ],
+        "texture": [
+          37411,
+          0.0,
+          0.0
+        ],
+        "smooth": [
+          316681,
+          0.0,
+          0.0
+        ]
+      },
+      "old_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4",
+      "new_sha256": "63d0c10184c2635e8db3c275132df5b1bc09c6b3ebed2fecd0b785f81f7b91d4"
+    },
+    {
+      "group": "dense",
+      "s2": null,
+      "files": 32,
+      "unique_sha256": 31,
+      "source_bytes": 1300489,
+      "old": 225490,
+      "new": 224434,
+      "saving": 1056,
+      "saving_pct": 0.4683,
+      "base_seconds": 4.8534,
+      "local_seconds": 6.063,
+      "changed": 14,
+      "exact": 0,
+      "base_s2": [
+        83.615581,
+        80.679727
+      ],
+      "local_s2": [
+        83.645803,
+        80.679727
+      ],
+      "min_delta": -0.462338,
+      "lower": 5,
+      "higher": 9,
+      "region": {
+        "stroke": [
+          33935,
+          8.678638,
+          8.680023
+        ],
+        "contour": [
+          161588,
+          6.647048,
+          6.676258
+        ],
+        "texture": [
+          156602,
+          4.374337,
+          4.386316
+        ],
+        "smooth": [
+          109729,
+          2.397782,
+          2.392493
+        ]
+      },
+      "old_sha256": "11e5965b24d818730ff1edd8c6a75552b367d10539d318dc8652455e16d38578",
+      "new_sha256": "6ca8dd5c840a00e9fb774133a38f759e841dbb209e5b92796134894272095d18"
+    },
+    {
+      "group": "dense",
+      "s2": 80,
+      "files": 32,
+      "unique_sha256": 31,
+      "source_bytes": 1300489,
+      "old": 226666,
+      "new": 225610,
+      "saving": 1056,
+      "saving_pct": 0.4659,
+      "base_seconds": 5.8236,
+      "local_seconds": 6.7715,
+      "changed": 14,
+      "exact": 0,
+      "base_s2": [
+        83.660545,
+        80.679727
+      ],
+      "local_s2": [
+        83.690768,
+        80.679727
+      ],
+      "min_delta": -0.462338,
+      "lower": 5,
+      "higher": 9,
+      "region": {
+        "stroke": [
+          33935,
+          8.657931,
+          8.659316
+        ],
+        "contour": [
+          161588,
+          6.630147,
+          6.659357
+        ],
+        "texture": [
+          156602,
+          4.356509,
+          4.368488
+        ],
+        "smooth": [
+          109729,
+          2.386886,
+          2.381597
+        ]
+      },
+      "old_sha256": "70ddb929a2c5435ed4ac36a4d55603a6816ae1b7aaf05d2744885c1f08cbf102",
+      "new_sha256": "a20c823c4a10d0147aa05fd43fd3f40b0b4dbbb5bc83ccb138f63421a915586a"
+    },
+    {
+      "group": "dense",
+      "s2": 85,
+      "files": 32,
+      "unique_sha256": 31,
+      "source_bytes": 1300489,
+      "old": 264948,
+      "new": 263776,
+      "saving": 1172,
+      "saving_pct": 0.4424,
+      "base_seconds": 8.3944,
+      "local_seconds": 9.9565,
+      "changed": 13,
+      "exact": 0,
+      "base_s2": [
+        85.980335,
+        85.028368
+      ],
+      "local_s2": [
+        85.992581,
+        85.028368
+      ],
+      "min_delta": -0.462338,
+      "lower": 5,
+      "higher": 8,
+      "region": {
+        "stroke": [
+          33935,
+          7.942776,
+          7.948441
+        ],
+        "contour": [
+          161588,
+          6.05131,
+          6.072388
+        ],
+        "texture": [
+          156602,
+          3.873943,
+          3.882631
+        ],
+        "smooth": [
+          109729,
+          2.137422,
+          2.125789
+        ]
+      },
+      "old_sha256": "01b34b83c834e473450fe48aeafde1c04da8de7d5349607d8404ca704f1ecaab",
+      "new_sha256": "6e7fea9e9864f525aa34955389b19862925501e2fcc400716701954fb2dca18b"
+    },
+    {
+      "group": "dense",
+      "s2": 90,
+      "files": 32,
+      "unique_sha256": 31,
+      "source_bytes": 1300489,
+      "old": 415614,
+      "new": 414808,
+      "saving": 806,
+      "saving_pct": 0.1939,
+      "base_seconds": 8.1231,
+      "local_seconds": 9.8174,
+      "changed": 11,
+      "exact": 1,
+      "base_s2": [
+        91.912183,
+        90.043339
+      ],
+      "local_s2": [
+        91.8956,
+        90.051119
+      ],
+      "min_delta": -0.330621,
+      "lower": 6,
+      "higher": 5,
+      "region": {
+        "stroke": [
+          33935,
+          6.177718,
+          6.168527
+        ],
+        "contour": [
+          161588,
+          4.348893,
+          4.372245
+        ],
+        "texture": [
+          156602,
+          2.45542,
+          2.470583
+        ],
+        "smooth": [
+          109729,
+          1.3531,
+          1.354359
+        ]
+      },
+      "old_sha256": "64c8bd7183d9390bb1c9b55fb80c6c6b7c395ee418a95c7fdc39b722c7724e46",
+      "new_sha256": "10083fde861ed7d0af57f3b03ba2e1c10744e272b0715c635d1d961a3ce2de14"
+    }
+  ],
+  "uniform_control": {
+    "method": "Fixed Q80. Change prepare() input map to Texture for all pixels. Identical after-decode regional checks, S2 guard and search options. Excludes game and repeated subset.",
+    "groups": {
+      "icons": {
+        "uniform_bytes": 1494508,
+        "local_bytes": 1492556,
+        "saved": 1952,
+        "uniform_s2": [
+          84.475918,
+          72.805602
+        ],
+        "local_s2": [
+          84.49624,
+          72.944263
+        ],
+        "uniform_seconds": 39.8851
+      },
+      "kodak": {
+        "uniform_bytes": 558152,
+        "local_bytes": 556504,
+        "saved": 1648,
+        "uniform_s2": [
+          77.75411,
+          75.064314
+        ],
+        "local_s2": [
+          77.648098,
+          74.903679
+        ],
+        "uniform_seconds": 1.838
+      },
+      "heldout": {
+        "uniform_bytes": 827908,
+        "local_bytes": 829328,
+        "saved": -1420,
+        "uniform_s2": [
+          73.450268,
+          69.653116
+        ],
+        "local_s2": [
+          73.400714,
+          67.854771
+        ],
+        "uniform_seconds": 5.1102
+      },
+      "skimage": {
+        "uniform_bytes": 102118,
+        "local_bytes": 101706,
+        "saved": 412,
+        "uniform_s2": [
+          79.264518,
+          76.78626
+        ],
+        "local_s2": [
+          79.483518,
+          77.321665
+        ],
+        "uniform_seconds": 0.8944
+      },
+      "text": {
+        "uniform_bytes": 23116,
+        "local_bytes": 23262,
+        "saved": -146,
+        "uniform_s2": [
+          80.392547,
+          77.608939
+        ],
+        "local_s2": [
+          80.472367,
+          77.930932
+        ],
+        "uniform_seconds": 0.1979
+      }
+    },
+    "uniform_total": 3005802,
+    "local_total": 3003356,
+    "saved": 2446
+  }
+}

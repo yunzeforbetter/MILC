@@ -1,0 +1,1004 @@
+{
+  "date": "2026-12-21",
+  "platform": "Windows x64",
+  "rust": "1.97.1",
+  "gpu": false,
+  "previous_sha256": "c6ceedabea3c544227c30f34aef6eea742241f6b2dbdbff0d087d58fc592353b",
+  "current_sha256": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+  "gui_sha256": "ee6ebaea10b03e043f129cfa6342665ad10f81cdf344af88beef4b050be34ec4",
+  "level": "bytes",
+  "threads": 1,
+  "memory_mib": 2048,
+  "no_resume": true,
+  "built_in_verify": false,
+  "post_decode": "Relative paths, lengths, SHA-256 and streaming byte comparison with source.",
+  "comparison": "Compare each whole archive against retained prior CLI output and its recorded SHA-256.",
+  "reference": "lossless-speed.json",
+  "real_datasets": [
+    "icons",
+    "game",
+    "kodak",
+    "heldout",
+    "skimage",
+    "graf"
+  ],
+  "real_totals": {
+    "files": 759,
+    "source_bytes": 27569575,
+    "archive_bytes": 13674497
+  },
+  "groups": [
+    {
+      "dataset": "icons",
+      "files": 283,
+      "source_bytes": 8589529,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "shared_bases": true,
+      "archive_bytes": 3669768,
+      "archive_sha256": "a8ad323ec4a9fc873ff31ee0b6fe2e35207a16adc9eb91b8aa4b2d237a2f88a2",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 507.061,
+      "decode_s": 178.073
+    },
+    {
+      "dataset": "game",
+      "files": 447,
+      "source_bytes": 159436,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "shared_bases": true,
+      "archive_bytes": 84672,
+      "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 63.918,
+      "decode_s": 1.458
+    },
+    {
+      "dataset": "kodak",
+      "files": 6,
+      "source_bytes": 4620637,
+      "manifest_sha256": "449769d53fbeb61a4c7b5e25fb725ccffa4ce45f09a38932c12edc71a8529d70",
+      "shared_bases": false,
+      "archive_bytes": 2293736,
+      "archive_sha256": "1aab5b30d17ad82ed4c62000e9d87ff28193519d611fa1dd4e34fa764edb7132",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 102.391,
+      "decode_s": 65.195
+    },
+    {
+      "dataset": "heldout",
+      "files": 18,
+      "source_bytes": 10773668,
+      "manifest_sha256": "26c6e66ec67f68e939eaadad1c39aaa2381aaad8964173c85a837be73b85c844",
+      "shared_bases": false,
+      "archive_bytes": 5583201,
+      "archive_sha256": "a0e9df5a9f749bcad6b73ff6babac5a166ad0bf276a742520f6d5da30b3385d9",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 303.589,
+      "decode_s": 262.448
+    },
+    {
+      "dataset": "skimage",
+      "files": 3,
+      "source_bytes": 1498773,
+      "manifest_sha256": "1d55750a1299de24dfdaf0003e2b93a33d08a9b6ca494db535d4adde5e35f210",
+      "shared_bases": false,
+      "archive_bytes": 722767,
+      "archive_sha256": "da39235f03d20d5679bb3514a8dcbed3ee85e99a1ea5b598df4f9acea4e407b0",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 36.07,
+      "decode_s": 20.35
+    },
+    {
+      "dataset": "graf",
+      "files": 2,
+      "source_bytes": 1927532,
+      "manifest_sha256": "0f622c7e6c44dce3cd31258d4278b5205fd8655fd8ae140ce8c325a77f521975",
+      "shared_bases": false,
+      "archive_bytes": 1320353,
+      "archive_sha256": "d514449af85efdf9b347389ff7580f2e5f5abd327a3823cadfae9ba429c62b84",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 53.36,
+      "decode_s": 32.449
+    },
+    {
+      "dataset": "noise6",
+      "files": 6,
+      "source_bytes": 271500,
+      "manifest_sha256": "94013987330511228923177598cc306525737dca11795f96377eed3e245523cb",
+      "shared_bases": false,
+      "archive_bytes": 270771,
+      "archive_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 3.066,
+      "decode_s": 0.027
+    },
+    {
+      "dataset": "subset",
+      "files": 29,
+      "source_bytes": 841446,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "shared_bases": false,
+      "archive_bytes": 397465,
+      "archive_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 23.915,
+      "decode_s": 15.421
+    },
+    {
+      "dataset": "dense",
+      "files": 32,
+      "source_bytes": 1300489,
+      "manifest_sha256": "5a46a6118fe427b1f5166e330cb8af52264feeb608e04fca65c4b3b01d31104a",
+      "shared_bases": false,
+      "archive_bytes": 585268,
+      "archive_sha256": "90a9c63a6239fc22df74d58a4bb14dd0f03f27d455822d186c992470f0b892c5",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 38.018,
+      "decode_s": 19.972
+    },
+    {
+      "dataset": "sparse",
+      "files": 32,
+      "source_bytes": 617356,
+      "manifest_sha256": "a0bc0a5e8127f90e8ba5a1188f085f12d9f2ff10f5b2d820907c45acfbe6290b",
+      "shared_bases": false,
+      "archive_bytes": 249538,
+      "archive_sha256": "fc3146b4812b8be1a533da380a6c56de0fece92664c9cf0999e64871b74f3134",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 30.052,
+      "decode_s": 16.124
+    },
+    {
+      "dataset": "single",
+      "files": 1,
+      "source_bytes": 822712,
+      "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+      "shared_bases": false,
+      "archive_bytes": 454908,
+      "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+      "archive_byte_equal": true,
+      "source_byte_equal": true,
+      "encode_s": 12.998,
+      "decode_s": 11.893
+    }
+  ],
+  "timing": "ABBA per dataset, two runs per build. Paired runs performed sequentially, fixed CPU 8. Independent validation jobs ran on this machine. No speed estimate from the single-pass validation times.",
+  "cpu": "Intel Core i5-14600K",
+  "paired_cpu_index": 8,
+  "timing_totals": [
+    {
+      "speed": "max",
+      "groups": [
+        "single",
+        "subset"
+      ],
+      "files": 30,
+      "before_encode_s": 47.4385,
+      "after_encode_s": 37.501,
+      "encode_time_saved_pct": 20.95,
+      "encode_throughput_gain_pct": 26.5,
+      "before_decode_s": 30.9445,
+      "after_decode_s": 28.8665,
+      "decode_time_saved_pct": 6.72,
+      "decode_throughput_gain_pct": 7.2
+    },
+    {
+      "speed": "max",
+      "groups": [
+        "subset",
+        "game"
+      ],
+      "files": 476,
+      "before_encode_s": 96.6315,
+      "after_encode_s": 75.738,
+      "encode_time_saved_pct": 21.62,
+      "encode_throughput_gain_pct": 27.59,
+      "before_decode_s": 20.664,
+      "after_decode_s": 18.564,
+      "decode_time_saved_pct": 10.16,
+      "decode_throughput_gain_pct": 11.31
+    },
+    {
+      "speed": "max",
+      "groups": [
+        "single",
+        "subset",
+        "game"
+      ],
+      "files": 477,
+      "before_encode_s": 108.6425,
+      "after_encode_s": 87.6265,
+      "encode_time_saved_pct": 19.34,
+      "encode_throughput_gain_pct": 23.98,
+      "before_decode_s": 32.211,
+      "after_decode_s": 30.077,
+      "decode_time_saved_pct": 6.63,
+      "decode_throughput_gain_pct": 7.1
+    }
+  ],
+  "exploratory": [
+    {
+      "trial": "vectorPair",
+      "after_sha256": "b662f504901f73a795857b17a3c452d9e324de4a271c1659881923d8e46c254e",
+      "final_binary": false,
+      "groups": [
+        {
+          "speed": "max",
+          "dataset": "single",
+          "trials": [
+            {
+              "build": "before",
+              "encode_s": 14.713,
+              "decode_s": 10.777
+            },
+            {
+              "build": "after",
+              "encode_s": 10.77,
+              "decode_s": 10.262
+            },
+            {
+              "build": "after",
+              "encode_s": 10.708,
+              "decode_s": 10.601
+            },
+            {
+              "build": "before",
+              "encode_s": 10.864,
+              "decode_s": 10.28
+            }
+          ],
+          "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+          "encode_time_saved_pct": 16.03,
+          "decode_time_saved_pct": 0.92
+        },
+        {
+          "speed": "max",
+          "dataset": "subset",
+          "trials": [
+            {
+              "build": "before",
+              "encode_s": 25.83,
+              "decode_s": 13.827
+            },
+            {
+              "build": "after",
+              "encode_s": 20.65,
+              "decode_s": 13.651
+            },
+            {
+              "build": "after",
+              "encode_s": 20.34,
+              "decode_s": 13.49
+            },
+            {
+              "build": "before",
+              "encode_s": 25.555,
+              "decode_s": 14.886
+            }
+          ],
+          "archive_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+          "encode_time_saved_pct": 20.23,
+          "decode_time_saved_pct": 5.47
+        }
+      ]
+    },
+    {
+      "trial": "gamePair",
+      "after_sha256": "b662f504901f73a795857b17a3c452d9e324de4a271c1659881923d8e46c254e",
+      "final_binary": false,
+      "groups": [
+        {
+          "speed": "max",
+          "dataset": "game",
+          "trials": [
+            {
+              "build": "before",
+              "encode_s": 50.568,
+              "decode_s": 1.098
+            },
+            {
+              "build": "after",
+              "encode_s": 40.71,
+              "decode_s": 1.041
+            },
+            {
+              "build": "after",
+              "encode_s": 41.011,
+              "decode_s": 1.051
+            },
+            {
+              "build": "before",
+              "encode_s": 44.859,
+              "decode_s": 1.06
+            }
+          ],
+          "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+          "encode_time_saved_pct": 14.36,
+          "decode_time_saved_pct": 3.06
+        }
+      ]
+    }
+  ],
+  "exploratory_notes": "Intermediate build before scratch table reuse. Parallel ABBA trials pinned to CPU 8 (single, subset) and CPU 6 (game), excluded from final results.",
+  "timing_notes": "Totals are sums of group means for independent archives. First total repeats the original 30-file comparison. Second total covers the two asset collections. Third covers all distinct real timing groups. Noise is excluded.",
+  "paired": [
+    {
+      "dataset": "single",
+      "files": 1,
+      "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+      "source_bytes": 822712,
+      "archive_bytes": 454908,
+      "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": false,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 11.314,
+          "decode_s": 11.284
+        },
+        {
+          "build": "after",
+          "encode_s": 11.839,
+          "decode_s": 11.494
+        },
+        {
+          "build": "after",
+          "encode_s": 11.938,
+          "decode_s": 11.532
+        },
+        {
+          "build": "before",
+          "encode_s": 12.708,
+          "decode_s": 11.81
+        }
+      ],
+      "before_encode_s": 12.011,
+      "after_encode_s": 11.8885,
+      "encode_time_saved_pct": 1.02,
+      "before_decode_s": 11.547,
+      "after_decode_s": 11.513,
+      "decode_time_saved_pct": 0.29
+    },
+    {
+      "dataset": "subset",
+      "files": 29,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "source_bytes": 841446,
+      "archive_bytes": 397465,
+      "archive_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": false,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 29.442,
+          "decode_s": 16.141
+        },
+        {
+          "build": "after",
+          "encode_s": 25.04,
+          "decode_s": 15.195
+        },
+        {
+          "build": "after",
+          "encode_s": 26.185,
+          "decode_s": 19.512
+        },
+        {
+          "build": "before",
+          "encode_s": 41.413,
+          "decode_s": 22.654
+        }
+      ],
+      "before_encode_s": 35.427499999999995,
+      "after_encode_s": 25.612499999999997,
+      "encode_time_saved_pct": 27.7,
+      "before_decode_s": 19.3975,
+      "after_decode_s": 17.3535,
+      "decode_time_saved_pct": 10.54
+    },
+    {
+      "dataset": "noise6",
+      "files": 6,
+      "manifest_sha256": "94013987330511228923177598cc306525737dca11795f96377eed3e245523cb",
+      "source_bytes": 271500,
+      "archive_bytes": 270771,
+      "archive_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": false,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 4.55,
+          "decode_s": 0.033
+        },
+        {
+          "build": "after",
+          "encode_s": 3.653,
+          "decode_s": 0.03
+        },
+        {
+          "build": "after",
+          "encode_s": 3.59,
+          "decode_s": 0.029
+        },
+        {
+          "build": "before",
+          "encode_s": 3.928,
+          "decode_s": 0.03
+        }
+      ],
+      "before_encode_s": 4.239,
+      "after_encode_s": 3.6215,
+      "encode_time_saved_pct": 14.57,
+      "before_decode_s": 0.0315,
+      "after_decode_s": 0.0295,
+      "decode_time_saved_pct": 6.35
+    },
+    {
+      "dataset": "game",
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "source_bytes": 159436,
+      "archive_bytes": 84672,
+      "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": true,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 69.269,
+          "decode_s": 1.347
+        },
+        {
+          "build": "after",
+          "encode_s": 50.128,
+          "decode_s": 1.212
+        },
+        {
+          "build": "after",
+          "encode_s": 50.123,
+          "decode_s": 1.209
+        },
+        {
+          "build": "before",
+          "encode_s": 53.139,
+          "decode_s": 1.186
+        }
+      ],
+      "before_encode_s": 61.20400000000001,
+      "after_encode_s": 50.1255,
+      "encode_time_saved_pct": 18.1,
+      "before_decode_s": 1.2665,
+      "after_decode_s": 1.2105000000000001,
+      "decode_time_saved_pct": 4.42
+    }
+  ],
+  "paired_with_readback": [
+    {
+      "dataset": "subset",
+      "files": 29,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "source_bytes": 841446,
+      "archive_bytes": 397465,
+      "archive_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": false,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 45.454,
+          "decode_s": 15.7
+        },
+        {
+          "build": "after",
+          "encode_s": 54.18,
+          "decode_s": 25.605
+        },
+        {
+          "build": "after",
+          "encode_s": 57.306,
+          "decode_s": 21.554
+        },
+        {
+          "build": "before",
+          "encode_s": 58.441,
+          "decode_s": 16.749
+        }
+      ],
+      "before_encode_s": 51.947500000000005,
+      "after_encode_s": 55.742999999999995,
+      "encode_time_saved_pct": -7.31,
+      "before_decode_s": 16.2245,
+      "after_decode_s": 23.5795,
+      "decode_time_saved_pct": -45.33,
+      "threads": 1,
+      "logical_cpus": [
+        6
+      ],
+      "built_in_verify": true
+    },
+    {
+      "dataset": "game",
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "source_bytes": 159436,
+      "archive_bytes": 84672,
+      "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": true,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 56.742,
+          "decode_s": 1.224
+        },
+        {
+          "build": "after",
+          "encode_s": 44.437,
+          "decode_s": 1.159
+        },
+        {
+          "build": "after",
+          "encode_s": 55.135,
+          "decode_s": 1.503
+        },
+        {
+          "build": "before",
+          "encode_s": 62.186,
+          "decode_s": 1.541
+        }
+      ],
+      "before_encode_s": 59.464,
+      "after_encode_s": 49.786,
+      "encode_time_saved_pct": 16.28,
+      "before_decode_s": 1.3824999999999998,
+      "after_decode_s": 1.331,
+      "decode_time_saved_pct": 3.73,
+      "threads": 1,
+      "logical_cpus": [
+        6
+      ],
+      "built_in_verify": true
+    },
+    {
+      "dataset": "subset",
+      "files": 29,
+      "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+      "source_bytes": 841446,
+      "archive_bytes": 400915,
+      "archive_sha256": "51fc9647bbf768d74e30f6d2e566b0daee1209ea1557e7de088d6a43d6219422",
+      "byte_equal": true,
+      "speed": "max",
+      "shared_bases": false,
+      "archives_identical": true,
+      "trials": [
+        {
+          "build": "before",
+          "encode_s": 44.809,
+          "decode_s": 16.139
+        },
+        {
+          "build": "after",
+          "encode_s": 36.74,
+          "decode_s": 12.175
+        },
+        {
+          "build": "after",
+          "encode_s": 33.087,
+          "decode_s": 13.244
+        },
+        {
+          "build": "before",
+          "encode_s": 39.338,
+          "decode_s": 10.642
+        }
+      ],
+      "before_encode_s": 42.073499999999996,
+      "after_encode_s": 34.9135,
+      "encode_time_saved_pct": 17.02,
+      "before_decode_s": 13.3905,
+      "after_decode_s": 12.7095,
+      "decode_time_saved_pct": 5.09,
+      "threads": 2,
+      "logical_cpus": [
+        0,
+        10
+      ],
+      "built_in_verify": true
+    }
+  ],
+  "readback_totals": {
+    "groups": [
+      "subset",
+      "game"
+    ],
+    "threads": 1,
+    "files": 476,
+    "before_encode_s": 111.4115,
+    "after_encode_s": 105.529,
+    "encode_time_saved_pct": 5.28
+  },
+  "primary_measurement": {
+    "timing": "After other MILC jobs finished, ABBA, CPU 8. Encode wall time includes built-in source verification. Separate unpack is also checked. Times exclude the final independent source-byte comparison.",
+    "threads": 1,
+    "logical_cpu": 8,
+    "built_in_verify": true,
+    "paired": [
+      {
+        "dataset": "single",
+        "files": 1,
+        "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+        "source_bytes": 822712,
+        "archive_bytes": 454908,
+        "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+        "byte_equal": true,
+        "speed": "max",
+        "shared_bases": false,
+        "archives_identical": true,
+        "trials": [
+          {
+            "build": "before",
+            "encode_s": 34.932,
+            "decode_s": 14.747
+          },
+          {
+            "build": "after",
+            "encode_s": 34.23,
+            "decode_s": 10.954
+          },
+          {
+            "build": "after",
+            "encode_s": 21.526,
+            "decode_s": 10.681
+          },
+          {
+            "build": "before",
+            "encode_s": 21.949,
+            "decode_s": 11.758
+          }
+        ],
+        "before_encode_s": 28.4405,
+        "after_encode_s": 27.878,
+        "encode_time_saved_pct": 1.98,
+        "before_decode_s": 13.2525,
+        "after_decode_s": 10.817499999999999,
+        "decode_time_saved_pct": 18.37
+      },
+      {
+        "dataset": "subset",
+        "files": 29,
+        "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+        "source_bytes": 841446,
+        "archive_bytes": 397465,
+        "archive_sha256": "5c2bd0d5ead24c1ce7d77fb4d31c7d759e66d1d4951ab94d3cb37ad10378458d",
+        "byte_equal": true,
+        "speed": "max",
+        "shared_bases": false,
+        "archives_identical": true,
+        "trials": [
+          {
+            "build": "before",
+            "encode_s": 41.858,
+            "decode_s": 14.042
+          },
+          {
+            "build": "after",
+            "encode_s": 34.475,
+            "decode_s": 13.224
+          },
+          {
+            "build": "after",
+            "encode_s": 33.233,
+            "decode_s": 13.344
+          },
+          {
+            "build": "before",
+            "encode_s": 38.864,
+            "decode_s": 13.494
+          }
+        ],
+        "before_encode_s": 40.361,
+        "after_encode_s": 33.854,
+        "encode_time_saved_pct": 16.12,
+        "before_decode_s": 13.768,
+        "after_decode_s": 13.283999999999999,
+        "decode_time_saved_pct": 3.52
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "source_bytes": 159436,
+        "archive_bytes": 84672,
+        "archive_sha256": "f4cc5923001e8dcec3712b6882f3f26006d0056210de604db9a961bc79b095ae",
+        "byte_equal": true,
+        "speed": "max",
+        "shared_bases": true,
+        "archives_identical": true,
+        "trials": [
+          {
+            "build": "before",
+            "encode_s": 44.439,
+            "decode_s": 1.081
+          },
+          {
+            "build": "after",
+            "encode_s": 38.332,
+            "decode_s": 1.053
+          },
+          {
+            "build": "after",
+            "encode_s": 39.348,
+            "decode_s": 1.061
+          },
+          {
+            "build": "before",
+            "encode_s": 44.973,
+            "decode_s": 1.037
+          }
+        ],
+        "before_encode_s": 44.706,
+        "after_encode_s": 38.84,
+        "encode_time_saved_pct": 13.12,
+        "before_decode_s": 1.059,
+        "after_decode_s": 1.057,
+        "decode_time_saved_pct": 0.19
+      }
+    ],
+    "totals": [
+      {
+        "speed": "max",
+        "groups": [
+          "single",
+          "subset"
+        ],
+        "files": 30,
+        "before_encode_s": 68.8015,
+        "after_encode_s": 61.732,
+        "encode_time_saved_pct": 10.28,
+        "encode_throughput_gain_pct": 11.45,
+        "before_decode_s": 27.0205,
+        "after_decode_s": 24.1015,
+        "decode_time_saved_pct": 10.8,
+        "decode_throughput_gain_pct": 12.11
+      },
+      {
+        "speed": "max",
+        "groups": [
+          "subset",
+          "game"
+        ],
+        "files": 476,
+        "before_encode_s": 85.067,
+        "after_encode_s": 72.694,
+        "encode_time_saved_pct": 14.55,
+        "encode_throughput_gain_pct": 17.02,
+        "before_decode_s": 14.827,
+        "after_decode_s": 14.341,
+        "decode_time_saved_pct": 3.28,
+        "decode_throughput_gain_pct": 3.39
+      },
+      {
+        "speed": "max",
+        "groups": [
+          "single",
+          "subset",
+          "game"
+        ],
+        "files": 477,
+        "before_encode_s": 113.5075,
+        "after_encode_s": 100.572,
+        "encode_time_saved_pct": 11.4,
+        "encode_throughput_gain_pct": 12.86,
+        "before_decode_s": 28.0795,
+        "after_decode_s": 25.1585,
+        "decode_time_saved_pct": 10.4,
+        "decode_throughput_gain_pct": 11.61
+      }
+    ]
+  },
+  "compatibility": {
+    "cases": [
+      {
+        "case": "single",
+        "files": 1,
+        "archive_bytes": 526,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "fast",
+        "files": 11,
+        "archive_bytes": 2812,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "mixed",
+        "files": 11,
+        "archive_bytes": 1768,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "balanced",
+        "files": 11,
+        "archive_bytes": 2476,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "high",
+        "files": 1,
+        "archive_bytes": 510,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "max",
+        "files": 1,
+        "archive_bytes": 323,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": true
+      },
+      {
+        "case": "pixel",
+        "files": 1,
+        "archive_bytes": 354,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "visual",
+        "files": 1,
+        "archive_bytes": 327,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-zero",
+        "files": 1,
+        "archive_bytes": 240,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      },
+      {
+        "case": "lossy-full",
+        "files": 1,
+        "archive_bytes": 296,
+        "archive_identical": true,
+        "cross_decode_equal": true,
+        "original_compared": false
+      }
+    ],
+    "constructed_legacy_containers": [
+      "MILC1",
+      "MILC2"
+    ],
+    "clean_rejections": 8,
+    "previous_sha256": "c6ceedabea3c544227c30f34aef6eea742241f6b2dbdbff0d087d58fc592353b",
+    "current_sha256": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa"
+  },
+  "block_checks": {
+    "dataset": "blocks",
+    "archive_sha256": "724d9b1fb35154aab75a40d99c48d7532d4e05c04fc3fdd1b04971577345ba17",
+    "files": 55,
+    "manifest_sha256": "e87a888361caba5f583a27c59ea80fcd8a0c55a92421cb57b7347deac4a84f8a",
+    "source_bytes": 2157132,
+    "byte_equal": true,
+    "executable_sha256": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+    "choices": [
+      "极限择优，跨图共享 721828 B，原候选 722035 B",
+      "极限择优，跨图共享 717953 B，原候选 718247 B"
+    ],
+    "archive_bytes": 2150522,
+    "rejected": [
+      "changed",
+      "truncated"
+    ]
+  },
+  "alternate_modes": {
+    "current_sha256": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+    "previous_sha256": "c6ceedabea3c544227c30f34aef6eea742241f6b2dbdbff0d087d58fc592353b",
+    "groups": [
+      {
+        "dataset": "dual",
+        "archive_sha256": "51fc9647bbf768d74e30f6d2e566b0daee1209ea1557e7de088d6a43d6219422",
+        "files": 29,
+        "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+        "source_bytes": 841446,
+        "byte_equal": true,
+        "threads": 2,
+        "multiscale": "shared",
+        "reference_identical": true,
+        "archive_bytes": 400915,
+        "encode_with_readback_s": 23.305
+      },
+      {
+        "dataset": "reset",
+        "archive_sha256": "6d7eb3d5a19b81b60f93d4b3babf91cab6966e353967672a6429cbaa733b75cc",
+        "files": 29,
+        "manifest_sha256": "fadeb4d2d91868cea5361ada7fd1315167b7ada7df8fb6090dcb3f8bf50d6f31",
+        "source_bytes": 841446,
+        "byte_equal": true,
+        "threads": 1,
+        "multiscale": "local",
+        "reference_identical": true,
+        "archive_bytes": 398333,
+        "encode_with_readback_s": 38.635
+      },
+      {
+        "dataset": "gated",
+        "archive_sha256": "906ae76db9c7e099cd0949802a7787a78a391671fb15ea42b962fa4cb49f134f",
+        "files": 1,
+        "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+        "source_bytes": 822712,
+        "byte_equal": true,
+        "threads": 1,
+        "multiscale": "off",
+        "reference_identical": true,
+        "archive_bytes": 459017,
+        "encode_with_readback_s": 21.129
+      }
+    ]
+  },
+  "previous_readback": {
+    "executable_sha256": "86fc0ef358d20d0af7e50361f8a5ca6078c8228336424aa1e47eead2bd0eeaaa",
+    "groups": [
+      {
+        "dataset": "single",
+        "archive_sha256": "5166768bc96af6a33c4383a94de35450a8c4892e7984258476a6292c9b537599",
+        "files": 1,
+        "manifest_sha256": "095b362330416bd7036b0a9ddc660f97f59e833bd0273e85f5da9c6277d4a7cd",
+        "source_bytes": 822712,
+        "byte_equal": true
+      },
+      {
+        "dataset": "noise6",
+        "archive_sha256": "978e0ce9470af19e47c6811e8492f58864d84989fce49edc68dc5fe1045cdcbd",
+        "files": 6,
+        "manifest_sha256": "94013987330511228923177598cc306525737dca11795f96377eed3e245523cb",
+        "source_bytes": 271500,
+        "byte_equal": true
+      }
+    ]
+  },
+  "tests": {
+    "normal": 151,
+    "additional": 2,
+    "failed": 0
+  }
+}

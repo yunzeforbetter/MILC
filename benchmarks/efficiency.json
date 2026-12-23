@@ -1,0 +1,916 @@
+{
+  "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+  "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+  "groups": [
+    {
+      "dataset": "icons",
+      "files": 283,
+      "source_bytes": 8589529,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "archive_bytes": 4240157,
+      "archive_sha256": "dad1cee8522b0ccd65c9b5265408df011f49622003f237c4d5da4ddc764002bf",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 137.415,
+      "current_encode_s": 114.828,
+      "previous_decode_s": 66.382,
+      "current_decode_s": 54.956,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "game",
+      "files": 447,
+      "source_bytes": 159436,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_bytes": 85155,
+      "archive_sha256": "71e11a30df6563077e441f01b4ecdc7df314a40746d0d164504cd9f09e236eb3",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 3.019,
+      "current_encode_s": 2.835,
+      "previous_decode_s": 1.391,
+      "current_decode_s": 1.288,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "silk",
+      "files": 1001,
+      "source_bytes": 1046786,
+      "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+      "archive_bytes": 195002,
+      "archive_sha256": "3d42bee7395b51888c180e3439654e39cd3536a299ac9e9cdf0e9e4f9373c983",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 7.746,
+      "current_encode_s": 7.014,
+      "previous_decode_s": 2.851,
+      "current_decode_s": 2.786,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "emoji512",
+      "files": 512,
+      "source_bytes": 465772,
+      "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+      "archive_bytes": 286405,
+      "archive_sha256": "632d732e92c2d2283ea5a76c8408b35a9f981c23121604cf290f67de7b4a57d7",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 12.057,
+      "current_encode_s": 11.159,
+      "previous_decode_s": 3.578,
+      "current_decode_s": 3.384,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "open512",
+      "files": 512,
+      "source_bytes": 906720,
+      "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+      "archive_bytes": 473958,
+      "archive_sha256": "25a9cf4d1dc181e519501ff308ecb2653219c3bc20d37995069dd95564620de3",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 11.055,
+      "current_encode_s": 9.614,
+      "previous_decode_s": 4.649,
+      "current_decode_s": 4.514,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "units",
+      "files": 394,
+      "source_bytes": 484561,
+      "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+      "archive_bytes": 170632,
+      "archive_sha256": "8e3e5d811722e755c3c262a2d80e70a09fcf84931cbf403f5bac52e70b187d8c",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 6.545,
+      "current_encode_s": 5.993,
+      "previous_decode_s": 2.757,
+      "current_decode_s": 2.734,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "tones",
+      "files": 1805,
+      "source_bytes": 1831983,
+      "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+      "archive_bytes": 824952,
+      "archive_sha256": "bce4ee83a1bb574112e96b27f4e209f7d294dd9f4d4cbe94cb7c1ed45c481da8",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 47.929,
+      "current_encode_s": 44.526,
+      "previous_decode_s": 11.464,
+      "current_decode_s": 10.599,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    },
+    {
+      "dataset": "tga",
+      "files": 64,
+      "source_bytes": 4871233,
+      "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+      "archive_bytes": 1470803,
+      "archive_sha256": "65298743e9501a09326f5f45db6f6dcac51dcd28d892a2b34508f9559f9beca7",
+      "identical_to_previous_run": true,
+      "identical_to_retained_archive": true,
+      "previous_encode_s": 3.736,
+      "current_encode_s": 3.725,
+      "previous_decode_s": 0.122,
+      "current_decode_s": 0.122,
+      "original_manifest_restored": true,
+      "new_reads_old_byte_equal": true,
+      "old_reads_new_byte_equal": true
+    }
+  ],
+  "primary": {
+    "files": 3149,
+    "source_bytes": 11652804,
+    "archive_bytes": 5451309,
+    "previous_encode_s": 177.837,
+    "current_encode_s": 151.443,
+    "previous_decode_s": 81.608,
+    "current_decode_s": 69.662,
+    "encode_reduction_pct": 14.84,
+    "decode_reduction_pct": 14.64
+  },
+  "all_runs_including_supplements": {
+    "files": 5018,
+    "source_bytes": 18356020,
+    "archive_bytes": 7747064,
+    "previous_encode_s": 229.502,
+    "current_encode_s": 199.694,
+    "previous_decode_s": 93.194,
+    "current_decode_s": 80.383,
+    "encode_reduction_pct": 12.99,
+    "decode_reduction_pct": 13.75
+  },
+  "date": "2026-12-19",
+  "environment": {
+    "os": "Windows x64 10.0.26300",
+    "rustc": "1.97.1",
+    "release": true,
+    "logical_processors": 20,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1",
+    "threads": 1,
+    "memory_mib": 2048,
+    "flags": "--level bytes --speed balanced --shared-bases --threads 1 --memory-mib 2048 --no-resume --no-verify",
+    "separate_decompression": true
+  },
+  "gui_sha256": "20dfcdd3a2028059c4a4c9c910359bfdd11f5dce93feb71485935f9305a8f3c0",
+  "timing": "Seconds per process, last complete old run by dataset plus new run. Primary is the first six rows. Two extra series are not part of primary. Previous full run overlaps a build on icons; latest old four-group repeat used to avoid this overlap.",
+  "all_previous_runs": [
+    [
+      {
+        "dataset": "game",
+        "encode_s": 3.092,
+        "decode_s": 1.321,
+        "archive_bytes": 85155
+      },
+      {
+        "dataset": "open512",
+        "encode_s": 10.514,
+        "decode_s": 4.609,
+        "archive_bytes": 473958
+      },
+      {
+        "dataset": "units",
+        "encode_s": 6.366,
+        "decode_s": 2.841,
+        "archive_bytes": 170632
+      },
+      {
+        "dataset": "silk",
+        "encode_s": 7.746,
+        "decode_s": 2.851,
+        "archive_bytes": 195002
+      },
+      {
+        "dataset": "emoji512",
+        "encode_s": 12.057,
+        "decode_s": 3.578,
+        "archive_bytes": 286405
+      },
+      {
+        "dataset": "tones",
+        "encode_s": 47.929,
+        "decode_s": 11.464,
+        "archive_bytes": 824952
+      },
+      {
+        "dataset": "tga",
+        "encode_s": 3.736,
+        "decode_s": 0.122,
+        "archive_bytes": 1470803
+      },
+      {
+        "dataset": "icons",
+        "encode_s": 144.811,
+        "decode_s": 69.47,
+        "archive_bytes": 4240157
+      }
+    ],
+    [
+      {
+        "dataset": "icons",
+        "encode_s": 137.415,
+        "decode_s": 66.382,
+        "archive_bytes": 4240157
+      },
+      {
+        "dataset": "game",
+        "encode_s": 3.019,
+        "decode_s": 1.391,
+        "archive_bytes": 85155
+      },
+      {
+        "dataset": "open512",
+        "encode_s": 11.055,
+        "decode_s": 4.649,
+        "archive_bytes": 473958
+      },
+      {
+        "dataset": "units",
+        "encode_s": 6.545,
+        "decode_s": 2.757,
+        "archive_bytes": 170632
+      }
+    ]
+  ],
+  "tests": {
+    "ordinary": 119,
+    "optional": 2,
+    "compatibility": {
+      "cases": [
+        {
+          "case": "single",
+          "files": 1,
+          "archive_bytes": 526,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "fast",
+          "files": 11,
+          "archive_bytes": 2812,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "mixed",
+          "files": 11,
+          "archive_bytes": 1768,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "balanced",
+          "files": 11,
+          "archive_bytes": 2476,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "high",
+          "files": 1,
+          "archive_bytes": 510,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "max",
+          "files": 1,
+          "archive_bytes": 323,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": true
+        },
+        {
+          "case": "pixel",
+          "files": 1,
+          "archive_bytes": 354,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": false
+        },
+        {
+          "case": "visual",
+          "files": 1,
+          "archive_bytes": 327,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": false
+        },
+        {
+          "case": "lossy-zero",
+          "files": 1,
+          "archive_bytes": 240,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": false
+        },
+        {
+          "case": "lossy-full",
+          "files": 1,
+          "archive_bytes": 296,
+          "archive_identical": true,
+          "cross_decode_equal": true,
+          "original_compared": false
+        }
+      ],
+      "constructed_legacy_containers": [
+        "MILC1",
+        "MILC2"
+      ],
+      "clean_rejections": 8,
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7"
+    },
+    "png_replay": {
+      "dataset": "decisions",
+      "archive_sha256": "77e0cde1f0e3d8338e638bf9e0a7447f7e0660e3d38439349b190863f6ccbbc7",
+      "files": 128,
+      "manifest_sha256": "820538bd0afc349e10249d0b992879a95bc82b364778fa4e7a331df02d887f2a",
+      "source_bytes": 123694,
+      "byte_equal": true,
+      "executable_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "archive_bytes": 59096,
+      "invalid_text_crcs": 32,
+      "factor": false,
+      "joint": true,
+      "diagnostics": [
+        "PNG 联合建模 可回放动态头 101，调色板 128",
+        "PNG 联合决策 1，候选 18952 B，已有 21419 B",
+        "PNG 联合决策 3，候选 19688 B，已有 18952 B"
+      ]
+    }
+  },
+  "paired_runs": {
+    "default-game": {
+      "shared_bases": false,
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_sha256": "8a1e3e4a6aa940aaf6ceb0678ca5155c38a914744528f8950c1afa6912025cbc",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.3936,
+              "peak_working_set_bytes": 116686848
+            },
+            "decode": {
+              "seconds": 0.6077,
+              "peak_working_set_bytes": 109060096
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.6505,
+              "peak_working_set_bytes": 49438720
+            },
+            "decode": {
+              "seconds": 0.583,
+              "peak_working_set_bytes": 41586688
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.7089,
+              "peak_working_set_bytes": 48672768
+            },
+            "decode": {
+              "seconds": 0.5984,
+              "peak_working_set_bytes": 41627648
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.3971,
+              "peak_working_set_bytes": 116113408
+            },
+            "decode": {
+              "seconds": 0.5901,
+              "peak_working_set_bytes": 109064192
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": null
+    },
+    "recheck-game": {
+      "shared_bases": false,
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_sha256": "8a1e3e4a6aa940aaf6ceb0678ca5155c38a914744528f8950c1afa6912025cbc",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.4021,
+              "peak_working_set_bytes": 116670464
+            },
+            "decode": {
+              "seconds": 0.5888,
+              "peak_working_set_bytes": 109125632
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.3747,
+              "peak_working_set_bytes": 48873472
+            },
+            "decode": {
+              "seconds": 0.5868,
+              "peak_working_set_bytes": 41574400
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.6703,
+              "peak_working_set_bytes": 48422912
+            },
+            "decode": {
+              "seconds": 0.5906,
+              "peak_working_set_bytes": 41594880
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.4188,
+              "peak_working_set_bytes": 116539392
+            },
+            "decode": {
+              "seconds": 0.6051,
+              "peak_working_set_bytes": 109076480
+            }
+          }
+        },
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.7159,
+              "peak_working_set_bytes": 116670464
+            },
+            "decode": {
+              "seconds": 0.5976,
+              "peak_working_set_bytes": 109170688
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.3671,
+              "peak_working_set_bytes": 48656384
+            },
+            "decode": {
+              "seconds": 0.5904,
+              "peak_working_set_bytes": 41611264
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.6442,
+              "peak_working_set_bytes": 48680960
+            },
+            "decode": {
+              "seconds": 0.5845,
+              "peak_working_set_bytes": 41578496
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.4113,
+              "peak_working_set_bytes": 116072448
+            },
+            "decode": {
+              "seconds": 0.6216,
+              "peak_working_set_bytes": 109146112
+            }
+          }
+        },
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.6842,
+              "peak_working_set_bytes": 116158464
+            },
+            "decode": {
+              "seconds": 0.6296,
+              "peak_working_set_bytes": 109199360
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.365,
+              "peak_working_set_bytes": 48865280
+            },
+            "decode": {
+              "seconds": 0.5904,
+              "peak_working_set_bytes": 41533440
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.6283,
+              "peak_working_set_bytes": 48435200
+            },
+            "decode": {
+              "seconds": 0.5855,
+              "peak_working_set_bytes": 41553920
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.4056,
+              "peak_working_set_bytes": 116207616
+            },
+            "decode": {
+              "seconds": 0.611,
+              "peak_working_set_bytes": 109195264
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": null
+    },
+    "pinned-game": {
+      "shared_bases": false,
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_sha256": "8a1e3e4a6aa940aaf6ceb0678ca5155c38a914744528f8950c1afa6912025cbc",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.3973,
+              "peak_working_set_bytes": 116105216
+            },
+            "decode": {
+              "seconds": 0.5805,
+              "peak_working_set_bytes": 109117440
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.3594,
+              "peak_working_set_bytes": 48803840
+            },
+            "decode": {
+              "seconds": 0.5662,
+              "peak_working_set_bytes": 41574400
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.6312,
+              "peak_working_set_bytes": 48803840
+            },
+            "decode": {
+              "seconds": 0.5757,
+              "peak_working_set_bytes": 41590784
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.4194,
+              "peak_working_set_bytes": 116416512
+            },
+            "decode": {
+              "seconds": 0.6118,
+              "peak_working_set_bytes": 109191168
+            }
+          }
+        },
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.6515,
+              "peak_working_set_bytes": 116424704
+            },
+            "decode": {
+              "seconds": 0.589,
+              "peak_working_set_bytes": 109199360
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.3807,
+              "peak_working_set_bytes": 48553984
+            },
+            "decode": {
+              "seconds": 0.5675,
+              "peak_working_set_bytes": 41590784
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.6431,
+              "peak_working_set_bytes": 48795648
+            },
+            "decode": {
+              "seconds": 0.5714,
+              "peak_working_set_bytes": 41586688
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.3948,
+              "peak_working_set_bytes": 116432896
+            },
+            "decode": {
+              "seconds": 0.6096,
+              "peak_working_set_bytes": 109068288
+            }
+          }
+        },
+        {
+          "previous": {
+            "encode": {
+              "seconds": 1.6879,
+              "peak_working_set_bytes": 116420608
+            },
+            "decode": {
+              "seconds": 0.6066,
+              "peak_working_set_bytes": 109195264
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 1.3486,
+              "peak_working_set_bytes": 48738304
+            },
+            "decode": {
+              "seconds": 0.5714,
+              "peak_working_set_bytes": 41570304
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 1.5904,
+              "peak_working_set_bytes": 48795648
+            },
+            "decode": {
+              "seconds": 0.5765,
+              "peak_working_set_bytes": 41570304
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 1.4068,
+              "peak_working_set_bytes": 116428800
+            },
+            "decode": {
+              "seconds": 0.6121,
+              "peak_working_set_bytes": 109187072
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": 4
+    },
+    "default-emoji": {
+      "shared_bases": false,
+      "files": 512,
+      "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+      "archive_sha256": "71b830225721ccbedb58e0c823cccf2a97958f84291163c083487262f7b55547",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 6.2704,
+              "peak_working_set_bytes": 119599104
+            },
+            "decode": {
+              "seconds": 1.1619,
+              "peak_working_set_bytes": 103653376
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 5.8953,
+              "peak_working_set_bytes": 51658752
+            },
+            "decode": {
+              "seconds": 1.0206,
+              "peak_working_set_bytes": 36093952
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 6.1418,
+              "peak_working_set_bytes": 51662848
+            },
+            "decode": {
+              "seconds": 1.0072,
+              "peak_working_set_bytes": 36048896
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 6.2577,
+              "peak_working_set_bytes": 119578624
+            },
+            "decode": {
+              "seconds": 1.1551,
+              "peak_working_set_bytes": 103636992
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": null
+    },
+    "default-icons": {
+      "shared_bases": false,
+      "files": 283,
+      "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+      "archive_sha256": "25a4fe7607b01386bead62e1a10697836b95c86a91825f1b87ecb5df87e7db55",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 21.1171,
+              "peak_working_set_bytes": 143908864
+            },
+            "decode": {
+              "seconds": 17.1164,
+              "peak_working_set_bytes": 122806272
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 20.9723,
+              "peak_working_set_bytes": 77791232
+            },
+            "decode": {
+              "seconds": 16.7629,
+              "peak_working_set_bytes": 55451648
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": null
+    },
+    "shared-game": {
+      "shared_bases": true,
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_sha256": "71e11a30df6563077e441f01b4ecdc7df314a40746d0d164504cd9f09e236eb3",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 3.0315,
+              "peak_working_set_bytes": 136687616
+            },
+            "decode": {
+              "seconds": 1.3505,
+              "peak_working_set_bytes": 130809856
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 2.8826,
+              "peak_working_set_bytes": 67104768
+            },
+            "decode": {
+              "seconds": 1.2532,
+              "peak_working_set_bytes": 62939136
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 3.1191,
+              "peak_working_set_bytes": 67596288
+            },
+            "decode": {
+              "seconds": 1.2915,
+              "peak_working_set_bytes": 63008768
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 3.0479,
+              "peak_working_set_bytes": 136679424
+            },
+            "decode": {
+              "seconds": 1.2789,
+              "peak_working_set_bytes": 130813952
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "affinity_mask": null
+    },
+    "earlier-shared-game": {
+      "files": 447,
+      "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+      "archive_sha256": "71e11a30df6563077e441f01b4ecdc7df314a40746d0d164504cd9f09e236eb3",
+      "byte_equal": true,
+      "pairs": [
+        {
+          "previous": {
+            "encode": {
+              "seconds": 3.0452,
+              "peak_working_set_bytes": 136343552
+            },
+            "decode": {
+              "seconds": 1.2897,
+              "peak_working_set_bytes": 131002368
+            }
+          },
+          "current": {
+            "encode": {
+              "seconds": 2.8058,
+              "peak_working_set_bytes": 67493888
+            },
+            "decode": {
+              "seconds": 1.2805,
+              "peak_working_set_bytes": 62939136
+            }
+          }
+        },
+        {
+          "current": {
+            "encode": {
+              "seconds": 3.108,
+              "peak_working_set_bytes": 67411968
+            },
+            "decode": {
+              "seconds": 1.26,
+              "peak_working_set_bytes": 62898176
+            }
+          },
+          "previous": {
+            "encode": {
+              "seconds": 3.093,
+              "peak_working_set_bytes": 136482816
+            },
+            "decode": {
+              "seconds": 1.5604,
+              "peak_working_set_bytes": 131452928
+            }
+          }
+        }
+      ],
+      "previous_sha256": "8fb246d0d849e32f37863af309e68efe41ab958b59684fa50c523cf4da3e7d39",
+      "current_sha256": "00076e46b3d11ed0761a7e18bbbe9e161bcdd72bc20589a4bc2821738e5406b7",
+      "shared_bases": true
+    }
+  }
+}

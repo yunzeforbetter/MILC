@@ -1,0 +1,833 @@
+{
+  "date": "2026-12-19",
+  "platform": "Windows x64",
+  "options": [
+    "--level",
+    "bytes",
+    "--speed",
+    "balanced",
+    "--shared-bases",
+    "--threads",
+    "1",
+    "--memory-mib",
+    "2048",
+    "--no-resume",
+    "--no-verify"
+  ],
+  "timing_note": "Exploratory runs overlapped with builds and other trials. Times are not controlled speed comparisons. Only sequential_timing was measured separately, old program first, one run per group.",
+  "validation": "Fresh independent extraction and exact comparison of relative paths, lengths, SHA-256. The TGA group is derived and the tones group can overlap with emoji512.",
+  "columns": [
+    "previous",
+    "local",
+    "fixed",
+    "aligned",
+    "full"
+  ],
+  "primary": {
+    "datasets": [
+      "icons",
+      "game",
+      "silk",
+      "emoji512",
+      "open512"
+    ],
+    "files": 2755,
+    "source_bytes": 11168243,
+    "archive_bytes": [
+      5498730,
+      5493859,
+      5483362,
+      5449676,
+      5440303
+    ],
+    "saved_bytes": 58427,
+    "gain_pct": 1.0626,
+    "from_source_pct": 51.2877
+  },
+  "with_units": {
+    "datasets": [
+      "icons",
+      "game",
+      "silk",
+      "emoji512",
+      "open512",
+      "units"
+    ],
+    "files": 3149,
+    "source_bytes": 11652804,
+    "archive_bytes": [
+      5695075,
+      5690204,
+      5679707,
+      5646021,
+      5628846
+    ],
+    "saved_bytes": 66229,
+    "gain_pct": 1.1629,
+    "from_source_pct": 51.6954
+  },
+  "previous": {
+    "executable_sha256": "47de3adc9e8b9f3f2bb9cb5f1a65a7e3f8e2653565f3bec1fd514aa7e1ba13b7",
+    "groups": [
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4346253,
+        "encode_s": 57.148,
+        "decode_s": 24.302,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享"
+        ],
+        "archive_sha256": "c55a28e45d480d79ed67653d6510c02ff41cf80ad584605bb1f9a4f170b4bb3f"
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 92488,
+        "encode_s": 1.699,
+        "decode_s": 0.668,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享"
+        ],
+        "archive_sha256": "044868f327a4c40c4745fa227c0cd2722dd9ed5ab0a03368c4d2fd9cf28515a7"
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 5.953,
+        "decode_s": 1.415,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B"
+        ],
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5"
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 8.02,
+        "decode_s": 1.123,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B"
+        ],
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2"
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 535894,
+        "encode_s": 5.249,
+        "decode_s": 1.35,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B"
+        ],
+        "archive_sha256": "12a2c3e8d63a15bb0aa34b8937ae9e7b73eb9bc572c81a5c67a3f7ad66088398"
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 52.917,
+        "decode_s": 6.28,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B"
+        ],
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01"
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 1470803,
+        "encode_s": 4.404,
+        "decode_s": 0.221,
+        "verified": true,
+        "diagnostics": [
+          "TGA 分离前 XZ 1693044 B，原候选 2688339 B",
+          "TGA 分离 64 张，候选 1470256 B"
+        ],
+        "archive_sha256": "65298743e9501a09326f5f45db6f6dcac51dcd28d892a2b34508f9559f9beca7"
+      },
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 196345,
+        "encode_s": 2.844,
+        "decode_s": 0.863,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B"
+        ],
+        "archive_sha256": "0259a6e137c67f5a8d9b42d176bfe51671e5ef5d225e1d9faa8e4900aa376ae4"
+      }
+    ]
+  },
+  "current": {
+    "executable_sha256": "84853cbb6b097ec5d872d4c0eb38849f83eecffa745cd4074bdabfb3e8882511",
+    "groups": [
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 188543,
+        "encode_s": 4.253,
+        "decode_s": 0.915,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+          "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B"
+        ],
+        "archive_sha256": "46128d23dcc0b75f83698d695f57303ce65a9a6fc706fcc157d02ec484929fd7"
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 90953,
+        "encode_s": 2.022,
+        "decode_s": 0.685,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B"
+        ],
+        "archive_sha256": "33b9083d9aecd00b5146bbde3929945c8413b1f658070901d16a4ef8a38d6acd"
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 513387,
+        "encode_s": 7.841,
+        "decode_s": 1.827,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+          "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B"
+        ],
+        "archive_sha256": "2c3e2beba36fc76e790aa4ab2b93a9af782b595a958f5bd983b5ef28f3bed83b"
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 9.48,
+        "decode_s": 1.859,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+          "图块差分 达到 160418 B，停止多尺度试压"
+        ],
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5"
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 18.011,
+        "decode_s": 2.048,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+          "图块差分 达到 173941 B，停止多尺度试压"
+        ],
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2"
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4311868,
+        "encode_s": 92.546,
+        "decode_s": 31.582,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [0, 6, 30, 76, 75, 347]，错位 89，精确覆盖 264832 像素，预测命中 85237 像素，候选 4292135 B，已有 4326520 B"
+        ],
+        "archive_sha256": "a64aecc77f255e9f39523cabeddd1c965434434119d63e1d47594bd6e0bf5e6c"
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 59.719,
+        "decode_s": 6.529,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+          "图块差分 达到 470624 B，停止多尺度试压"
+        ],
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01"
+      },
+      {
+        "dataset": "tga",
+        "files": 64,
+        "source_bytes": 4871233,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770",
+        "archive_bytes": 1470803,
+        "encode_s": 4.981,
+        "decode_s": 0.141,
+        "verified": true,
+        "diagnostics": [
+          "TGA 分离前 XZ 1693044 B，原候选 2688339 B",
+          "TGA 分离 64 张，候选 1470256 B"
+        ],
+        "archive_sha256": "65298743e9501a09326f5f45db6f6dcac51dcd28d892a2b34508f9559f9beca7"
+      }
+    ]
+  },
+  "old_archives_read_by_current": {
+    "executable_sha256": "84853cbb6b097ec5d872d4c0eb38849f83eecffa745cd4074bdabfb3e8882511",
+    "groups": [
+      {
+        "dataset": "icons",
+        "archive_sha256": "c55a28e45d480d79ed67653d6510c02ff41cf80ad584605bb1f9a4f170b4bb3f",
+        "files": 283,
+        "verified": true,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3"
+      },
+      {
+        "dataset": "game",
+        "archive_sha256": "044868f327a4c40c4745fa227c0cd2722dd9ed5ab0a03368c4d2fd9cf28515a7",
+        "files": 447,
+        "verified": true,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993"
+      },
+      {
+        "dataset": "silk",
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5",
+        "files": 1001,
+        "verified": true,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61"
+      },
+      {
+        "dataset": "emoji512",
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2",
+        "files": 512,
+        "verified": true,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05"
+      },
+      {
+        "dataset": "open512",
+        "archive_sha256": "12a2c3e8d63a15bb0aa34b8937ae9e7b73eb9bc572c81a5c67a3f7ad66088398",
+        "files": 512,
+        "verified": true,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491"
+      },
+      {
+        "dataset": "tones",
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01",
+        "files": 1805,
+        "verified": true,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3"
+      },
+      {
+        "dataset": "tga",
+        "archive_sha256": "65298743e9501a09326f5f45db6f6dcac51dcd28d892a2b34508f9559f9beca7",
+        "files": 64,
+        "verified": true,
+        "manifest_sha256": "4b83697931663dda7b37183425b45677217af50df002d88e0f6b473593a95770"
+      },
+      {
+        "dataset": "units",
+        "archive_sha256": "0259a6e137c67f5a8d9b42d176bfe51671e5ef5d225e1d9faa8e4900aa376ae4",
+        "files": 394,
+        "verified": true,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768"
+      }
+    ]
+  },
+  "controls": {
+    "local": [
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 196345,
+        "encode_s": 4.408,
+        "decode_s": 1.233,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B"
+        ],
+        "archive_sha256": "0259a6e137c67f5a8d9b42d176bfe51671e5ef5d225e1d9faa8e4900aa376ae4"
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 92488,
+        "encode_s": 2.761,
+        "decode_s": 0.993,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享"
+        ],
+        "archive_sha256": "044868f327a4c40c4745fa227c0cd2722dd9ed5ab0a03368c4d2fd9cf28515a7"
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 535894,
+        "encode_s": 13.004,
+        "decode_s": 3.166,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B"
+        ],
+        "archive_sha256": "12a2c3e8d63a15bb0aa34b8937ae9e7b73eb9bc572c81a5c67a3f7ad66088398"
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 11.244,
+        "decode_s": 2.178,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B"
+        ],
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5"
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 14.1,
+        "decode_s": 1.701,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B"
+        ],
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2"
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4341382,
+        "encode_s": 89.998,
+        "decode_s": 33.901,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 仅局部上下文 4321649 B，已有 4326520 B"
+        ],
+        "archive_sha256": "d199354f8c167493695a8176140aeebeb5e2209551f70823021f9541046e4f7c"
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 58.576,
+        "decode_s": 5.185,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B"
+        ],
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01"
+      }
+    ],
+    "fixed": [
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 196345,
+        "encode_s": 4.56,
+        "decode_s": 1.209,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+          "图块差分 达到 142964 B，停止多尺度试压"
+        ],
+        "archive_sha256": "0259a6e137c67f5a8d9b42d176bfe51671e5ef5d225e1d9faa8e4900aa376ae4"
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 92488,
+        "encode_s": 2.641,
+        "decode_s": 0.915,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+          "图块差分 达到 61141 B，停止多尺度试压"
+        ],
+        "archive_sha256": "044868f327a4c40c4745fa227c0cd2722dd9ed5ab0a03368c4d2fd9cf28515a7"
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 527019,
+        "encode_s": 12.881,
+        "decode_s": 3.211,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+          "图块差分 4 到 128 像素区域 [0, 3068, 0, 0, 0, 0]，错位 0，精确覆盖 8672 像素，预测命中 30421 像素，候选 310359 B，已有 319234 B"
+        ],
+        "archive_sha256": "320a4646c00a053d17848340d2eedba724768621d34231aa7d5d92d98b253747"
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 11.16,
+        "decode_s": 2.225,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+          "图块差分 达到 160418 B，停止多尺度试压"
+        ],
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5"
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 14.36,
+        "decode_s": 1.81,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+          "图块差分 达到 173941 B，停止多尺度试压"
+        ],
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2"
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4339760,
+        "encode_s": 90.651,
+        "decode_s": 34.125,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [0, 4684, 0, 0, 0, 0]，错位 0，精确覆盖 169856 像素，预测命中 25500 像素，候选 4320027 B，已有 4326520 B"
+        ],
+        "archive_sha256": "bc9aec76e6ef90a3f8aa4460f9a804a27fe054d25eb8e23c8808fe8750e4ffcd"
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 58.282,
+        "decode_s": 5.428,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+          "图块差分 达到 470624 B，停止多尺度试压"
+        ],
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01"
+      }
+    ],
+    "aligned": [
+      {
+        "dataset": "units",
+        "files": 394,
+        "source_bytes": 484561,
+        "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+        "archive_bytes": 196345,
+        "encode_s": 4.578,
+        "decode_s": 1.27,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+          "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+          "图块差分 达到 142964 B，停止多尺度试压"
+        ],
+        "archive_sha256": "0259a6e137c67f5a8d9b42d176bfe51671e5ef5d225e1d9faa8e4900aa376ae4"
+      },
+      {
+        "dataset": "game",
+        "files": 447,
+        "source_bytes": 159436,
+        "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+        "archive_bytes": 90997,
+        "encode_s": 2.423,
+        "decode_s": 0.923,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+          "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [21, 17, 30, 4, 1, 206]，错位 0，精确覆盖 8800 像素，预测命中 11926 像素，候选 59650 B，已有 61141 B"
+        ],
+        "archive_sha256": "de6894f698d6c8619a5bc1ce34dbf85e15da31f7bfbe2693b969dad8daaaef9d"
+      },
+      {
+        "dataset": "open512",
+        "files": 512,
+        "source_bytes": 906720,
+        "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+        "archive_bytes": 513136,
+        "encode_s": 12.95,
+        "decode_s": 3.039,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+          "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+          "图块差分 4 到 128 像素区域 [0, 2, 21, 46, 11, 300]，错位 0，精确覆盖 27712 像素，预测命中 58429 像素，候选 296476 B，已有 319234 B"
+        ],
+        "archive_sha256": "f12c97ebb6f3e67355b6b04634d4a709f6bb5a47d8d6ddd1ff2edd6119fd1457"
+      },
+      {
+        "dataset": "silk",
+        "files": 1001,
+        "source_bytes": 1046786,
+        "manifest_sha256": "63507bfec63b219caafa1589c42ea1b3960a7f99bd08ee6d0c4acbbcbd7aed61",
+        "archive_bytes": 200365,
+        "encode_s": 11.313,
+        "decode_s": 2.182,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 267，引用 366，指令 3136 B，候选 222291 B，原像素流 160418 B",
+          "跨图增量 488 帧，整图 112，图块 1367，近似 564，指令 5589 B，候选 629247 B，已有 160418 B",
+          "图块差分 达到 160418 B，停止多尺度试压"
+        ],
+        "archive_sha256": "4943c29d824865a068d5c5630f2048a6846b72faeee08ef6ea9d4fac0e012db5"
+      },
+      {
+        "dataset": "emoji512",
+        "files": 512,
+        "source_bytes": 465772,
+        "manifest_sha256": "05fc096bcd35ddc366c198a81c1fdf766f1fa813f0102bb0b960e3e7423c3f05",
+        "archive_bytes": 323730,
+        "encode_s": 14.181,
+        "decode_s": 1.684,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 70，引用 86，指令 1036 B，候选 193660 B，原像素流 188795 B",
+          "跨图增量 89 帧，整图 88，图块 1，近似 1，指令 333 B，候选 173941 B，已有 188795 B",
+          "图块差分 达到 173941 B，停止多尺度试压"
+        ],
+        "archive_sha256": "66ac99ec039fbc041bd312411666a6bb077fff6c73f9fad04df8e62941bc84c2"
+      },
+      {
+        "dataset": "icons",
+        "files": 283,
+        "source_bytes": 8589529,
+        "manifest_sha256": "c9a7030255e863ac69cf5738fd4e5906f3d3b78f1ce8753019ffbdf3c79525f3",
+        "archive_bytes": 4321448,
+        "encode_s": 90.863,
+        "decode_s": 33.942,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 17，引用 21，指令 417 B，候选 4326520 B，原像素流 4348626 B",
+          "跨图增量覆盖 1230592 / 33344064 B，保留整图共享",
+          "图块差分 4 到 128 像素区域 [0, 6, 26, 46, 60, 299]，错位 0，精确覆盖 219840 像素，预测命中 80500 像素，候选 4301715 B，已有 4326520 B"
+        ],
+        "archive_sha256": "a2e539ad47253d25032e27a175d8fbb6c5345269947f93dfaedcaace8273ed50"
+      },
+      {
+        "dataset": "tones",
+        "files": 1805,
+        "source_bytes": 1831983,
+        "manifest_sha256": "84d99e40cb188af96ff00cb7d127c380ca0ae0b6c2db8a0a466da7df7faf19e3",
+        "archive_bytes": 996548,
+        "encode_s": 58.294,
+        "decode_s": 5.413,
+        "verified": true,
+        "diagnostics": [
+          "共享基础图 501，引用 643，指令 5671 B，候选 685333 B，原像素流 669803 B",
+          "跨图增量 1173 帧，整图 1166，图块 8，近似 2，指令 2352 B，候选 470624 B，已有 669803 B",
+          "图块差分 达到 470624 B，停止多尺度试压"
+        ],
+        "archive_sha256": "b956baf55401c574731205fe51cf4db0371376c8f7700941e8d4632a80a6ca01"
+      }
+    ]
+  },
+  "sequential_timing": {
+    "before": {
+      "executable_sha256": "47de3adc9e8b9f3f2bb9cb5f1a65a7e3f8e2653565f3bec1fd514aa7e1ba13b7",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 92488,
+          "encode_s": 1.969,
+          "decode_s": 0.682,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 535894,
+          "encode_s": 5.215,
+          "decode_s": 1.582,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 196345,
+          "encode_s": 3.037,
+          "decode_s": 0.825,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "executable_sha256": "84853cbb6b097ec5d872d4c0eb38849f83eecffa745cd4074bdabfb3e8882511",
+      "groups": [
+        {
+          "dataset": "game",
+          "files": 447,
+          "source_bytes": 159436,
+          "manifest_sha256": "e9db5671bfd00ecad0bd9369afc0a99452a5bcad746980dab6dcd45024035993",
+          "archive_bytes": 90953,
+          "encode_s": 1.805,
+          "decode_s": 0.645,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 100，引用 192，指令 1603 B，候选 61141 B，原像素流 61503 B",
+            "跨图增量覆盖 44544 / 2548844 B，保留整图共享",
+            "图块差分 4 到 128 像素区域 [21, 19, 30, 3, 0, 215]，错位 16，精确覆盖 9280 像素，预测命中 12376 像素，候选 59606 B，已有 61141 B"
+          ]
+        },
+        {
+          "dataset": "open512",
+          "files": 512,
+          "source_bytes": 906720,
+          "manifest_sha256": "1612dbde15fd471c02b03212f73021b1d2b0946451c8ea2f229617b0975bb491",
+          "archive_bytes": 513387,
+          "encode_s": 5.971,
+          "decode_s": 1.534,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 151，引用 203，指令 1738 B，候选 360005 B，原像素流 319978 B",
+            "跨图增量 14 帧，整图 11，图块 4，近似 4，指令 117 B，候选 319234 B，已有 319978 B",
+            "图块差分 4 到 128 像素区域 [4, 6, 26, 73, 10, 316]，错位 63，精确覆盖 28416 像素，预测命中 59116 像素，候选 296727 B，已有 319234 B"
+          ]
+        },
+        {
+          "dataset": "units",
+          "files": 394,
+          "source_bytes": 484561,
+          "manifest_sha256": "9b9b1d234242a32f0a80f3bbe011e6c35b47cd2219fb9a972203f7cbb1e69768",
+          "archive_bytes": 188543,
+          "encode_s": 3.458,
+          "decode_s": 0.802,
+          "verified": true,
+          "diagnostics": [
+            "共享基础图 226，引用 357，指令 2540 B，候选 219342 B，原像素流 142964 B",
+            "跨图增量 105 帧，整图 33，图块 231，近似 98，指令 1078 B，候选 284100 B，已有 142964 B",
+            "图块差分 4 到 128 像素区域 [94, 372, 474, 375, 37, 171]，错位 815，精确覆盖 127280 像素，预测命中 58630 像素，候选 135162 B，已有 142964 B"
+          ]
+        }
+      ]
+    }
+  },
+  "png_edge_checks": {
+    "files": 18,
+    "sha256": "46b5c0066928ad8c3ee9aaec5ad8b864bf3f5d87409b0d0067bfecdc9214e264",
+    "bytes_verified": true,
+    "diagnostics": [
+      "图块差分 4 到 128 像素区域 [0, 0, 109, 36, 17, 0]，错位 153，精确覆盖 50384 像素，预测命中 201 像素，候选 11171 B，已有 11294 B"
+    ]
+  },
+  "gui_sha256": "b42f0cae75adef4088d24e779103db60bde9de4c71b0dafdf12486053421a8bd"
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-22",
+  "mode": "causal-color-state-table",
+  "bins": 2048,
+  "gpu_kernel": "color_hist",
+  "lossless": true,
+  "datasets": [
+    {
+      "name": "kodak",
+      "images": 6,
+      "pixels": 2359296,
+      "events": 9437184,
+      "batches": 9,
+      "cpu_color_ns": 6358900,
+      "gpu_color_ns": 79776400,
+      "rans_payload_bytes": 4017997,
+      "verified": true
+    },
+    {
+      "name": "dense",
+      "images": 32,
+      "pixels": 946688,
+      "events": 3786752,
+      "batches": 4,
+      "cpu_color_ns": 2663000,
+      "gpu_color_ns": 81149500,
+      "rans_payload_bytes": 1445984,
+      "verified": true
+    },
+    {
+      "name": "game",
+      "images": 447,
+      "pixels": 638235,
+      "events": 2552940,
+      "batches": 3,
+      "cpu_color_ns": 1699300,
+      "gpu_color_ns": 79554700,
+      "rans_payload_bytes": 401911,
+      "verified": true
+    }
+  ],
+  "p_temp": {
+    "images": 33,
+    "format": "PNG RGBA16",
+    "ihdr_bit_depth": 16,
+    "pixel_table_status": "skipped_by_decode_8bit",
+    "reason": "当前像素模型只接受 RGBA8，避免有损降位"
+  },
+  "archive_comparison": {
+    "dataset": "kodak",
+    "atlas_bytes": 2158273,
+    "conditional_bytes": 2158273,
+    "sha256_equal": true,
+    "restored_sha256_equal": true,
+    "conditional_candidate_bytes": 2137001
+  },
+  "regression": {
+    "passed": 171,
+    "failed": 0,
+    "ignored": 4
+  }
+}

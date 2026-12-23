@@ -1,0 +1,352 @@
+{
+  "date": "2026-12-18",
+  "units": {
+    "size": "bytes",
+    "time": "seconds"
+  },
+  "target": {
+    "png_volumes": 33,
+    "png_bytes": 2759403289,
+    "zip_bytes": 10056275172,
+    "files": 75277,
+    "previous_verified_full_archive": 1842304839
+  },
+  "simulation": "sha256(utf8(filename))[:4] as uint32 big endian modulo 100 < threshold, omit selected files and all directories",
+  "composition": {
+    "1": {
+      "other": {
+        "files": 733,
+        "size": 48470778
+      },
+      "png": {
+        "files": 51,
+        "size": 17573554
+      }
+    },
+    "5": {
+      "other": {
+        "files": 3388,
+        "size": 196260095
+      },
+      "png": {
+        "files": 284,
+        "size": 63539207
+      },
+      "psd": {
+        "files": 3,
+        "size": 131832
+      },
+      "tga": {
+        "files": 2,
+        "size": 117440600
+      }
+    },
+    "100": {
+      "other": {
+        "files": 69567,
+        "size": 5102725388
+      },
+      "png": {
+        "files": 5519,
+        "size": 1364246159
+      },
+      "jpg": {
+        "files": 2,
+        "size": 61374
+      },
+      "tga": {
+        "files": 129,
+        "size": 3570146732
+      },
+      "psd": {
+        "files": 53,
+        "size": 2126911
+      },
+      "bmp": {
+        "files": 7,
+        "size": 142042
+      }
+    }
+  },
+  "nested": {
+    "original": 44284429,
+    "chosen": 43800963,
+    "streams": 1370,
+    "checked": 41,
+    "members": 75636,
+    "total": 10039448606,
+    "zip": 34,
+    "zip_bytes": 78742006,
+    "trial": 43800963,
+    "groups": 9,
+    "zlib_hint": 2,
+    "zlib_hint_bytes": 1534,
+    "stream_bytes": 19656012,
+    "corrections": 251467,
+    "gzip": 5,
+    "gzip_bytes": 947367,
+    "seconds": 10.06
+  },
+  "delta1": {
+    "ops": {
+      "X": 7351450,
+      "B": 9997901013,
+      "L": 8625219,
+      "Z": 42397490
+    },
+    "plain_ops": 22348272,
+    "compact": 17858474,
+    "base": 9990004592,
+    "target": 10056275172,
+    "omitted": 784,
+    "omitted_bytes": 66044332,
+    "percent": 1,
+    "verified_zip": true,
+    "seconds": 220.77
+  },
+  "delta5": {
+    "ops": {
+      "3": 50069548,
+      "4": 67108864,
+      "X": 7064914,
+      "B": 9689572442,
+      "L": 43799655,
+      "Z": 198657140,
+      "H": 2609
+    },
+    "plain_ops": 112200578,
+    "compact": 107176623,
+    "base": 9678030410,
+    "target": 10056275172,
+    "omitted": 3677,
+    "omitted_bytes": 377371734,
+    "percent": 5,
+    "verified_zip": true,
+    "seconds": 209.593
+  },
+  "png_sample": {
+    "exact": 329,
+    "corrections": 3035091,
+    "webp": 253,
+    "original": 72082225,
+    "rows": 70412396,
+    "chosen": 59639680,
+    "exact_stream_bytes": 50815132,
+    "files": 336,
+    "source": 93355513,
+    "selected_W": 253,
+    "groups": 46,
+    "checked": 336,
+    "selected_B": 73,
+    "selected_P": 10,
+    "seconds": 88.283,
+    "workers": 6
+  },
+  "png_sample_crc_mod": 16,
+  "png_all": {
+    "exact": 5347,
+    "corrections": 42205825,
+    "webp": 4144,
+    "original": 956735240,
+    "rows": 935684116,
+    "chosen": 798350710,
+    "exact_stream_bytes": 736720912,
+    "files": 5519,
+    "source": 1364246159,
+    "selected_W": 4094,
+    "groups": 603,
+    "checked": 5519,
+    "selected_B": 1222,
+    "selected_P": 203,
+    "seconds": 1242.948,
+    "workers": 7
+  },
+  "member_5_authenticated": {
+    "references": 71597,
+    "recipe": 491288,
+    "other": 74571909,
+    "images": {
+      "strips": 15,
+      "source": 117440512,
+      "whole_bytes": 10212130,
+      "best_bytes": 9973567,
+      "webp_bytes": 10213189,
+      "split_saved": 238563,
+      "S": 6,
+      "color_refs": 0,
+      "alpha_refs": 0,
+      "W": 9
+    },
+    "png": 214,
+    "png_candidates": 284,
+    "compact": 85036852,
+    "base": 9678030410,
+    "omitted": 3677,
+    "omitted_bytes": 377371734,
+    "percent": 5,
+    "header": 5549,
+    "workers": 5,
+    "sealed": 85042473,
+    "encode": 179.964,
+    "verified_zip": true,
+    "through_zip": 276.347,
+    "verified_stream": true,
+    "recompress": 1525.31,
+    "verified_volumes": 33,
+    "elapsed": 1874.4
+  },
+  "standalone_trial": {
+    "verified": true,
+    "synthetic_verified_bytes": 4294967306,
+    "references": 0,
+    "recipe": 50168,
+    "other": 1325116799,
+    "images": {
+      "strips": 481,
+      "source": 3570141056,
+      "whole_bytes": 360894315,
+      "best_bytes": 358094603,
+      "webp_bytes": 360907829,
+      "split_saved": 2799712,
+      "W": 424,
+      "S": 54,
+      "color_refs": 6,
+      "alpha_refs": 0,
+      "Z": 2,
+      "X": 1
+    },
+    "png": 4287,
+    "png_candidates": 5519,
+    "compact": 1683261658,
+    "omitted": 75277,
+    "omitted_bytes": 10039448606,
+    "percent": 100,
+    "base": 22,
+    "header": 5549,
+    "workers": 7,
+    "sealed": 1683267279,
+    "encode": 1001.469,
+    "verified_zip": true,
+    "through_zip": 1507.683,
+    "verified_stream": true,
+    "recompress": 1145.297,
+    "verified_volumes": 33,
+    "elapsed": 2718.376,
+    "temporary_cleaned": true,
+    "rest_bytes": 6330752337,
+    "indexed": {
+      "cluster_candidates": 193452,
+      "duplicate_bytes": 1435440529,
+      "duplicates": 92780,
+      "chunks": 482778,
+      "unique": 389998
+    },
+    "group": {
+      "original": 1418243832,
+      "reordered": 1385847085,
+      "chosen": 1323317094
+    }
+  },
+  "other_png_sets": [
+    {
+      "label": "icons",
+      "exact": 283,
+      "corrections": 21478,
+      "webp": 236,
+      "original": 8287840,
+      "rows": 7796524,
+      "chosen": 6564327,
+      "exact_stream_bytes": 8311301,
+      "files": 283,
+      "source": 8589529,
+      "selected_W": 236,
+      "selected_P": 42,
+      "selected_B": 5,
+      "groups": 5,
+      "checked": 283,
+      "seconds": 14.452,
+      "workers": 4
+    },
+    {
+      "label": "game",
+      "exact": 400,
+      "corrections": 13575,
+      "webp": 7,
+      "original": 127268,
+      "rows": 127268,
+      "chosen": 123696,
+      "exact_stream_bytes": 88709,
+      "files": 447,
+      "source": 159436,
+      "selected_B": 435,
+      "selected_W": 7,
+      "selected_P": 5,
+      "groups": 1,
+      "checked": 447,
+      "seconds": 0.456,
+      "workers": 4
+    },
+    {
+      "label": "silk",
+      "exact": 997,
+      "corrections": 41793,
+      "webp": 0,
+      "original": 935677,
+      "rows": 522850,
+      "chosen": 522850,
+      "exact_stream_bytes": 902152,
+      "files": 1001,
+      "source": 1046786,
+      "selected_P": 997,
+      "selected_B": 4,
+      "groups": 1,
+      "checked": 1001,
+      "seconds": 1.278,
+      "workers": 4
+    },
+    {
+      "label": "emoji512",
+      "exact": 509,
+      "corrections": 83817,
+      "webp": 0,
+      "original": 409248,
+      "rows": 409248,
+      "chosen": 409248,
+      "exact_stream_bytes": 321384,
+      "files": 512,
+      "source": 465772,
+      "selected_B": 512,
+      "groups": 1,
+      "checked": 512,
+      "seconds": 0.5,
+      "workers": 4
+    },
+    {
+      "label": "open512",
+      "exact": 512,
+      "corrections": 18249,
+      "webp": 0,
+      "original": 753304,
+      "rows": 753304,
+      "chosen": 753304,
+      "exact_stream_bytes": 457552,
+      "files": 512,
+      "source": 906720,
+      "selected_B": 512,
+      "groups": 1,
+      "checked": 512,
+      "seconds": 0.575,
+      "workers": 4
+    }
+  ],
+  "other_png_total": {
+    "files": 2755,
+    "checked": 2755,
+    "source": 11168243,
+    "original": 10513337,
+    "rows": 9609194,
+    "chosen": 8373425,
+    "exact": 2701,
+    "seconds": 17.261
+  }
+}
