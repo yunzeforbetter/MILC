@@ -87,6 +87,18 @@ fn find_flushes(blocks: &[Block]) -> Flushes {
 
 // Keep identical zlib flush points for replay and for early rejection of costly trials.
 fn zlib_chunks(data: &[u8], prm: [u8; 4], flushes: &[(u32, u8)], mut consume: impl FnMut(&[u8]) -> bool) -> Option<()> {
+    let segments = flushes.iter().map(|&(o, m)| (o as usize, m as c_int));
+    zlib_segments(data, prm, segments, |part, _| consume(part))
+}
+
+// Report the end of each input segment, independently of output buffer fills.
+// An empty final callback can close a segment whose output exactly filled buf.
+fn zlib_segments(
+    data: &[u8],
+    prm: [u8; 4],
+    segments: impl Iterator<Item = (usize, c_int)>,
+    mut consume: impl FnMut(&[u8], bool) -> bool,
+) -> Option<()> {
     if data.len() > c_uint::MAX as usize { return None; }
     let [level, mem, strat, wbits] = prm;
     let mut s = ZStream {
@@ -106,7 +118,7 @@ fn zlib_chunks(data: &[u8], prm: [u8; 4], flushes: &[(u32, u8)], mut consume: im
     }
     let mut buf = [0u8; 16384];
     let mut fed = 0usize;
-    let segments = flushes.iter().map(|&(o, m)| (o as usize, m as c_int)).chain(std::iter::once((data.len(), 4))); // 4 = Z_FINISH
+    let segments = segments.chain(std::iter::once((data.len(), 4))); // 4 = Z_FINISH
     let mut result = Some(());
     'seg: for (end, mode) in segments {
         if end < fed || end > data.len() {
@@ -121,7 +133,8 @@ fn zlib_chunks(data: &[u8], prm: [u8; 4], flushes: &[(u32, u8)], mut consume: im
             s.avail_out = buf.len() as c_uint;
             let rc = unsafe { run(&mut s, mode) };
             let produced = buf.len() - s.avail_out as usize;
-            if !consume(&buf[..produced]) {
+            let complete = rc == 1 || (mode != 4 && s.avail_out != 0);
+            if !consume(&buf[..produced], complete) {
                 result = None;
                 break 'seg;
             }

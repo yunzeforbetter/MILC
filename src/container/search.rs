@@ -166,3 +166,41 @@ pub(super) fn graphics(
     ));
     Ok(alt)
 }
+
+// A deep model can spend more on headers and initial probabilities than
+// it saves on a few sprites. Compare complete candidates, never just pixels.
+// Stay within one reference window so grouping is identical to balanced.
+pub(super) fn small_png(
+    root: &Path,
+    names: &[String],
+    order: Order,
+    best: Candidate,
+    job: &Job,
+) -> Result<Candidate, String> {
+    let n = names.len();
+    if !(2..=REF_WINDOW).contains(&n) || best.1.coded != n || best.1.input_bytes > 1024 * 1024 {
+        return Ok(best);
+    }
+    let mut remaining = 256 * 1024u64;
+    for name in names {
+        job.check()?;
+        let Some((w, h)) = peek_dim(&root.join(name), image::ImageFormat::Png) else {
+            return Ok(best);
+        };
+        let area = u64::from(w) * u64::from(h);
+        if area == 0 || area > remaining {
+            return Ok(best);
+        }
+        remaining -= area;
+    }
+    let alt = build_ordered(root, names, Level::Bytes, 1, job, order, Speed::Balanced)?;
+    if alt.1.input_bytes != best.1.input_bytes {
+        return Err("小图试压期间输入大小变化".into());
+    }
+    job.log(format!(
+        "小图整块比较 · 高压缩 {} B，均衡单流 {} B",
+        best.0.len(),
+        alt.0.len()
+    ));
+    Ok(if alt.0.len() < best.0.len() { alt } else { best })
+}

@@ -17,11 +17,13 @@ MILC packs images into a single `.imgp` archive. It reuses shapes, color relatio
 
 On Windows, extract the release bundle, open `milc-gui.exe`, select a file or directory and choose an archive outside the input tree. Pick lossless or lossy compression. Extract to a fresh directory for validation.
 
+**Choose a fidelity mode and a speed preset.** The GUI defaults to balanced file lossless with verification and resumable blocks enabled. Lossy mode also takes a quality, a percentage cap or a byte cap. Advanced settings contain resource limits and verification. Add `--auto` to use the GUI policy in the CLI. Omit it to keep existing commands unchanged. Manual algorithm flags cannot be mixed with `--auto`.
+
 To build from source, install Rust, Cargo and a C/C++ toolchain. Windows requires MSVC and the Windows SDK. Run this example from the repository root to round-trip the included assets.
 
 ```powershell
 cargo build --release --locked --bin milc-cli --bin milc-gui
-.\target\release\milc-cli.exe compress .\assets .\sample.imgp --level bytes --speed balanced
+.\target\release\milc-cli.exe compress .\assets .\sample.imgp --auto --level bytes --speed balanced
 .\target\release\milc-cli.exe decompress .\sample.imgp .\restored
 ```
 
@@ -43,14 +45,16 @@ The last three modes primarily process static PNG, BMP and TGA images that decod
 
 **Large 16-bit RGBA PNG batches.** For data-carrying PNGs, choose file lossless at balanced speed with verification and the default block size. All modes can separate the two byte lanes, replay the original stream in parallel and verify it byte for byte. Even in lossy mode, eligible 16-bit files stay exact. The quality slider only affects images eligible for lossy encoding. On [162 data-carrying PNGs](docs/bulk-png.md), this reduced 3,457,723,050 B to 2,719,873,940 B (21.34% saved). This result is specific to the input layout. The fast preset in file mode skips this analysis.
 
-**Compatibility.** The new reader accepts previous archives. Older readers reject P16Z outside file mode. Choose file lossless for these images if the recipient uses an older reader. Extraction automatically limits parallel PNG replays by memory budget. To reduce concurrency on a low-memory machine, use `--memory-mib 512`.
+**Exact gradient PNG replay.** For eligible 16-bit RGBA gradients, Balanced stores a compressed list of PNG chunk lengths. High and Max also try to reproduce those boundaries one scanline at a time. MILC omits the list only when the reconstructed PNG matches every source byte. The 162 images above took 2,713,154,405 B on Balanced and 2,713,014,232 B on High (21.5375% saved). Use `--level bytes --speed high --auto`. Archives with `GROW` frames require an updated reader. [Format and verification details in Chinese](docs/gradient-replay.md) · [Low-byte structure and transfer study](docs/low-byte-analysis.md)
 
-| `--speed` | Search strategy | Use case |
+**Compatibility.** The new reader accepts previous archives. Older readers reject P16Z outside file mode. For an older reader, select the basic file encoding option in advanced settings and test extraction. Keep a matching reader for extended frames. JPEG XL and AVIF frames require a full build. Extraction automatically limits parallel PNG replays by memory budget. To reduce concurrency on a low-memory machine, use `--memory-mib 512`.
+
+| `--speed` | GUI and `--auto` search strategy | Use case |
 |---|---|---|
 | `fast` | Prioritizes packing existing bytes in file mode, with less image analysis. | Fast packaging or already compressed inputs |
-| `balanced` | Compares a fast stream and lightweight prediction, with optional sharing or detail prediction. | Default in the CLI and GUI for routine batches |
-| `high` | Uses more expensive pixel and entropy models, with optional context mixing and wavelets. | More time available, test a sample first |
-| `max` | Evaluates more models. File mode can add PNG replay, cross-image bases and atlas prediction. | Cold storage. Encoding and decoding may cost substantially more for a small gain. |
+| `balanced` | Uses fast detail selection in file and pixel modes. Fixed-quality lossy jobs test shared textures with automatic WebP effort. | Default in the CLI and GUI for routine batches |
+| `high` | Uses deeper prediction and local lossy search. Full builds can also test photo candidates at fixed quality. | More time available, test a sample first |
+| `max` | Adds PNG replay, cross-image bases and atlas prediction in file mode. Full builds add joint and deeper photo search at fixed quality. | Cold storage. Encoding and decoding may cost substantially more for a small gain. |
 
 For lossy compression choose one of `--quality 0..100`, `--target-percent 1..100` and `--target-bytes N`. Percent sets the **maximum output as a fraction of input**, including the file table and unchanged files. Unattainable limits return an error. These independent examples assume the CLI and the indicated input directories are in the current directory.
 
@@ -67,6 +71,8 @@ The last command needs the full build. `--photo-fast` tests a limited set of pho
 
 <a id="bench"></a>
 ## Measurements against open-source codecs
+
+Historical default rows below use manual CLI settings without `--auto`. Their results describe the recorded commands. GUI presets can enable additional candidates.
 
 **Accounting.** Savings = 1 − total output bytes ÷ total source bytes. Negative savings mean growth. Compression factor = total source bytes ÷ total output bytes. File and pixel tests use the same 635 PNGs totaling 6,217,954 B. We packed four directories separately, covering 32 high-color icons, 6 Kodak photos, 447 game sprites and 150 Twemoji skin-tone variants. The photos account for about 74% of the input bytes, so the totals depend heavily on them.
 
@@ -185,7 +191,7 @@ In this separate 2026-12-23 experiment, the same CLI ran both configurations wit
 | 6 Kodak, pixel | 2,652,189 → 2,652,189 | 16.06 → 10.72 | 88.86 → 85.91 |
 | 418 sprites and icons, pixel | 570,042 → 550,505 | 5.52 → 8.34 | 48.76 → 51.21 |
 
-Across 12 directories with 6,371 PNGs, total pixel-lossless size stayed at 19,098,741 B. The separate 683-file check stayed at 7,052,239 B with every original hash restored. The 418-image mixture traded 2.82 extra seconds for a 3.43% smaller archive. A mixture of 256 emoji and 3 photos went from 1,510,196 to 1,485,548 B. Mixtures reuse primary inputs. **Time your own sample before enabling this for frequent mixed batches.** The option defaults to off.
+Across 12 directories with 6,371 PNGs, total pixel-lossless size stayed at 19,098,741 B. The separate 683-file check stayed at 7,052,239 B with every original hash restored. The 418-image mixture traded 2.82 extra seconds for a 3.43% smaller archive. A mixture of 256 emoji and 3 photos went from 1,510,196 to 1,485,548 B. Mixtures reuse primary inputs. **Time your own sample before enabling this for frequent mixed batches.** Fast detail selection is enabled in the balanced GUI file and pixel presets. Manual CLI mode leaves it off.
 
 [Pipeline diagrams](docs/architecture.md) · [PNG replay](docs/deflate-replay.md) · [Shared bases](docs/delta.md) · [Shape and color](docs/shape-colour.md) · [Originals and photo search](docs/contours.md) · [Timing and verification](docs/smart-detail.md)
 
@@ -194,7 +200,7 @@ Across 12 directories with 6,371 PNGs, total pixel-lossless size stayed at 19,09
 
 | Goal | Controls and limits |
 |---|---|
-| Better balanced compression | In file or pixel mode use `--detail-pixels`. Enable detail prediction in the GUI to reveal fast selection. `--detail-fast` implies detail prediction. Pixel mode can also try an original RGBA dictionary with `--source-textures`. |
+| Better balanced compression | In file or pixel mode use `--detail-pixels`. The balanced GUI preset includes fast selection. `--detail-fast` implies detail prediction. Pixel mode can also try an original RGBA dictionary with `--source-textures`. |
 | Similar files | File mode supports `--shared-bases` at balanced or max speed. Balanced retains the full base comparison when enabled. In max mode `--adaptive` enables sharing and limits search, potentially missing a smaller result. The full build can try reversible JPEG transcoding with `--jpeg-xl` outside fast mode. |
 | Deep search | File and pixel max support `--local-bands`, `--packet-mode auto` or `--texture-mode atlas`. Atlas already includes packet candidates. File mode can add `--deflate-replay`. In pixel max, `--classic-pixel` can reduce some decoding costs. |
 | Lossy icons | `--local-fast` limits WebP macroblock trials. `--local-quality` adds local preprocessing. `--rgb-textures` implies `--shared-textures` and tries shapes, remapping and patches. `--source-textures` adds the original-image candidate. The full build supports joint selection with `--joint-rd`. |

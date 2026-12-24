@@ -1,6 +1,7 @@
 //! P16Z: direct byte-lane representation of 16-bit RGBA PNG scanlines.
 //! No conversion to 8-bit colours. Only use this when the original IDAT
 //! stream can be reproduced exactly with the bundled classic zlib.
+mod gradient;
 use super::zlib_run;
 use flate2::read::ZlibDecoder;
 use sha2::{Digest, Sha256};
@@ -71,13 +72,13 @@ enum Replay<'a> {
 }
 
 pub(crate) fn pack(f: &[u8]) -> Option<Vec<u8>> {
-    encode(f, Replay::CompareIdat)
+    encode(f, Replay::CompareIdat, false)
 }
 
 /// Only for the streaming writer, which replays the serialized frame and
 /// compares it to the source before accepting it, even with --no-verify.
-pub(crate) fn trial(f: &[u8], digest: [u8; 32], cache: &HighCache) -> Option<Vec<u8>> {
-    encode(f, Replay::VerifyFrame(cache, digest))
+pub(crate) fn trial(f: &[u8], digest: [u8; 32], cache: &HighCache, gradient: bool) -> Option<Vec<u8>> {
+    encode(f, Replay::VerifyFrame(cache, digest), gradient)
 }
 
 fn compress_high(high: &[u8], cache: Option<&HighCache>) -> Option<Vec<u8>> {
@@ -118,7 +119,7 @@ fn split_rows(scan: &[u8], row: usize, high: &mut [u8], low: &mut [u8]) -> Optio
     Some(())
 }
 
-fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
+fn encode(f: &[u8], replay: Replay<'_>, gradient: bool) -> Option<Vec<u8>> {
     let header = f.get(..33)?;
     let (row, h) = shape(header)?;
     let low_len = (row / 2) * h;
@@ -174,17 +175,26 @@ fn encode(f: &[u8], replay: Replay<'_>) -> Option<Vec<u8>> {
     };
     drop(z);
     let packed = compress_high(&high, cache)?;
+    let compact = if gradient {
+        gradient::compact(row / 2, &high, &mut low, &lengths, lengths.len() + packed.len())
+    } else {
+        None
+    };
     drop(high);
-    let size = 33 + 32 + 4 + lengths.len() + packed.len() + low.len();
+    let size = 33 + 32 + compact.as_ref().map_or(4 + lengths.len() + packed.len(), Vec::len) + low.len();
     if size + 64 >= f.len() {
         return None;
     }
     let mut out = Vec::with_capacity(size);
     out.extend_from_slice(header);
     out.extend_from_slice(&digest);
-    out.extend_from_slice(&((lengths.len() / 4) as u32).to_be_bytes());
-    out.extend_from_slice(&lengths);
-    out.extend_from_slice(&packed);
+    if let Some(side) = compact {
+        out.extend_from_slice(&side);
+    } else {
+        out.extend_from_slice(&((lengths.len() / 4) as u32).to_be_bytes());
+        out.extend_from_slice(&lengths);
+        out.extend_from_slice(&packed);
+    }
     out.extend_from_slice(&low);
     Some(out)
 }
@@ -201,15 +211,54 @@ pub(crate) fn replay_memory(input: &[u8], expected: u64) -> Option<u64> {
     Some((scan + high.max(expected)).max(2 * expected) + (4 << 20))
 }
 
+pub(crate) fn is_gradient(input: &[u8]) -> bool {
+    matches!(input.get(65..69), Some(b"GRAD" | b"GROW"))
+}
+
+/// Speculative only. The streaming writer must replay the serialized candidate
+/// and retry the explicit table if even one IDAT boundary differs.
+pub(crate) fn try_row_layout(packed: &mut Vec<u8>, original: &[u8]) -> bool {
+    if packed.get(65..69) != Some(b"GRAD") || original.get(33..37) != Some(&2u32.to_be_bytes()) {
+        return false;
+    }
+    let mut table = &packed[69..];
+    let (Some((row, h)), Some(count), Some(n)) = (shape(&packed[..33]), word(&mut table), word(&mut table)) else {
+        return false;
+    };
+    // Huffman-only at memLevel 9 emits a block after 32767 literals.
+    // A separate two-byte zlib header and final flush are typical, not proof.
+    if row >= 32767 || count != 2 + row * h / 32767 || n > table.len() {
+        return false;
+    }
+    packed[65..69].copy_from_slice(&gradient::ROW_MARK.to_be_bytes());
+    packed.drain(69..77 + n);
+    true
+}
+
 pub(crate) fn unpack(mut input: &[u8], expected: u64) -> Option<Vec<u8>> {
     let header = take(&mut input, 33)?;
     let (row, h) = shape(header)?;
     let digest = take(&mut input, 32)?;
-    let count = word(&mut input)?;
-    if !(1..=MAX_PARTS).contains(&count) || expected > LIMIT as u64 {
+    let tag = word(&mut input)?;
+    if expected > LIMIT as u64 {
         return None;
     }
-    let mut lengths = take(&mut input, 4 * count)?;
+    if tag == gradient::ROW_MARK as usize {
+        let scan = gradient::restore_scan(input, row, h)?;
+        return gradient::row_png(header, digest, &scan, row, expected as usize);
+    }
+    if tag == gradient::MARK as usize {
+        let (lengths, scan) = gradient::expand(input, row, h)?;
+        return finish_png(header, digest, &lengths, scan, expected);
+    }
+    if !(1..=MAX_PARTS).contains(&tag) {
+        return None;
+    }
+    let lengths = take(&mut input, 4 * tag)?;
+    finish_png(header, digest, lengths, standard_scan(input, row, h)?, expected)
+}
+
+fn standard_scan(mut input: &[u8], row: usize, h: usize) -> Option<Vec<u8>> {
     let low_len = row / 2 * h;
     let hi_len = input.len().checked_sub(low_len)?;
     let hi = take(&mut input, hi_len)?;
@@ -229,7 +278,13 @@ pub(crate) fn unpack(mut input: &[u8], expected: u64) -> Option<Vec<u8>> {
             pair[1] = y;
         }
     }
-    drop(high);
+    Some(scan)
+}
+
+fn finish_png(
+    header: &[u8], digest: &[u8], mut lengths: &[u8], scan: Vec<u8>, expected: u64,
+) -> Option<Vec<u8>> {
+    let count = lengths.len() / 4;
     let z_len = (expected as usize).checked_sub(33 + 12 * count + END.len())?;
     let mut z = Vec::with_capacity(z_len);
     super::zlib_chunks(&scan, PARAMS, &[], |bytes| {
@@ -248,17 +303,21 @@ pub(crate) fn unpack(mut input: &[u8], expected: u64) -> Option<Vec<u8>> {
     out.extend_from_slice(header);
     while !lengths.is_empty() {
         let n = word(&mut lengths)?;
-        out.extend_from_slice(&(n as u32).to_be_bytes());
-        let start = out.len();
-        out.extend_from_slice(b"IDAT");
-        out.extend_from_slice(take(&mut stream, n)?);
-        out.extend_from_slice(&crc32fast::hash(&out[start..]).to_be_bytes());
+        append_idat(&mut out, take(&mut stream, n)?);
     }
     out.extend_from_slice(END);
     if !stream.is_empty() || &Sha256::digest(&out)[..] != digest {
         return None;
     }
     Some(out)
+}
+
+fn append_idat(out: &mut Vec<u8>, bytes: &[u8]) {
+    out.extend_from_slice(&(bytes.len() as u32).to_be_bytes());
+    let start = out.len();
+    out.extend_from_slice(b"IDAT");
+    out.extend_from_slice(bytes);
+    out.extend_from_slice(&crc32fast::hash(&out[start..]).to_be_bytes());
 }
 
 #[cfg(test)]
@@ -324,14 +383,14 @@ mod tests {
             let f = make_png(seed, PARAMS);
             assert!(working_set(&f[..43], f.len() as u64).is_some());
             assert_eq!(
-                trial(&f, Sha256::digest(&f).into(), &cache).unwrap(),
+                trial(&f, Sha256::digest(&f).into(), &cache, false).unwrap(),
                 pack(&f).unwrap()
             );
         }
         let other = make_png(17, [1, 8, 2, 15]);
         assert!(working_set(&other[..43], other.len() as u64).is_some());
         assert!(pack(&other).is_none());
-        let body = trial(&other, Sha256::digest(&other).into(), &cache).unwrap();
+        let body = trial(&other, Sha256::digest(&other).into(), &cache, false).unwrap();
         assert!(unpack(&body, other.len() as u64).is_none());
         assert!(working_set(&other[..41], other.len() as u64).is_none());
         assert!(working_set(&other, LIMIT as u64 + 1).is_none());

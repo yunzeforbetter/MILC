@@ -25,6 +25,37 @@ fn err(e: std::io::Error) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn independent_gradient_respects_block_cap_and_memory() {
+        let temp = tempfile::tempdir().unwrap();
+        let names = vec!["sample.png".to_string()];
+        let mut header = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        header.extend_from_slice(&2047u32.to_be_bytes());
+        header.extend_from_slice(&2046u32.to_be_bytes());
+        header.extend_from_slice(&[16, 6, 0, 0, 0]);
+        header.extend_from_slice(&crc32fast::hash(&header[12..]).to_be_bytes());
+        header.extend_from_slice(b"\0\0\0\x02IDAT\x78\x01");
+        let path = temp.path().join(&names[0]);
+        fs::write(&path, header).unwrap();
+        let f = OpenOptions::new().write(true).open(&path).unwrap();
+        f.set_len(21 * MIB).unwrap();
+        let mut job = Job::new();
+        job.memory_mib = 512;
+        job.speed = Speed::Max;
+        let plan = |job: &Job| layout(temp.path(), &names, Level::Bytes, 1, job).unwrap();
+        assert!(plan(&job).plans[0].slice);
+        job.gradient_replay = true;
+        let selected = plan(&job);
+        assert_eq!(selected.plans.len(), 1);
+        assert!(selected.plans[0].plane_memory > 0);
+        assert!(selected.plans[0].bytes > selected.ordinary_limit);
+        job.block_mib = 16;
+        assert!(plan(&job).plans[0].slice);
+        job.block_mib = 128;
+        f.set_len(120 * MIB).unwrap();
+        assert!(plan(&job).plans[0].slice);
+    }
+
     fn fast_job() -> Job {
         let mut job = Job::new();
         job.speed = Speed::Fast;
@@ -405,6 +436,7 @@ struct Layout {
     plans: Vec<Plan>,
     threads: usize,
     budget: u64,
+    ordinary_limit: u64,
 }
 fn memory_budget(job: &Job) -> u64 {
     if job.memory_mib == 0 {
@@ -451,14 +483,11 @@ fn layout(
         .min(max_threads())
         .min((budget / (2 * per)).max(1) as usize);
     let room = budget.saturating_sub(per * threads as u64).max(128);
-    let limit = if job.block_mib == 0 {
-        128
-    } else {
-        job.block_mib as u64
-    }
-    .min(room / 12)
-    .max(1)
-        * MIB;
+    let requested_mib = if job.block_mib == 0 { 128 } else { job.block_mib as u64 };
+    let limit = requested_mib.min(room / 12).max(1) * MIB;
+    // Independent replay has its own working-set estimate. Keep a complete
+    // PNG when it fits both that budget and the requested block size.
+    let plane_limit = if job.gradient_replay { requested_mib * MIB } else { limit };
     let pixels = (room * MIB / if heavy { 96 } else { 64 }).min(32 * MIB);
     let raw = job.speed == Speed::Fast && level == Level::Bytes;
     let mut plans = Vec::new();
@@ -477,7 +506,7 @@ fn layout(
                 let bytes = &head[..len];
                 if f == image::ImageFormat::Png {
                     plane_memory = crate::pngbytes::planes::working_set(bytes, n)
-                        .filter(|&cost| cost <= budget * MIB && n <= limit)
+                        .filter(|&cost| cost <= budget * MIB && n <= plane_limit)
                         .unwrap_or(0);
                 }
                 peek_dims(bytes, f)
@@ -540,10 +569,14 @@ fn layout(
         limit / MIB,
         pixels
     ));
+    if plans.iter().any(|p| p.plane_memory > 0 && p.bytes > limit) {
+        job.log(format!("独立 PNG 按回放工作内存调度，单文件上限 {requested_mib} MiB"));
+    }
     Ok(Layout {
         plans,
         threads,
         budget,
+        ordinary_limit: limit,
     })
 }
 
@@ -782,12 +815,19 @@ impl Session<'_> {
                 self.job.lossy_budget() as u8,
             ]);
         }
+        if self.job.small_png_trial { digest.update(b"small-png-single-stream-trial"); }
         if self.job.detail_fast { digest.update(b"detail-pilot-and-switch"); }
         if self.job.detail_pixels { digest.update(b"balanced-detail-pixels"); }
         if self.job.source_textures { digest.update(b"exact-source-rgba-dictionary"); }
         digest.update([plan.slice as u8]);
         if plan.plane_memory != 0 {
             digest.update(b"independent-p16z");
+            if self.job.gradient_replay {
+                digest.update(b"coordinate-gradient-replay");
+                if self.row_layout() {
+                    digest.update(b"row-idat-replay");
+                }
+            }
         }
         digest.update(plan.offset.to_le_bytes());
         digest.update(plan.total.to_le_bytes());
@@ -1036,7 +1076,11 @@ impl Session<'_> {
                     .all(|name| pixel_format(name) != Some(image::ImageFormat::Png)));
         // A 16-bit fallback never enters the 8-bit quality search. Retain
         // the ordinary byte-mode search for non-replayable byte archives.
-        if (level == Level::Bytes && passthrough) || (level != Level::Bytes && plan.plane_memory > 0) {
+        // Oversized replay candidates must not enter a general search that
+        // was budgeted for much smaller blocks. Preserve their bytes directly.
+        let replay_only = plan.plane_memory > 0
+            && (level != Level::Bytes || plan.bytes > self.layout.ordinary_limit);
+        if (level == Level::Bytes && passthrough) || replay_only {
             let data = raw_batch(self.root, &input.names, level, job)?;
             return Ok(payload(input, plan, &data, &SplitStats::default()));
         }
@@ -1103,6 +1147,7 @@ impl Session<'_> {
         let mut ready = VecDeque::new();
         let high_cache = crate::pngbytes::planes::HighCache::default();
         let mut planes = 0;
+        let mut gradients = 0;
         for (i, plan) in self.layout.plans.iter().enumerate() {
             job.check()?;
             job.block(format!("块 {}/{} · ", i + 1, self.layout.plans.len()));
@@ -1128,13 +1173,14 @@ impl Session<'_> {
             if ready.is_empty() && plan.plane_memory > 0 && cached.is_none() {
                 ready = self.plane_window(i, level, &mut dict, first.take(), &high_cache, &mut summary.verify)?;
             }
-            let (mut src, prepared) = match ready.pop_front() {
+            let (mut src, prepared, gradient) = match ready.pop_front() {
                 Some(pair) => pair,
                 None => (match first {
                     Some(src) => src,
                     None => self.source(plan, level, &mut dict, None)?,
-                }, None),
+                }, None, false),
             };
+            gradients += usize::from(gradient);
             let checked_plane = prepared.is_some();
             let (data, hash) = match (cached, prepared) {
                 (Some(v), _) => {
@@ -1219,6 +1265,9 @@ impl Session<'_> {
         summary.output_bytes = f.stream_position().map_err(err)?;
         f.set_len(summary.output_bytes).map_err(err)?;
         summary.raw = summary.files - summary.coded;
+        if job.gradient_replay {
+            job.log(format!("渐变 PNG 可逆重建新增 {gradients} 帧"));
+        }
         if planes != 0 {
             job.log(format!("P16Z 已逐字节回放 {planes} 个独立 16 位 PNG 文件"));
             if level != Level::Bytes {

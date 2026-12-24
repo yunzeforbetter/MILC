@@ -562,20 +562,10 @@ fn nearest_order(features: &[Signature], job: &Job) -> Result<Vec<usize>, String
         return Ok(Vec::new());
     }
     let mean = std::array::from_fn(|i| (features.iter().map(|feature| feature[i] as usize).sum::<usize>() / features.len()) as u8);
-    let distances = job.matcher.as_ref().and_then(|backend| match backend.distances(features) {
-        Ok(v) if v.len() == features.len() * features.len() => {
-            job.log(format!("设备匹配完成，共 {} 张图片", features.len()));
-            Some(v)
-        }
-        Err(e) => {
-            job.log(format!("设备匹配失败，使用 CPU，{e}"));
-            None
-        }
-        _ => {
-            job.log("设备匹配返回长度异常，使用 CPU");
-            None
-        }
-    });
+    let distances = job.distance_matrix(features);
+    if distances.is_some() {
+        job.log(format!("设备匹配完成，共 {} 张图片", features.len()));
+    }
     let mut remaining: Vec<usize> = (0..features.len()).collect();
     let mut next = features
         .iter()
@@ -757,6 +747,9 @@ pub fn compress_with_target(
     job: &Job,
 ) -> Result<Summary, String> {
     let start = Instant::now();
+    if job.gradient_replay && (level != Level::Bytes || job.speed == Speed::Fast) {
+        return Err("--gradient-replay 仅支持文件字节无损的均衡、高压缩及极限档".into());
+    }
     if job.local_fast && !job.local_quality {
         return Err("局部快速搜索需要启用局部感知质量".into());
     }
@@ -1058,7 +1051,11 @@ fn build_archive(root: &Path, names: &[String], level: Level, threads: usize, jo
         } else {
             Order::Raw
         };
-        return build_ordered(root, names, level, threads, job, mode, job.speed);
+        let best = build_ordered(root, names, level, threads, job, mode, job.speed)?;
+        if job.small_png_trial && job.speed == Speed::High && level == Level::Bytes {
+            return search::small_png(root, names, mode, best, job);
+        }
+        return Ok(best);
     }
     let mut best = build_ordered(root, names, level, threads, job, Order::Raw, Speed::Max)?;
     if level != Level::Bytes || !Encoder::indexed_enabled() {
@@ -1275,11 +1272,12 @@ fn build_payload(
                         }
                     }
                     let mut rapid = quick.then(|| fast::Writer::new(speed == Speed::Balanced));
-                    let mut detail = (job.detail_pixels && quick && speed == Speed::Balanced && !small_tiles)
+                    let small_trial = job.small_png_trial && level == Level::Bytes && speed == Speed::Balanced;
+                    let mut detail = ((job.detail_pixels || small_trial) && speed == Speed::Balanced && quick && !small_tiles)
                         .then(balanced::detail::Trial::default);
                     // Delay the ordinary pass until we know the shard makeup.
                     // Shared-base pruning must still see its original baseline.
-                    let mut selection = (job.detail_fast && detail.is_some() && !job.shared_bases
+                    let mut selection = ((job.detail_fast || small_trial) && detail.is_some() && !job.shared_bases
                         && mine.len() <= 4096
                         && balanced::detail::Trial::can_defer(mine.iter().map(|&i| dims[i])))
                         .then(balanced::detail::Selection::default);

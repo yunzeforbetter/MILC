@@ -1,5 +1,5 @@
 //! 命令行入口：
-//!   milc-cli compress <目录或文件> <输出.imgp> [--level visual|pixel|bytes|lossy] [--quality 0..100 | --target-percent 1..100] [--threads N] [--pattern auto|off] [--no-verify]
+//!   milc-cli compress <目录或文件> <输出.imgp> [--auto] [--level visual|pixel|bytes|lossy] [--quality 0..100 | --target-percent 1..100] [--threads N] [--pattern auto|off] [--no-verify]
 //!   milc-cli decompress <输入.imgp> <输出目录>
 
 use milc::container::{compress_with_target, decompress, human, max_threads, Level};
@@ -9,13 +9,15 @@ use std::process::ExitCode;
 
 fn usage() -> ExitCode {
     eprintln!(
-        "用法:\n  milc-cli pixpack --help\n  milc-cli compress <目录或文件> <输出.imgp> [--level visual|pixel|bytes|lossy] [--quality 0..100 | --target-percent 1..100] [--threads N] [--pattern auto|off] [--no-verify]\n  milc-cli decompress <输入.imgp> <输出目录> [--memory-mib N]\n\n\
+        "用法:\n  milc-cli pixpack --help\n  milc-cli compress <目录或文件> <输出.imgp> [--auto] [--level visual|pixel|bytes|lossy] [--quality 0..100 | --target-percent 1..100] [--threads N] [--pattern auto|off] [--no-verify]\n  milc-cli decompress <输入.imgp> <输出目录> [--memory-mib N]\n\n\
          --level bytes|pixel|visual|lossy  默认 bytes，逐字节恢复原文件，其他档位可能重新编码。\n\
          --quality Q  有损质量，默认 80，越大画质越高。100 仍是有损模式。\n\
          --target-percent P  有损归档最多占原文件总字节数的 P%，未达标时返回错误。\n\
+         --auto  与图形界面相同的自动档位，不与单项算法开关混用。省略时沿用原命令行行为。\n\
          --speed fast|balanced|high|max  极速/均衡（默认）/高压缩/极限\n\
          --memory-mib N  内存规划预算 512–65536，默认自动\n\
          --block-mib N  每块输入上限 1–256，默认 128，受预算限制\n\
+         --gradient-replay  文件字节无损非极速档试压渐变 PNG 可逆重建，需配套解压器\n\
          --shared-bases  文件字节无损的均衡或极限档试压跨图模板、局部颜色回归、PNG 匹配决策和 TGA 通道分离。极限档额外比较整块编码体积\n\
          --adaptive  文件极限档按组调节试压量，自动开启共享，可能略大于完整搜索\n\
          --classic-pixel  像素极限档使用原预测器，降低解码耗时\n\
@@ -73,10 +75,21 @@ fn main() -> ExitCode {
             let mut verify = true;
             let mut quality = None;
             let mut target = None;
-            let mut threads = max_threads();
+            let auto = args[3..].iter().any(|arg| arg == "--auto");
+            let mut threads = None;
             let mut i = 3;
             while i < args.len() {
-                match args[i].as_str() {
+                let flag = args[i].as_str();
+                if auto && !matches!(flag,
+                    "--auto" | "--level" | "--speed" | "--quality" | "--target-percent" | "--target-bytes"
+                    | "--min-s2" | "--alpha-error" | "--threads" | "--memory-mib" | "--block-mib"
+                    | "--resume" | "--no-resume" | "--no-verify"
+                ) {
+                    eprintln!("--auto 不支持选项 {flag}，如需手动指定算法请去掉 --auto");
+                    return ExitCode::FAILURE;
+                }
+                match flag {
+                    "--auto" => (),
                     "--level" => {
                         let Some(l) = args.get(i + 1).and_then(|s| Level::parse(s)) else {
                             return usage();
@@ -118,6 +131,7 @@ fn main() -> ExitCode {
                     }
                     "--gpu" => job.matcher = Some(milc::cuda::Cuda::batched()),
                     "--shared-bases" => job.shared_bases = true,
+                    "--gradient-replay" => job.gradient_replay = true,
                     "--local-quality" => job.local_quality = true,
                     "--shared-textures" => job.shared_textures = true,
                     "--detail-pixels" => job.detail_pixels = true,
@@ -214,7 +228,7 @@ fn main() -> ExitCode {
                         let Some(n) = args.get(i + 1).and_then(|s| s.parse::<usize>().ok()) else {
                             return usage();
                         };
-                        threads = n;
+                        threads = Some(n);
                         i += 1;
                     }
                     "--pattern" => {
@@ -243,6 +257,17 @@ fn main() -> ExitCode {
                     return usage();
                 }
                 level = Level::Lossy(q);
+            }
+            let threads = threads.unwrap_or_else(|| if auto { job.speed.preset_threads() } else { max_threads() });
+            if auto {
+                let mut preset = Job::preset(level, job.speed, target.is_some() || job.target_bytes.is_some());
+                preset.target_bytes = job.target_bytes;
+                preset.min_s2 = job.min_s2;
+                preset.alpha_error = job.alpha_error;
+                preset.memory_mib = job.memory_mib;
+                preset.block_mib = job.block_mib;
+                preset.no_resume = job.no_resume;
+                job = preset;
             }
             compress_with_target(Path::new(&args[1]), Path::new(&args[2]), level, verify, threads.clamp(1, 64), target, &job).map(|s| {
                 println!("level={}",s.level.label());

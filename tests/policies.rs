@@ -28,6 +28,11 @@ fn incompatible_policies_fail_without_overwriting() {
     fs::write(root.join("in.png"), include_bytes!("../assets/icon.png")).unwrap();
     fs::write(root.join("out"), "keep").unwrap();
     for args in [
+        "--auto --gpu",
+        "--pattern off --auto",
+        "--auto --detail-fast",
+        "--level lossy --webp-method auto --auto",
+        "--level lossy --auto --target-bytes 1",
         "--adaptive",
         "--level bytes --classic-pixel --speed max",
         "--level visual --wavelet --speed max",
@@ -261,4 +266,60 @@ fn min_s2_hundred_never_allows_pixel_errors() {
             .as_raw(),
         &img.px
     );
+}
+
+#[test]
+fn automatic_modes_verify_and_preserve_constraints() {
+    let d = tempfile::tempdir().unwrap();
+    let root = d.path();
+    let img = sample();
+    let bytes = milc::imageio::encode_png(&img).unwrap();
+    fs::write(root.join("in.png"), &bytes).unwrap();
+    for speed in ["fast", "balanced", "high", "max"] {
+        run(root, &["compress", "in.png", "a.imgp", "--auto", "--speed", speed,
+            "--level", "bytes", "--memory-mib", "512"], true);
+        run(root, &["decompress", "a.imgp", speed], true);
+        assert_eq!(fs::read(root.join(speed).join("in.png")).unwrap(), bytes);
+    }
+    run(root, &["compress", "in.png", "target.imgp", "--speed", "high",
+        "--level", "lossy", "--target-bytes", "65536", "--alpha-error", "2", "--auto"], true);
+    assert!(fs::metadata(root.join("target.imgp")).unwrap().len() <= 65536);
+    run(root, &["compress", "in.png", "q.imgp", "--auto", "--level", "lossy",
+        "--quality", "80", "--speed", "max", "--min-s2", "100"], milc::NATIVE_CODECS);
+    if !milc::NATIVE_CODECS {
+        assert!(!root.join("q.imgp").exists());
+    }
+}
+
+#[test]
+fn high_preset_compares_tiny_png_groups_and_restores_originals() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let source = root.join("set");
+    fs::create_dir(&source).unwrap();
+    let mut img = sample();
+    for n in 0..3 {
+        img.px[0] = n;
+        let mut file = milc::imageio::encode_png(&img).unwrap();
+        file.extend_from_slice(b"keep the tail");
+        fs::write(source.join(format!("{n}.png")), file).unwrap();
+    }
+    for speed in ["balanced", "high"] {
+        let result = Command::new(CLI)
+            .current_dir(root)
+            .args(["compress", "set", speed, "--auto", "--speed", speed, "--threads", "1"])
+            .output()
+            .unwrap();
+        assert!(result.status.success(), "{result:?}");
+        let mut log = result.stdout;
+        log.extend_from_slice(&result.stderr);
+        assert_eq!(String::from_utf8_lossy(&log).contains("小图整块比较"), speed == "high");
+    }
+    let length = |name: &str| fs::metadata(root.join(name)).unwrap().len();
+    assert!(length("high") <= length("balanced"));
+    run(root, &["decompress", "high", "restored"], true);
+    for n in 0..3 {
+        let name = format!("{n}.png");
+        assert_eq!(fs::read(root.join("restored").join(&name)).unwrap(), fs::read(source.join(name)).unwrap());
+    }
 }

@@ -39,7 +39,7 @@ fn features(img: &Img, pos: usize, p: Patch, s: i32) -> [i8; 16] {
 const MAX_PIXELS: usize = 1 << 20;
 type Cache = Arc<Vec<[i8; 2]>>;
 fn compute(img: &Img, job: &Job) -> Result<Option<Cache>, String> {
-    let Some(device) = &job.matcher else {
+    let Some(device) = job.device() else {
         return Ok(None);
     };
     if img.w < 5 || img.h < 3 || img.w * img.h > MAX_PIXELS {
@@ -75,7 +75,7 @@ fn compute(img: &Img, job: &Job) -> Result<Option<Cache>, String> {
         match result {
             Ok(values) => dst.extend(values),
             Err(reason) => {
-                job.log(format!("离线预测回退 CPU：{reason}"));
+                job.device_error("离线预测", &reason);
                 return Ok(None);
             }
         }

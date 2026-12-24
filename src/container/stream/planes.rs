@@ -4,7 +4,7 @@ use super::*;
 use crate::pngbytes::planes::HighCache;
 
 type Frame = (Vec<u8>, Hash);
-type Ready = (Input, Option<Frame>);
+type Ready = (Input, Option<Frame>, bool);
 
 fn parallel<T: Send, U: Send>(
     items: Vec<T>,
@@ -31,6 +31,10 @@ fn parallel<T: Send, U: Send>(
 }
 
 impl Session<'_> {
+    pub(super) fn row_layout(&self) -> bool {
+        self.job.gradient_replay && matches!(self.job.speed, Speed::High | Speed::Max)
+    }
+
     pub(super) fn plane_window(
         &self,
         start: usize,
@@ -70,18 +74,19 @@ impl Session<'_> {
         }
         let encoded = parallel(inputs, |(plan, file, hash, input)| {
             job.check()?;
-            let frame = self.plane_trial(file, hash, &input, level, cache)?;
+            let (frame, rows) = self.plane_trial(file, hash, &input, level, cache, self.row_layout())?;
             job.advance(1);
-            Ok((plan, input, frame))
+            Ok((plan, input, frame, rows, hash))
         })?;
 
         // A candidate is only valid if the real decoder reproduces the PNG
         // including all DEFLATE choices, chunk boundaries, CRCs and padding.
         // This mandatory replay also serves as the normal verification pass.
         let t = Instant::now();
-        let checked = parallel(encoded, |(plan, input, mut frame)| {
+        let checked = parallel(encoded, |(plan, input, mut frame, mut rows, hash)| {
             job.check()?;
-            if let Some((data, _)) = &frame {
+            let mut gradient = false;
+            while let Some((data, _)) = &frame {
                 let Body::Batch(_, _, inner) = body(data)? else {
                     return Err("16 位 PNG 块格式错误".into());
                 };
@@ -91,10 +96,23 @@ impl Session<'_> {
                             && s.level == level
                             && s.table[0].name == input.names[0] =>
                     {
+                        gradient = s.plane.is_some_and(crate::pngbytes::planes::is_gradient);
                         let original = slice(self.root, &input.names[0], plan)?;
                         if s.raw != original {
                             return Err(format!("校验失败：{} 与原文件不一致", input.names[0]));
                         }
+                        break;
+                    }
+                    // Matching chunk counts do not imply matching boundaries.
+                    // Drop the speculative frame before retrying with its table.
+                    _ if rows => {
+                        drop(frame.take());
+                        job.check()?;
+                        let file = slice(self.root, &input.names[0], plan)?;
+                        if Sha256::digest(&file)[..] != hash {
+                            return Err(format!("校验失败：{} 已变更", input.names[0]));
+                        }
+                        (frame, rows) = self.plane_trial(file, hash, &input, level, cache, false)?;
                     }
                     // A matching header does not guarantee the exact zlib profile.
                     // The ordinary file encoder will preserve the original instead.
@@ -102,7 +120,7 @@ impl Session<'_> {
                 }
             }
             job.advance(1);
-            Ok((input, frame))
+            Ok((input, frame, gradient))
         })?;
         if let Some(d) = verify_time {
             *d += t.elapsed();
@@ -117,14 +135,16 @@ impl Session<'_> {
         input: &Input,
         level: Level,
         cache: &HighCache,
-    ) -> Result<Option<Frame>, String> {
+        allow_rows: bool,
+    ) -> Result<(Option<Frame>, bool), String> {
         let Some(name) = input.names.first() else {
-            return Ok(None); // An existing cross-frame reference.
+            return Ok((None, false)); // An existing cross-frame reference.
         };
         let size = file.len() as u64;
-        let Some(packed) = crate::pngbytes::planes::trial(&file, hash, cache) else {
-            return Ok(None);
+        let Some(mut packed) = crate::pngbytes::planes::trial(&file, hash, cache, self.job.gradient_replay) else {
+            return Ok((None, false));
         };
+        let rows = allow_rows && crate::pngbytes::planes::try_row_layout(&mut packed, &file);
         drop(file);
         self.job.check()?;
         let entry = Entry {
@@ -144,7 +164,7 @@ impl Session<'_> {
         };
         let data = batch_payload(input, &inner, &stats);
         let hash = record_hash(&input.key, &data);
-        Ok(Some((data, hash)))
+        Ok((Some((data, hash)), rows))
     }
 }
 

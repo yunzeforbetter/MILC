@@ -8,7 +8,7 @@ use eframe::egui::{
     self, Align, Align2, Color32, CornerRadius, FontId, Frame, Id, Layout, Margin, Rect, RichText, Sense, Shadow, Stroke, StrokeKind, Vec2,
 };
 use milc::container::{compress_with_target, decompress, human, max_threads, peek_level, Extracted, Level, Summary};
-use milc::job::{Job, Speed, LossyCodec, WebpMethod};
+use milc::job::{Job, Speed};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -84,6 +84,13 @@ enum CompressionTab {
     Lossy,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum LossyGoal {
+    Quality,
+    Percent,
+    Bytes,
+}
+
 enum Outcome {
     Compressed(Summary),
     Extracted(Extracted, PathBuf),
@@ -101,44 +108,17 @@ struct App {
     compression_tab: CompressionTab,
     lossless_level: Level,
     quality: u8,
-    use_target: bool,
+    goal: LossyGoal,
     target_percent: u8,
-    threads: usize,
-    verify: bool,
-    patterns: bool,
-    speed: Speed,
-    resume: bool,
-    gpu: bool,
-    shared_bases: bool,
-    adaptive: bool,
-    classic_pixel: bool,
-    jpeg_xl: bool,
-    require_s2: bool,
-    use_bytes: bool,
     target_bytes: u64,
     alpha_error: u8,
+    require_s2: bool,
     min_s2: u8,
-    context_mix: bool,
-    wavelet: bool,
-    local_bands: bool,
-    packets: bool,
-    deflate_replay: bool,
-    textures: bool,
-    pretrained: bool,
-    atlas: bool,
-    lossy_codec: LossyCodec,
-    webp_method: WebpMethod,
-    local_quality: bool,
-    local_fast: bool,
-    shared_textures: bool,
-    rgb_textures: bool,
-    source_textures: bool,
-    detail_pixels: bool,
-    detail_fast: bool,
-    photo_rd: bool,
-    photo_fast: bool,
-    photo_max: bool,
-    joint_rd: bool,
+    threads: usize,
+    verify: bool,
+    speed: Speed,
+    resume: bool,
+    basic_file: bool,
     budget: usize,
     block: usize,
     archive: String,
@@ -161,44 +141,17 @@ impl App {
             compression_tab: CompressionTab::Lossless,
             lossless_level: Level::Bytes,
             quality: 80,
-            use_target: false,
+            goal: LossyGoal::Quality,
             target_percent: 30,
-            threads: max_threads().min(4),
-            verify: true,
-            patterns: true,
-            speed: Speed::Balanced,
-            resume: true,
-            gpu: false,
-            shared_bases: false,
-            adaptive: false,
-            classic_pixel: false,
-            jpeg_xl: false,
-            require_s2: false,
-            use_bytes: false,
             target_bytes: 1048576,
             alpha_error: 0,
+            require_s2: false,
             min_s2: 75,
-            context_mix: false,
-            wavelet: false,
-            local_bands: false,
-            packets: false,
-            deflate_replay: false,
-            textures: false,
-            pretrained: false,
-            atlas: false,
-            lossy_codec: LossyCodec::Webp,
-            webp_method: WebpMethod::Thorough,
-            local_quality: false,
-            local_fast: false,
-            shared_textures: false,
-            rgb_textures: false,
-            source_textures: false,
-            detail_pixels: false,
-            detail_fast: false,
-            photo_rd: false,
-            photo_fast: false,
-            photo_max: false,
-            joint_rd: false,
+            threads: 0,
+            verify: true,
+            speed: Speed::Balanced,
+            resume: true,
+            basic_file: false,
             budget: 0,
             block: 128,
             archive: String::new(),
@@ -227,68 +180,39 @@ impl App {
     fn compression(&self) -> (Level, Option<u8>) {
         match self.compression_tab {
             CompressionTab::Lossless => (self.lossless_level, None),
-            CompressionTab::Lossy => (Level::Lossy(self.quality), (self.use_target && !self.use_bytes).then_some(self.target_percent)),
+            CompressionTab::Lossy => (Level::Lossy(self.quality), (self.goal == LossyGoal::Percent).then_some(self.target_percent)),
         }
     }
 
-    fn start(&mut self) {
-        let mut job = Job::new();
-        let lossless = self.tab == Tab::Compress && self.compression_tab == CompressionTab::Lossless;
-        job.set_patterns(lossless && self.patterns);
-        job.speed = if lossless { self.speed } else { Speed::Balanced };
-        job.no_resume = !self.resume;
-        job.shared_bases = lossless && self.lossless_level == Level::Bytes
-            && matches!(self.speed, Speed::Balanced | Speed::Max) && self.shared_bases;
-        if !lossless {
+    fn make_job(&self) -> Job {
+        if self.tab == Tab::Decompress {
+            let mut job = Job::new();
+            job.memory_mib = self.budget;
+            return job;
+        }
+        let (level, _) = self.compression();
+        let lossy = level.quality().is_some();
+        let mut job = if level == Level::Bytes && self.basic_file {
+            let mut job = Job::new();
+            job.speed = self.speed;
+            job.log("基础文件编码 · 关闭自动扩展候选");
+            job
+        } else {
+            Job::preset(level, self.speed, lossy && self.goal != LossyGoal::Quality)
+        };
+        if lossy {
             job.min_s2 = self.require_s2.then_some(self.min_s2);
-            job.target_bytes=(self.use_target && self.use_bytes).then_some(self.target_bytes);
-            job.alpha_error=self.alpha_error;
-            job.lossy_codec = self.lossy_codec;
-            job.webp_method = self.webp_method;
-            job.local_quality = self.tab == Tab::Compress && !self.use_target && self.local_quality;
-            job.local_fast = job.local_quality && self.local_fast;
-            job.shared_textures = self.tab == Tab::Compress && !self.use_target && self.shared_textures;
-            job.rgb_textures = job.shared_textures && self.rgb_textures;
-            job.photo_rd = self.tab == Tab::Compress && !self.use_target && self.photo_rd
-                && milc::NATIVE_CODECS && self.lossy_codec == LossyCodec::Webp;
-            job.photo_fast = job.photo_rd && self.photo_fast;
-            job.photo_max = job.photo_rd && !self.photo_fast && self.photo_max;
-            job.joint_rd = self.tab == Tab::Compress && !self.use_target && self.joint_rd && milc::NATIVE_CODECS;
+            job.target_bytes = (self.goal == LossyGoal::Bytes).then_some(self.target_bytes);
+            job.alpha_error = self.alpha_error;
         }
-        job.detail_pixels = self.tab == Tab::Compress && lossless && self.speed == Speed::Balanced
-            && matches!(self.lossless_level, Level::Bytes | Level::Pixel) && self.detail_pixels;
-        job.detail_fast = job.detail_pixels && self.detail_fast;
-        job.source_textures = self.tab == Tab::Compress && self.source_textures
-            && ((lossless && self.lossless_level == Level::Pixel) || (!lossless && !self.use_target));
-        job.jpeg_xl = self.jpeg_xl && lossless && self.lossless_level == Level::Bytes && self.speed != Speed::Fast;
-        job.deflate_replay = lossless && self.lossless_level == Level::Bytes
-            && self.speed == Speed::Max && self.deflate_replay;
-        job.adaptive = self.adaptive && job.shared_bases && self.speed == Speed::Max;
-        if lossless && matches!(self.lossless_level,Level::Bytes|Level::Pixel) && !self.speed.quick() && !job.adaptive {
-            job.context_mix = self.context_mix;
-            job.wavelet = self.wavelet;
-        }
-        job.local_bands = (self.local_bands || self.packets || self.textures) && lossless && self.speed == Speed::Max
-            && matches!(self.lossless_level, Level::Bytes | Level::Pixel)
-            && !(self.lossless_level == Level::Pixel && self.classic_pixel);
-        if job.local_bands && self.textures {
-            job.texture_mode = if self.atlas {
-                milc::job::TextureMode::Atlas
-            } else if self.pretrained {
-                milc::job::TextureMode::Pretrained
-            } else {
-                milc::job::TextureMode::Auto
-            };
-        } else if job.local_bands && self.packets {
-            job.packet_mode = milc::job::PacketMode::Auto;
-        }
-        job.classic_pixel = lossless && self.lossless_level == Level::Pixel && self.speed == Speed::Max && self.classic_pixel;
-        if lossless && self.gpu && self.speed != Speed::Fast {
-            job.matcher = Some(milc::cuda::Cuda::batched());
-        }
+        job.no_resume = !self.resume;
         job.memory_mib = self.budget;
         job.block_mib = self.block;
-        let job = Arc::new(job);
+        job
+    }
+
+    fn start(&mut self) {
+        let job = Arc::new(self.make_job());
         let worker_job = Arc::clone(&job);
         self.result = None;
         self.logs.clear();
@@ -296,7 +220,7 @@ impl App {
             Tab::Compress => {
                 let (level, target) = self.compression();
                 let verify = self.verify;
-                let threads = self.threads;
+                let threads = if self.threads == 0 { self.speed.preset_threads() } else { self.threads };
                 let (input, output) = (PathBuf::from(&self.input), PathBuf::from(&self.output));
                 std::thread::spawn(move || {
                     guarded(|| compress_with_target(&input, &output, level, verify, threads, target, &worker_job).map(Outcome::Compressed))
@@ -421,11 +345,11 @@ fn primary_button(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
     ui.add_enabled(enabled, btn).clicked()
 }
 
-/// 四张可选卡片横向排列，返回用户选择。
+/// 三张无损模式卡片。
 fn level_picker(ui: &mut egui::Ui, current: &mut Level, enabled: bool) {
     const GAP: f32 = 10.0;
     let width = ((ui.available_width() - GAP * 2.0) / 3.0).max(120.0);
-    let height = 108.0f32;
+    let height = if ui.clip_rect().height() < 700.0 { 94.0 } else { 108.0 };
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
         for l in [Level::Bytes, Level::Pixel, Level::Visual] {
@@ -498,8 +422,10 @@ impl eframe::App for App {
         }
 
         egui::CentralPanel::default().frame(Frame::new().fill(BG)).show(ctx, |ui| {
+            let compact = ui.available_height() < 700.0;
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                ui.add_space(22.0);
+                ui.spacing_mut().item_spacing.y = if compact { 3.0 } else { 6.0 };
+                ui.add_space(if compact { 10.0 } else { 22.0 });
                 // 标题行
                 plain_row(ui, |ui| {
                     ui.horizontal(|ui| {
@@ -515,7 +441,7 @@ impl eframe::App for App {
                         });
                     });
                 });
-                ui.add_space(18.0);
+                ui.add_space(if compact { 8.0 } else { 18.0 });
 
                 match self.tab {
                     Tab::Compress => self.compress_ui(ui),
@@ -523,7 +449,7 @@ impl eframe::App for App {
                 }
 
                 // 操作区
-                ui.add_space(14.0);
+                ui.add_space(if compact { 8.0 } else { 14.0 });
                 plain_row(ui, |ui| {
                     ui.horizontal(|ui| {
                         if let Some(r) = &self.running {
@@ -626,198 +552,130 @@ impl App {
             }
             ui.add_space(10.0);
             ui.add_enabled_ui(enabled, |ui| {
-                let lossy = self.compression_tab == CompressionTab::Lossy;
-                if lossy {
-                    ui.horizontal_wrapped(|ui| {
-                        if milc::NATIVE_CODECS {
-                            ui.label("照片");
-                            for (v, label) in [(LossyCodec::Webp,"WebP"),(LossyCodec::Auto,"自动择优"),(LossyCodec::Avif,"AVIF"),(LossyCodec::Jxl,"JPEG XL")] {
-                                ui.selectable_value(&mut self.lossy_codec,v,label).on_hover_text("非 WebP 帧需要 MILC 完整构建解压。透明图回退 WebP。");
-                            }
-                        }
-                        if milc::NATIVE_CODECS {
-                            ui.checkbox(&mut self.require_s2,"最低 S2").on_hover_text("逐图检查 SSIMULACRA2。透明图须在黑、深灰、浅灰和白底上全部达标。短边小于 64 像素、总面积超过 2,097,152 像素或设为 100 分时只接受像素完全相同的结果或原件。");
-                            if self.require_s2 {ui.add(egui::DragValue::new(&mut self.min_s2).range(0..=100));}
-                        }
-                        ui.label("WebP 搜索");
-                        for (v,label) in [(WebpMethod::Auto,"自动"),(WebpMethod::Fast,"快速"),(WebpMethod::Thorough,"精细")] {
-                            ui.selectable_value(&mut self.webp_method,v,label).on_hover_text("自动对小图和透明图用 method 4，其余用 method 6。");
-                        }
-                    });
-                    ui.horizontal_wrapped(|ui| {
-                        ui.selectable_value(&mut self.use_target, false, "按质量");
-                        ui.selectable_value(&mut self.use_target, true, "按目标体积");
-                        ui.spacing_mut().slider_width = 220.0;
-                        if self.use_target {
-                            ui.checkbox(&mut self.use_bytes,"按字节");
-                            if self.use_bytes {
-                                ui.add(egui::DragValue::new(&mut self.target_bytes).range(1..=u64::MAX).suffix(" B"));
-                            } else {
-                                ui.add(egui::Slider::new(&mut self.target_percent, 1..=100).suffix("%"));
-                            }
-                        } else {
-                            ui.add(egui::Slider::new(&mut self.quality, 0..=100));
-                            ui.checkbox(&mut self.local_quality, "局部感知质量")
-                                .on_hover_text("按 16×16 区域调节 WebP 码率。完整搜索同时比较局部预处理，优先保留已获得的画质。");
-                            if self.local_quality {
-                                ui.checkbox(&mut self.local_fast, "局部快速搜索")
-                                    .on_hover_text("仅试最多两次编码器内优化，保留原始质量门槛，跳过额外预处理。适合批量照片。");
-                            }
-                        }
-                    });
-                    if !self.use_target {
-                        ui.horizontal_wrapped(|ui| {
-                            ui.checkbox(&mut self.shared_textures, "共享纹理字典")
-                                .on_hover_text("跨图共用颜色帧和透明纹理。只在归档更小时使用，需要新版解压。");
-                            ui.add_enabled(self.shared_textures, egui::Checkbox::new(&mut self.rgb_textures, "共享形状与局部 RGB"))
-                                .on_hover_text("跨图复用透明轮廓、形状索引、换色表和小图块，合并重复帧头，保持已选画质。命中时需新版解压器。");
-                            if milc::NATIVE_CODECS && self.lossy_codec == LossyCodec::Webp {
-                                ui.checkbox(&mut self.photo_rd, "照片深度试压")
-                                    .on_hover_text("以当前 WebP 输出为基准，对不透明图片试压两种 AVIF 采样。JPEG 原件另试可逆转码。耗时更长，需要完整构建解压。");
-                                if self.photo_rd {
-                                    if ui.checkbox(&mut self.photo_fast, "照片快速搜索")
-                                        .on_hover_text("缩短 AVIF 搜索，最多试压五次，沿用同一组画质检查。可能错过更小的结果。").changed() && self.photo_fast {
-                                        self.photo_max = false;
-                                    }
-                                    if ui.checkbox(&mut self.photo_max, "照片极限搜索")
-                                        .on_hover_text("在完整搜索后试压慢速 AVIF 和 JPEG XL，检查局部误差、均方误差与 S2。耗时较长。").changed() && self.photo_max {
-                                        self.photo_fast = false;
-                                    }
-                                }
-                            }
-                            ui.add_enabled(milc::NATIVE_CODECS, egui::Checkbox::new(&mut self.joint_rd, "图集联合率失真"))
-                                .on_hover_text("多试编码候选，逐图检查局部误差和 S2，再按整块的质量预算分配字节。需要完整构建。");
-                        });
-                    }
-                    ui.horizontal_wrapped(|ui|{
-                        ui.label("透明度最大误差");
-                        ui.add(egui::DragValue::new(&mut self.alpha_error).range(0..=127));
-                        ui.label(if self.alpha_error==0 {"0 表示精确保留 Alpha"}else{"允许改变半透明像素，保留全透明与全不透明端点"});
-                    });
-                    let hint = if self.use_target && self.use_bytes {
-                        format!("归档最多 {} 字节，含索引和原样文件。",self.target_bytes)
-                    } else if self.use_target {
-                        format!("归档最多占原文件总大小的 {}%，自动试压。未达标时会提示可达体积。", self.target_percent)
-                    } else {
-                        "数值越高，画质通常越好。质量 100 仍为有损压缩。".to_owned()
-                    };
-                    ui.label(RichText::new(hint).size(12.0).color(TEXT_WEAK));
+                if self.compression_tab == CompressionTab::Lossy {
+                    self.lossy_ui(ui);
                 } else {
                     level_picker(ui, &mut self.lossless_level, enabled);
-                    ui.add_space(10.0);
-                    ui.horizontal_wrapped(|ui| {
-                        ui.label("速度");
-                        for s in Speed::ALL {
-                            ui.selectable_value(&mut self.speed, s, s.label()).on_hover_text(match s {
-                                Speed::Fast => "文件字节档直接压缩原文件。像素档快速预测。",
-                                Speed::Balanced => "自适应颜色预测、共享图块和四路 rANS，按实际体积择优",
-                                Speed::High => "深度像素模型，减少索引试编",
-                                Speed::Max => "完整试编，耗时较长",
-                            });
-                        }
-                    });
                 }
-                if !lossy && self.speed == Speed::Balanced && matches!(self.lossless_level, Level::Bytes | Level::Pixel) {
-                    ui.checkbox(&mut self.detail_pixels, "细节像素预测")
-                        .on_hover_text("默认完整比较细节与普通预测。采用新像素流时需要配套解压器。");
-                    if self.detail_pixels {
-                        ui.checkbox(&mut self.detail_fast, "细节快速选择")
-                            .on_hover_text("抽样后可跳过普通整片试压，可能错过更小的包。混合图集额外试压逐图切换，需新版解压。开启共享基础图层时沿用完整比较。");
-                    }
-                }
-                if (lossy && !self.use_target) || (!lossy && self.lossless_level == Level::Pixel) {
-                    ui.checkbox(&mut self.source_textures,"原图形状试压")
-                        .on_hover_text("小型静态 PNG 图集额外比较原图 RGBA 共享字典。仅在整包更小时采用。未命中仍使用当前档，命中需新版解压器。");
-                }
+                ui.add_space(10.0);
                 ui.horizontal_wrapped(|ui| {
-                    ui.label("并行上限");
-                    ui.add(egui::Slider::new(&mut self.threads, 1..=max_threads().min(64)));
-                    ui.label("内存预算");
-                    egui::ComboBox::from_id_salt("budget")
-                        .width(82.0)
-                        .selected_text(if self.budget == 0 {
-                            "自动".to_string()
-                        } else {
-                            format!("{} MiB", self.budget)
-                        })
-                        .show_ui(ui, |ui| {
-                            ui.selectable_value(&mut self.budget, 0, "自动");
-                            for b in [512, 1024, 2048, 4096, 8192, 16384] {
-                                ui.selectable_value(&mut self.budget, b, format!("{b} MiB"));
-                            }
-                        });
-                    ui.label("块上限");
-                    egui::ComboBox::from_id_salt("block")
-                        .width(76.0)
-                        .selected_text(format!("{} MiB", self.block))
-                        .show_ui(ui, |ui| {
-                            for b in [1, 8, 16, 32, 64, 128, 256] {
-                                ui.selectable_value(&mut self.block, b, format!("{b} MiB"));
-                            }
-                        });
+                    ui.label(RichText::new("压缩档位").strong());
+                    for speed in Speed::ALL {
+                        ui.selectable_value(&mut self.speed, speed, speed.label());
+                    }
                 });
-                let verify_label = match self.compression().0 {
-                    Level::Bytes => "压缩后逐文件校验原始字节",
-                    Level::Pixel => "压缩后校验全部 RGBA 像素",
-                    Level::Visual => "压缩后校验可见像素和透明度",
-                    Level::Lossy(_) => "压缩后校验码流、尺寸和透明度误差",
+                ui.add_space(3.0);
+                let hint = match self.speed {
+                    Speed::Fast => "优先速度，跳过额外试压。适合快速打包。",
+                    Speed::Balanced => "自动平衡体积与耗时，适合日常批量压缩。",
+                    Speed::High => "增加编码搜索，优先减小归档。建议先试一小批。",
+                    Speed::Max => "尽量减小归档，试压与解压可能明显变慢。",
                 };
-                ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut self.verify, RichText::new(verify_label).size(12.5).color(TEXT));
-                    ui.checkbox(&mut self.resume, "自动续压")
-                        .on_hover_text("重新运行时检查同路径 .partial 文件和源数据摘要");
-                    if !lossy && self.lossless_level == Level::Bytes && matches!(self.speed, Speed::Balanced | Speed::Max) {
-                        ui.checkbox(&mut self.shared_bases, "跨图共享")
-                            .on_hover_text("试压跨图模板、局部颜色回归、PNG 匹配决策和 TGA 通道分离。极限档还会比较整块压缩结果，保留更小的一份。会增加耗时，请用配套 MILC 解压。");
+                ui.label(RichText::new(hint).size(12.5).color(TEXT_WEAK));
+                let level = self.compression().0;
+                if level == Level::Bytes && self.basic_file {
+                    ui.label("使用基础文件编码，已关闭扩展候选。");
+                } else if milc::NATIVE_CODECS && ((level == Level::Bytes && self.speed != Speed::Fast)
+                    || (level.quality().is_some() && (self.speed == Speed::Max
+                        || self.speed == Speed::High && self.goal == LossyGoal::Quality))) {
+                    ui.label(RichText::new("若采用扩展编码，请用配套的完整构建解压。").size(12.0).color(TEXT_WEAK));
+                }
+                if !self.verify {
+                    ui.colored_label(DANGER, "已关闭压缩后校验");
+                }
+                if level.quality().is_some() {
+                    if self.alpha_error > 0 {
+                        ui.colored_label(DANGER, format!("已允许透明度误差，最大值 {}", self.alpha_error));
                     }
-                    if !lossy && milc::NATIVE_CODECS && self.lossless_level == Level::Bytes && self.speed != Speed::Fast {
-                        ui.checkbox(&mut self.jpeg_xl, "JPEG 可逆转码").on_hover_text("转码后逐字节还原验证，成功且更小时才写入。请用 MILC 完整构建解包。");
+                    if self.require_s2 {
+                        ui.label(format!("最低 S2 分数 {}", self.min_s2));
                     }
-                    if !lossy && self.speed == Speed::Max {
-                        if self.lossless_level == Level::Bytes {
-                            ui.checkbox(&mut self.deflate_replay, "PNG 原始压缩回放")
-                                .on_hover_text("尝试复现 PNG 的远距离短匹配和压缩参数。计入还原信息后更小才采用，扩展参数需新版 MILC 解包。");
-                        }
-                        if self.lossless_level == Level::Bytes && self.shared_bases {
-                            ui.checkbox(&mut self.adaptive, "自适应试压").on_hover_text("缩减小图和高密度照片的试压次数，可能略大于完整搜索。");
-                        }
-                        if matches!(self.lossless_level, Level::Bytes | Level::Pixel) &&
-                            !(self.lossless_level == Level::Pixel && self.classic_pixel) {
-                            ui.checkbox(&mut self.textures, "跨图纹理预测").on_hover_text("同时比较稀疏字典、非局部匹配、多尺度条件预测和区域择优，已含小波包。增加编解码开销，需配套新版解压。");
-                            if self.textures {
-                                ui.checkbox(&mut self.atlas, "图集整数流与像素分布")
-                                    .on_hover_text("包含离线预训练，三路分别试编，选择最小结果。新格式需要配套解码器，解压无需显卡。");
-                                if !self.atlas {
-                                    ui.checkbox(&mut self.pretrained, "离线预训练预测")
-                                        .on_hover_text("额外试编内置整数模型，择小写入。需要配套解压器，解压无需显卡。");
-                                }
-                            } else {
-                                ui.checkbox(&mut self.packets, "跨图系数与小波包").on_hover_text("比较局部子带、跨图共享、小波包及联合预测，保留较小的像素流。增加编解码时间，需配套新版解压。");
-                            }
-                            if !self.textures && !self.packets {
-                                ui.checkbox(&mut self.local_bands, "局部子带").on_hover_text("在深度预测分片中按局部纹理调整方向和尺度，像素流更小时采用。增加编解码时间，需配套新版解压。");
-                            }
-                        }
-                        if self.lossless_level == Level::Pixel {
-                            ui.checkbox(&mut self.classic_pixel, "经典像素模型").on_hover_text("默认使用多尺度预测。勾选后降低解码耗时，归档通常更大。");
-                        }
-                    }
-                    if !lossy && self.speed != Speed::Fast && cfg!(all(windows, target_arch = "x86_64")) {
-                        ui.checkbox(&mut self.gpu, "CUDA 匹配与推理")
-                            .on_hover_text("批量计算特征距离，开启离线预训练预测后也会加速推理。小批量可能更慢，失败时回退 CPU。");
-                    }
-                    if !lossy && !self.speed.quick() {
-                        if matches!(self.lossless_level,Level::Bytes|Level::Pixel)
-                            && !(self.adaptive && self.shared_bases && self.speed==Speed::Max && self.lossless_level==Level::Bytes) {
-                            ui.checkbox(&mut self.context_mix,"上下文混合").on_hover_text("试验功能，逐分片试压，仅在更小时写入。需配套新版解压。");
-                            ui.checkbox(&mut self.wavelet,"可逆小波").on_hover_text("试验功能，三级整数变换与跨图神经概率预测。需配套新版解压。");
-                        }
-                        ui.checkbox(&mut self.patterns, RichText::new("规律图模式").size(12.5).color(TEXT))
-                            .on_hover_text("自动检测坐标公式和周期纹理，保留全部例外像素，试编后择优。");
-                    }
-                });
+                }
+                ui.add_space(3.0);
+                ui.collapsing("高级设置", |ui| self.advanced_ui(ui, level));
             });
         });
+    }
+
+    fn lossy_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
+            ui.selectable_value(&mut self.goal, LossyGoal::Quality, "按质量");
+            ui.selectable_value(&mut self.goal, LossyGoal::Percent, "按目标比例");
+            ui.selectable_value(&mut self.goal, LossyGoal::Bytes, "按目标字节");
+            ui.spacing_mut().slider_width = 190.0;
+            match self.goal {
+                LossyGoal::Quality => ui.add(egui::Slider::new(&mut self.quality, 0..=100)),
+                LossyGoal::Percent => ui.add(egui::Slider::new(&mut self.target_percent, 1..=100).suffix("%")),
+                LossyGoal::Bytes => ui.add(egui::DragValue::new(&mut self.target_bytes).range(1..=u64::MAX).suffix(" B")),
+            };
+        });
+        let hint = match self.goal {
+            LossyGoal::Quality => "数值越高，画质通常越好。质量 100 仍允许有损。",
+            LossyGoal::Percent => "归档占原文件总大小的比例上限，含索引和原样文件。达不到时会提示。",
+            LossyGoal::Bytes => "归档字节数上限，含索引和原样文件。达不到时会提示。",
+        };
+        ui.label(RichText::new(hint).size(12.0).color(TEXT_WEAK));
+    }
+
+    fn advanced_ui(&mut self, ui: &mut egui::Ui, level: Level) {
+        ui.horizontal_wrapped(|ui| {
+            ui.label("并行上限");
+            let auto = self.speed.preset_threads();
+            ui.add(egui::Slider::new(&mut self.threads, 0..=max_threads().min(64))
+                .custom_formatter(move |n, _| if n == 0.0 { format!("自动 ({auto})") } else { format!("{n:.0}") }));
+            ui.label("内存预算");
+            egui::ComboBox::from_id_salt("budget")
+                .width(82.0)
+                .selected_text(if self.budget == 0 {
+                    "自动".to_string()
+                } else {
+                    format!("{} MiB", self.budget)
+                })
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut self.budget, 0, "自动");
+                    for b in [512, 1024, 2048, 4096, 8192, 16384] {
+                        ui.selectable_value(&mut self.budget, b, format!("{b} MiB"));
+                    }
+                });
+            ui.label("块上限");
+            egui::ComboBox::from_id_salt("block")
+                .width(76.0)
+                .selected_text(format!("{} MiB", self.block))
+                .show_ui(ui, |ui| {
+                    for b in [1, 8, 16, 32, 64, 128, 256] {
+                        ui.selectable_value(&mut self.block, b, format!("{b} MiB"));
+                    }
+                });
+        });
+        let verify_label = match level {
+            Level::Bytes => "压缩后逐文件校验原始字节",
+            Level::Pixel => "压缩后校验全部 RGBA 像素",
+            Level::Visual => "压缩后校验可见像素和透明度",
+            Level::Lossy(_) => "压缩后校验码流、尺寸和透明度误差",
+        };
+        ui.horizontal_wrapped(|ui| {
+            ui.checkbox(&mut self.verify, RichText::new(verify_label).size(12.5).color(TEXT));
+            ui.checkbox(&mut self.resume, "自动续压")
+                .on_hover_text("重新运行时检查同路径 .partial 文件和源数据摘要");
+            if level == Level::Bytes {
+                ui.checkbox(&mut self.basic_file, "仅用基础文件编码")
+                    .on_hover_text("沿用原来的手动默认值，跳过渐变重建、JPEG XL 和扩展模型。与旧版交换文件时请先试解。");
+            }
+        });
+        if level.quality().is_some() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label("透明度最大误差");
+                ui.add(egui::DragValue::new(&mut self.alpha_error).range(0..=127));
+                if self.alpha_error == 0 { ui.label("精确保留透明度"); }
+                if milc::NATIVE_CODECS {
+                    ui.checkbox(&mut self.require_s2, "最低 S2 分数")
+                        .on_hover_text("逐图核验感知质量。无法评分时只接受像素完全相同的结果或原件。");
+                    if self.require_s2 {
+                        ui.add(egui::DragValue::new(&mut self.min_s2).range(0..=100));
+                    }
+                }
+            });
+        }
     }
 
     fn decompress_ui(&mut self, ui: &mut egui::Ui) {
@@ -1065,6 +923,65 @@ mod tests {
     use egui::{Event, Modifiers, PointerButton, Pos2};
 
     #[test]
+    fn defaults_compatibility_and_tab_isolation() {
+        let ctx = egui::Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+        let job = app.make_job();
+        assert!(app.verify && !job.no_resume && job.gradient_replay && job.detail_fast);
+        assert_eq!(job.jpeg_xl, milc::NATIVE_CODECS);
+        app.basic_file = true;
+        app.goal = LossyGoal::Bytes;
+        app.alpha_error = 5;
+        app.require_s2 = milc::NATIVE_CODECS;
+        let basic = app.make_job();
+        assert!(!basic.gradient_replay && !basic.jpeg_xl && !basic.detail_fast);
+        assert_eq!(basic.alpha_error, 0);
+        assert_eq!(basic.target_bytes, None);
+        assert_eq!(basic.min_s2, None);
+        app.compression_tab = CompressionTab::Lossy;
+        let lossy = app.make_job();
+        assert_eq!(lossy.alpha_error, 5);
+        assert_eq!(lossy.min_s2, milc::NATIVE_CODECS.then_some(75));
+        assert_eq!(lossy.target_bytes, Some(1048576));
+        app.tab = Tab::Decompress;
+        let read = app.make_job();
+        assert_eq!(read.alpha_error, 0);
+        assert_eq!(read.min_s2, None);
+        assert_eq!(read.target_bytes, None);
+        assert!(!read.gradient_replay && read.matcher.is_none());
+    }
+
+    #[test]
+    fn default_form_hides_advanced_controls_and_fits_minimum_window() {
+        let ctx = egui::Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        let mut frame = eframe::Frame::_new_kittest();
+        for tab in [CompressionTab::Lossless, CompressionTab::Lossy] {
+            app.compression_tab = tab;
+            let output = ctx.run(egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(720.0, 620.0))),
+                ..Default::default()
+            }, |ctx| eframe::App::update(&mut app, ctx, &mut frame));
+            let labels: Vec<_> = output.shapes.iter().filter_map(|shape| {
+                if let egui::Shape::Text(text) = &shape.shape {
+                    if text.galley.text() == "开始压缩" {
+                        assert!(text.pos.y + text.galley.size().y <= 610.0, "button at {:?}", text.pos);
+                    }
+                    Some(text.galley.text())
+                } else {
+                    None
+                }
+            }).collect();
+            for label in ["极速", "均衡", "高压缩", "极限", "高级设置", "开始压缩"] {
+                assert!(labels.contains(&label), "missing {label}: {labels:?}");
+            }
+            for label in ["内存预算", "自动续压", "并行上限", "局部感知质量", "最低 S2 分数"] {
+                assert!(!labels.contains(&label));
+            }
+        }
+    }
+
+    #[test]
     fn lossy_controls_and_worker() {
         let ctx = egui::Context::default();
         let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
@@ -1109,31 +1026,21 @@ mod tests {
         assert!(app.verify);
         app.set_input(file);
         click_label(&mut app, "像素无损");
-        app.speed = Speed::Balanced;
-        click_label(&mut app, "细节像素预测");
-        assert!(app.detail_pixels);
-        click_label(&mut app, "细节快速选择");
-        assert!(app.detail_fast);
+        assert_eq!(app.speed, Speed::Balanced);
+        assert!(app.make_job().detail_fast && app.make_job().source_textures);
         assert_eq!(app.compression(), (Level::Pixel, None));
         click_label(&mut app, "有损压缩");
         assert_eq!(app.compression(), (Level::Lossy(80), None));
-        click_label(&mut app, "局部感知质量");
-        assert!(app.local_quality);
-        click_label(&mut app, "局部快速搜索");
-        assert!(app.local_fast);
-        click_label(&mut app, "原图形状试压");
-        click_label(&mut app, "共享纹理字典");
-        click_label(&mut app, "共享形状与局部 RGB");
-        if milc::NATIVE_CODECS {
-            click_label(&mut app, "照片深度试压");
-            click_label(&mut app, "照片快速搜索");
-            click_label(&mut app, "照片极限搜索");
-            assert!(app.photo_max && !app.photo_fast);
-            click_label(&mut app, "照片快速搜索");
-            assert!(!app.photo_max && app.photo_fast);
-        }
-        if milc::NATIVE_CODECS { click_label(&mut app, "图集联合率失真"); }
-        click_label(&mut app, "按目标体积");
+        assert!(app.make_job().shared_textures);
+        click_label(&mut app, "极速");
+        assert!(!app.make_job().shared_textures);
+        click_label(&mut app, "极限");
+        assert_eq!(app.make_job().photo_max, milc::NATIVE_CODECS);
+        click_label(&mut app, "按目标字节");
+        assert_eq!(app.make_job().target_bytes, Some(1048576));
+        assert!(!app.make_job().photo_rd);
+        click_label(&mut app, "按目标比例");
+        assert_eq!(app.make_job().target_bytes, None);
         app.target_percent = 45;
         assert_eq!(app.compression(), (Level::Lossy(80), Some(45)));
         click_label(&mut app, "无损压缩");
@@ -1143,7 +1050,8 @@ mod tests {
         click_label(&mut app, "有损压缩");
         assert_eq!(app.compression(), (Level::Lossy(80), Some(45)));
         click_label(&mut app, "按质量");
-        assert!(!app.use_target);
+        assert_eq!(app.goal, LossyGoal::Quality);
+        click_label(&mut app, "高压缩");
         app.quality = 73;
         click_label(&mut app, "开始压缩");
         let run = app.running.take().expect("启动 GUI 压缩任务");
@@ -1155,7 +1063,8 @@ mod tests {
         assert!(run.job.rgb_textures);
         assert_eq!(run.job.photo_rd, milc::NATIVE_CODECS);
         assert_eq!(run.job.photo_fast, milc::NATIVE_CODECS);
-        assert_eq!(run.job.joint_rd, milc::NATIVE_CODECS);
+        assert!(!run.job.joint_rd);
+        assert_eq!(run.job.speed, Speed::High);
         let result = run.handle.join().unwrap().unwrap();
         let Outcome::Compressed(summary) = result else {
             panic!("压缩结果类型不符")

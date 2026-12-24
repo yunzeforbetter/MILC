@@ -186,26 +186,18 @@ pub(super) fn plan(frames: &[RgbaImage], job: &Job) -> Result<Vec<Plan>, String>
     let mut batches = 0;
     let mut ranker = Ranker::default();
     let mut first = 0;
-    let mut backend = job.matcher.as_deref();
+    let mut use_device = job.device().is_some();
     while first < frames.len() {
         job.check()?;
         let lo = first.saturating_sub(OVERLAP);
         let end = (lo + BATCH).min(frames.len());
         let part = &features[lo..end];
         let count = part.len();
-        let matrix = if let Some(device) = backend.filter(|_| count >= 64) {
-            match device.distances(part) {
-                Ok(data) if data.len() == count * count => {
-                    batches += 1;
-                    Some(data)
-                }
-                other => {
-                    let e = other.err().unwrap_or_else(|| "矩阵长度错误".into());
-                    job.log(format!("图块差分 注意力设备匹配失败，回退 CPU，{e}"));
-                    backend = None;
-                    None
-                }
-            }
+        let matrix = if use_device && count >= 64 {
+            let matrix = job.distance_matrix(part);
+            use_device = matrix.is_some();
+            batches += usize::from(use_device);
+            matrix
         } else {
             None
         };

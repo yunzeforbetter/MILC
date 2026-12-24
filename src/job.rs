@@ -3,6 +3,8 @@
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Mutex;
 
+mod presets;
+
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 #[repr(u8)]
 pub enum Speed {
@@ -100,8 +102,10 @@ pub struct Job {
     pub memory_mib: usize,
     pub block_mib: usize,
     pub no_resume: bool,
-    /// Opt-in byte-exact shared candidates for balanced and maximum effort.
+    /// Optional byte-exact shared candidates for balanced and maximum effort.
     pub shared_bases: bool,
+    /// Exact coordinate-gradient replay for eligible RGBA16 PNGs. Requires a matching reader.
+    pub gradient_replay: bool,
     /// Allow the file maximum preset to choose one search strategy per block.
     pub adaptive: bool,
     /// Reproduce the original pixel maximum model when decode latency matters.
@@ -145,6 +149,11 @@ pub struct Job {
     pub joint_rd: bool,
     pub webp_method: WebpMethod,
     pub matcher: Option<Box<dyn BatchMatcher>>,
+    // Automatic jobs stop probing an unsupported device for the rest of the job.
+    auto_device: bool,
+    /// Cap the second, single-stream trial to tiny file-lossless PNG groups.
+    pub(crate) small_png_trial: bool,
+    device_failed: AtomicBool,
     block: Mutex<String>,
     done: AtomicU64,
     total: AtomicU64,
