@@ -8,7 +8,7 @@ MILC packs images into a single `.imgp` archive. It reuses shapes, color relatio
 
 **For matching SHA-256 hashes, choose file lossless with balanced speed.** Use pixel lossless when a workflow only needs the decoded RGBA samples. Choose lossy for previews or a strict output budget. Compression verifies the archive by default. Keep the originals until you have tested extraction, and keep a compatible decoder alongside long-lived archives.
 
-**A trade-off on 635 images.** From 6,217,954 B of originals, balanced file mode with fast detail selection used 3,547,685 B in 23.68 s. Pixel mode with original texture trials and fast detail selection used 3,438,024 B in 15.30 s. For a backup, retaining the originals cost only 109,661 B more on this set. See the matched comparison below.
+**Choosing a preset.** On 635 PNGs packed as four directories, Balanced saved **42.94%** in file mode and **44.71%** in pixel mode. Keeping the originals cost just 109,661 B more. File mode saved **21.53%** on 162 specialized 16-bit PNGs. The bundled assets compressed best with tar + XZ. [See times, verification and limits](#bench)
 
 [Quick start](#start) · [Modes](#modes) · [Codec comparisons](#bench) · [How it works](#design) · [Tuning and testing](#tuning) · [License and contributions](#license)
 
@@ -27,7 +27,7 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 .\target\release\milc-cli.exe decompress .\sample.imgp .\restored
 ```
 
-`build_windows.cmd` writes to `dist\windows`. On macOS, install rustup and the Xcode command line tools, then run `sh build_macos.sh`. The standard build includes WebP. The optional Windows build uses `tools/build_native_windows.ps1` and writes to `dist\windows-full`. It needs VS 2022, CMake, NASM, Perl and the native sources specified by the script. It adds AVIF, JPEG XL and SSIMULACRA2 support. The new measurements below were made on Windows x64.
+`build_windows.cmd` writes to `dist\windows`. On macOS, install rustup and the Xcode command line tools, then run `sh build_macos.sh`. The standard build includes WebP. The optional Windows build uses `tools/build_native_windows.ps1` and writes to `dist\windows-full`. It needs VS 2022, CMake, NASM, Perl and the native sources specified by the script. It adds AVIF, JPEG XL and SSIMULACRA2 support.
 
 **macOS CI.** Pushes and pull requests run native tests on Intel (`macos-26-intel`). For native Apple Silicon tests, go to **Actions → CI → Run workflow**, enable `macos_arm64` and select the branch. Both paths build `dist/macos/MILC.app` and `dist/macos/milc-cli`, verify the x86_64 and arm64 slices and ad hoc signatures, then use the packaged CLI to round-trip `assets` and compare every file byte for byte.
 
@@ -43,9 +43,9 @@ cargo build --release --locked --bin milc-cli --bin milc-gui
 
 The last three modes primarily process static PNG, BMP and TGA images that decode to 8-bit samples. APNG, 16-bit inputs and unsupported files can use the original-file path. All four modes can process eligible 16-bit RGBA PNGs in parallel. Use `bytes` to preserve ICC, EXIF, text chunks and animation. Archives do not provide encryption.
 
-**Large 16-bit RGBA PNG batches.** For data-carrying PNGs, choose file lossless at balanced speed with verification and the default block size. All modes can separate the two byte lanes, replay the original stream in parallel and verify it byte for byte. Even in lossy mode, eligible 16-bit files stay exact. The quality slider only affects images eligible for lossy encoding. On [162 data-carrying PNGs](docs/bulk-png.md), this reduced 3,457,723,050 B to 2,719,873,940 B (21.34% saved). This result is specific to the input layout. The fast preset in file mode skips this analysis.
+**16-bit RGBA PNGs.** Use Balanced file mode with verification and default block sizing for exact recovery. All four modes can split the byte lanes of eligible PNGs and restore the original files. Fast file mode skips that analysis. The lossy quality control does not affect files preserved on the original-file path. A small block size can split a PNG.
 
-**Exact gradient PNG replay.** For eligible 16-bit RGBA gradients, Balanced stores a compressed list of PNG chunk lengths. High and Max also try to reproduce those boundaries one scanline at a time. MILC omits the list only when the reconstructed PNG matches every source byte. The 162 images above took 2,713,154,405 B on Balanced and 2,713,014,232 B on High (21.5375% saved). Use `--level bytes --speed high --auto`. Archives with `GROW` frames require an updated reader. [Format and verification details in Chinese](docs/gradient-replay.md) · [Low-byte structure and transfer study](docs/low-byte-analysis.md)
+**Exact gradient replay.** Balanced file mode tries a high-byte gradient formula and a compressed list of chunk lengths. High and Max also try to derive chunk boundaries scanline by scanline. MILC omits the list only after the entire PNG matches byte for byte. Keep a compatible reader for `GROW` frames. [Gradient replay](docs/gradient-replay.md) · [Parallel extraction](docs/bulk-png.md) · [Low-byte study](docs/low-byte-analysis.md)
 
 **Compatibility.** The new reader accepts previous archives. Older readers reject P16Z outside file mode. For an older reader, select the basic file encoding option in advanced settings and test extraction. Keep a matching reader for extended frames. JPEG XL and AVIF frames require a full build. Extraction automatically limits parallel PNG replays by memory budget. To reduce concurrency on a low-memory machine, use `--memory-mib 512`.
 
@@ -59,99 +59,137 @@ The last three modes primarily process static PNG, BMP and TGA images that decod
 For lossy compression choose one of `--quality 0..100`, `--target-percent 1..100` and `--target-bytes N`. Percent sets the **maximum output as a fraction of input**, including the file table and unchanged files. Unattainable limits return an error. These independent examples assume the CLI and the indicated input directories are in the current directory.
 
 ```powershell
-.\milc-cli.exe compress .\icons .\files.imgp --level bytes --speed balanced --detail-fast
-.\milc-cli.exe compress .\icons .\pixels.imgp --level pixel --speed balanced --source-textures --detail-fast
-.\milc-cli.exe compress .\sprites .\display.imgp --level visual --speed balanced
-.\milc-cli.exe compress .\photos .\preview.imgp --level lossy --quality 80
-.\milc-cli.exe compress .\photos .\budget.imgp --level lossy --target-percent 25
+.\milc-cli.exe compress .\icons .\files.imgp --auto --level bytes --speed balanced
+.\milc-cli.exe compress .\icons .\pixels.imgp --auto --level pixel --speed balanced
+.\milc-cli.exe compress .\sprites .\display.imgp --auto --level visual --speed balanced
+.\milc-cli.exe compress .\photos .\preview.imgp --auto --level lossy --quality 80
+.\milc-cli.exe compress .\photos .\budget.imgp --auto --level lossy --target-percent 25
 .\milc-cli.exe compress .\photos .\checked.imgp --level lossy --quality 80 --photo-fast --min-s2 75
 ```
 
-The last command needs the full build. `--photo-fast` tests a limited set of photo encodings against the default WebP reference. `--min-s2` applies a per-image perceptual floor. Target-size mode excludes fixed-quality local optimization, photo search and shared textures.
+The first five commands use automatic presets. The last uses manual options and needs the full build. `--photo-fast` tests a limited set of photo encodings against the default WebP reference. `--min-s2` applies a per-image perceptual floor. Target-size mode excludes fixed-quality local optimization, photo search and shared textures.
 
 <a id="bench"></a>
-## Measurements against open-source codecs
+## Codec comparisons · 2026-12-25
 
-Historical default rows below use manual CLI settings without `--auto`. Their results describe the recorded commands. GUI presets can enable additional candidates.
+We tested the standard Windows x64 build at `96ed9a6` on an Intel Core i5-14600K. **Savings = 1 − total output bytes ÷ total input bytes**. Negative values mean growth. Differences between two outputs use the comparison output as the denominator. MILC sizes include the file table, reconstruction data and checksums in each standalone `.imgp`. Extraction needs no previous archive or external dictionary.
 
-**Accounting.** Savings = 1 − total output bytes ÷ total source bytes. Negative savings mean growth. Compression factor = total source bytes ÷ total output bytes. File and pixel tests use the same 635 PNGs totaling 6,217,954 B. We packed four directories separately, covering 32 high-color icons, 6 Kodak photos, 447 game sprites and 150 Twemoji skin-tone variants. The photos account for about 74% of the input bytes, so the totals depend heavily on them.
+**Timing.** We summed one wall-clock run per directory. Some test suites overlapped on the host, so load and disk caching can affect timing. The first four tables used one logical CPU per run. MILC used `--auto`, one stream and 2,048 MiB, with resume and internal readback disabled for timing. Each output was separately decoded and checked. Keep verification enabled for regular use. The large batch and bundled assets have their own settings below.
 
-**Setup.** Windows 11 x64, Intel Core i5-14600K. Rows labeled “current” were rerun on 2026-12-23 with the full build. Other rows come from the 2026-12-21 comparison, recomputed from the original group records with matching input manifests. Times sum a single wall-clock run per directory. Machine load could differ between sessions. MILC used one stream and a 2,048 MiB budget with resume and built-in readback disabled for timing. All outputs were independently decoded and checked. Leave verification enabled in normal use.
+[Group records, tool hashes and per-image scores](benchmarks/auto-comparison.json) · [Manual CLI and full builds, December 21–23](docs/codec-comparison-history.md) · [Repeat with your files](#tuning)
 
-[Group records and settings](benchmarks/codec-comparison.json) · [Separate five-directory archive study](docs/benchmarks.md) · [Detail selection measurements](docs/smart-detail.md)
+### Original file bytes · 635 PNGs
 
-### Exact file recovery
+We packed four folders separately, with 32 high-color icons, 6 Kodak photos, 447 game sprites and 150 Twemoji skin-tone variants totaling **6,217,954 B**. Every method restored all 635 paths and file contents exactly. ZIP and 7z used 7-Zip 26.00, with solid mode for 7z. Zstd, XZ and Brotli used a stream of files with paths and lengths.
 
-Tests checked relative paths and complete file contents. ZIP and solid 7z used 7-Zip 26.00. Zstd, XZ, Brotli and PAQ8px compressed a sequence of files framed with paths and lengths. The MILC figures include the entire .imgp.
+<!-- auto:bytes -->
 
-| Method | Output B | Savings | Encode s | Decode s |
+| Method | Output B | Saved | Encode s | Decode s |
 |---|---:|---:|---:|---:|
-| ZIP Deflate 9 | 6,319,199 | -1.63% | 1.470 | 0.518 |
-| 7-Zip LZMA2 9 | 6,093,828 | 2.00% | 1.421 | 0.538 |
-| 7-Zip PPMd | 6,127,896 | 1.45% | 1.957 | 2.271 |
-| Zstd 3 | 6,104,665 | 1.82% | 0.102 | 0.328 |
-| Zstd 22 | 6,097,880 | 1.93% | 0.750 | 0.327 |
-| XZ 9 extreme | 6,094,236 | 1.99% | 1.320 | 0.510 |
-| Brotli 11 | 6,093,348 | 2.00% | 7.103 | 0.329 |
-| PAQ8px -5 | 5,444,223 | 12.44% | 1381.156 | 1482.142 |
-| MILC fast | 6,136,666 | 1.31% | 0.211 | 0.532 |
-| MILC balanced · current | 3,625,471 | 41.69% | 22.681 | 10.755 |
-| MILC balanced + detail-fast · current | 3,547,685 | 42.94% | 23.681 | 11.782 |
-| MILC high | 3,339,127 | 46.30% | 107.008 | 51.985 |
-| MILC max | 3,053,591 | 50.89% | 196.405 | 95.744 |
-| MILC max + shared-bases | 3,007,964 | 51.62% | 292.766 | 83.183 |
+| MILC fast | 6,136,666 | 1.31% | 0.181 | 0.533 |
+| MILC balanced | 3,547,685 | 42.94% | 20.736 | 9.895 |
+| MILC high | 3,339,127 | 46.30% | 98.522 | 51.914 |
+| MILC max | 2,864,567 | 53.93% | 326.345 | 124.784 |
+| ZIP Deflate 9 | 6,319,199 | -1.63% | 1.246 | 0.474 |
+| 7-Zip LZMA2 9 | 6,093,828 | 2.00% | 1.284 | 0.445 |
+| 7-Zip PPMd | 6,127,896 | 1.45% | 1.702 | 1.995 |
+| Zstd 3 | 6,104,665 | 1.82% | 0.101 | 0.292 |
+| Zstd 22 | 6,097,880 | 1.93% | 0.718 | 0.282 |
+| XZ 9 extreme | 6,094,236 | 1.99% | 1.206 | 0.425 |
+| Brotli 11 | 6,093,348 | 2.00% | 6.130 | 0.267 |
 
-Current balanced with fast detail selection produced **41.78% fewer bytes** than 7-Zip LZMA2, taking 23.68 s to encode against 1.42 s. It saved 77,786 B over current default balanced at an extra 1.00 s. The earlier max run with shared bases reached 3,007,964 B in nearly five minutes. Zstd 3 provides a useful speed reference for quick packaging.
+**Size versus time.** Zstd 3 encoded fastest. MILC Balanced used **41.78% fewer bytes** than 7-Zip LZMA2 9 and took **16.1×** as long to encode. Max saved another **683,118 B** over Balanced and took **15.7×** as long to encode. Six photos accounted for about 74% of the input and **84.13%** of the additional savings from Max. Test icon-only folders separately.
 
-In a separate 658-file study, max speed with `--shared-bases --deflate-replay --texture-mode atlas` reduced 20,417,927 B to 9,706,392 B, saving 52.46%. The 24 Kodak photos accounted for 98.86% of the incremental gain over the pretrained setting. See the [atlas study](docs/atlas-generation.md) for its distinct inputs.
+**Historical comparison.** On identical inputs, the earlier manual Max run with shared bases took 3,007,964 B. Automatic Max took 2,864,567 B, a reduction of **143,397 B (4.77%)**. Both the build and search settings changed, so this difference cannot be attributed to a single algorithm.
 
-### Exact RGBA recovery
+### Exact RGBA · Same 635 PNGs
 
-Every row passed dimension and RGBA8 checks on all 635 images. Individual image formats include a name and length per image. Atlas methods include layout data. Most external codecs decoded to memory, while MILC wrote PNGs to disk. Caesium encoding timed the tool on pre-staged files. The decode times measure different output workflows.
+Every row preserved dimensions and every RGBA8 sample, including RGB under zero alpha. Individual codecs include names, lengths and bitstreams. Atlases include layout. PNG optimizer timings exclude staging and framing. **External image codecs decode to memory. MILC extracts to disk**, including PNG encoding where needed. The photo table follows the same convention.
 
-| Method | Output B | Savings | Encode s | Decode s |
+<!-- auto:pixel -->
+
+| Method | Output B | Saved | Encode s | Decode s |
 |---|---:|---:|---:|---:|
-| OxiPNG 10.2.1 -o 6 · current | 5,874,550 | 5.52% | 29.419 | 0.142 |
-| libcaesium 0.17.4 · PNG 6 | 5,914,863 | 4.87% | 20.822 | 0.099 |
-| PNG 9 | 6,501,808 | -4.57% | 1.106 | 0.118 |
-| ZopfliPNG | 5,931,956 | 4.60% | 138.284 | 0.125 |
-| WebP exact m4 | 4,462,990 | 28.22% | 6.651 | 0.152 |
-| WebP exact m6 | 4,386,898 | 29.45% | 98.209 | 0.149 |
-| JPEG XL e3 | 4,422,276 | 28.88% | 1.064 | 0.442 |
-| JPEG XL e7 | 4,125,996 | 33.64% | 6.710 | 0.836 |
-| JPEG XL e10 | 4,020,205 | 35.35% | 104.817 | 0.826 |
-| Atlas JPEG XL e9 | 4,237,787 | 31.85% | 23.316 | 0.786 |
-| AVIF s6 | 6,003,090 | 3.46% | 7.539 | 0.347 |
-| JPEG 2000 | 6,179,412 | 0.62% | 1.237 | 0.855 |
-| JPEG-LS | 6,482,738 | -4.26% | 0.428 | 0.199 |
-| FFV1 | 4,778,960 | 23.14% | 1.516 | 1.409 |
-| MILC balanced · current | 3,558,492 | 42.77% | 16.295 | 16.281 |
-| MILC balanced + source-textures + detail-fast · current | 3,438,024 | 44.71% | 15.301 | 12.628 |
+| MILC balanced | 3,438,024 | 44.71% | 10.668 | 9.159 |
+| OxiPNG 6 | 5,902,937 | 5.07% | 22.817 | 0.086 |
+| OxiPNG 6 · strip safe | 5,874,550 | 5.52% | 23.111 | 0.098 |
+| libcaesium PNG 6 | 5,914,863 | 4.87% | 25.881 | 0.087 |
+| PNG 9 | 6,501,808 | -4.57% | 1.012 | 0.121 |
+| WebP exact m4 | 4,462,990 | 28.22% | 6.384 | 0.162 |
+| WebP exact m6 | 4,386,898 | 29.45% | 92.273 | 0.159 |
+| JPEG XL e7 | 4,125,996 | 33.64% | 5.085 | 0.740 |
+| JPEG XL e10 | 4,020,205 | 35.35% | 89.917 | 0.761 |
+| Atlas JPEG XL e7 | 4,277,816 | 31.20% | 4.737 | 0.708 |
+| AVIF lossless s6 | 6,003,090 | 3.46% | 7.461 | 0.360 |
 
-OxiPNG used `--strip safe -t 1` on staged copies. Encoding excludes copying and path framing. Decoding starts from memory. The resulting PNGs are directly viewable. MILC with original textures and fast detail selection used **41.48% fewer bytes** than the framed OxiPNG files and **16.67% fewer** than JPEG XL e7. JPEG XL e7 encoded faster.
+For direct PNG delivery, the OxiPNG 6 `--strip safe` files alone total **5,844,312 B**. The table adds paths and lengths. For archive delivery, MILC Balanced used **41.48% fewer bytes** than that framed set and **16.67% fewer** than JPEG XL e7. JPEG XL e7 encoded faster. Preserving the original PNG bytes in MILC cost another **109,661 B** on this set.
 
-**Visible-pixel mode is separate.** On these inputs, the current `visual` run produced 3,514,733 B, saving 43.47% in 10.05 s with an 11.06 s decode. All 635 images retained alpha and all nontransparent samples. Only 343 had identical full RGBA. Hidden RGB changed at 871,158 fully transparent pixels.
+### Visible pixels · Same 635 PNGs
 
-### Lossy photography
+<!-- auto:visual -->
 
-The 24 Kodak PNGs total 15,394,305 B, packed in groups of 6 and 18. Historical rows use measured operating points from the earlier study. JPEG XL uses a distance parameter. S2 is the mean SSIMULACRA2 score across images, higher is better. Quality scales differ by codec, and similar averages can hide per-image variation. These are measured points without interpolation to equal quality.
+| Method | Output B | Saved | Encode s | Decode s |
+|---|---:|---:|---:|---:|
+| MILC balanced | 3,514,733 | 43.47% | 9.142 | 9.304 |
+| WebP m6 · exact off | 4,323,668 | 30.46% | 91.011 | 0.149 |
 
-| Method | Output B | Savings | Encode s | Decode s | S2 |
-|---|---:|---:|---:|---:|---:|
-| JPEG Q76 | 1,626,565 | 89.43% | 0.227 | 0.071 | 74.90 |
-| MozJPEG Q79 | 1,416,585 | 90.80% | 0.858 | 0.088 | 74.15 |
-| Jpegli Q78 | 1,495,176 | 90.29% | 0.215 | 0.070 | 74.76 |
-| WebP Q81 | 1,420,200 | 90.77% | 2.518 | 0.261 | 74.86 |
-| JPEG XL d2.2 | 1,216,218 | 92.10% | 3.798 | 0.260 | 74.52 |
-| AVIF 4:2:0 Q62 | 1,090,110 | 92.92% | 6.059 | 0.169 | 74.19 |
-| AVIF 4:2:0 Q66 | 1,229,327 | 92.01% | 4.722 | 0.150 | 76.54 |
-| AVIF 4:4:4 Q61 | 1,077,891 | 93.00% | 5.251 | 0.156 | 74.05 |
-| HEIC Q47 | 1,292,800 | 91.60% | 5.475 | 0.394 | 75.64 |
-| JPEG 2000 Q38 | 1,661,225 | 89.21% | 1.331 | 0.398 | 74.38 |
-| MILC WebP Q80 · current | 1,391,666 | 90.96% | 2.274 | 2.593 | 74.46 |
-| MILC Q80 + photo-fast · current | 1,312,118 | 91.48% | 78.957 | 4.295 | 76.59 |
+All 635 images retained exact alpha and RGB at every nontransparent pixel. MILC preserved full RGBA in 343 images and changed hidden RGB at 871,158 transparent pixels. Visible mode took **76,709 B more** than pixel mode. The Balanced pixel preset also tries original-image texture sharing and detail prediction. The candidate sets differ, so relaxing hidden-color requirements need not produce a smaller archive.
 
-`--photo-fast` saved **5.72%** over current default Q80 and raised mean S2 from 74.46 to 76.59. Encoding rose from 2.27 s to 78.96 s. “Fast” refers to a shorter multi-codec search. For standalone photographs, AVIF Q66 delivered 76.54 at 1,229,327 B with a shorter encode. Choose photo search with the required quality floor and delivery format in mind.
+### Lossy photos · 24 Kodak images
+
+The **15,394,305 B** input was encoded in groups of 6 and 18. The first six also appear in the lossless tests. S2 is SSIMULACRA2 per image, higher is better. The minimum shows the weakest image in the set. Scoring is outside the timers. Quality numbers vary by codec and JPEG XL uses distance. These are measured points without interpolation to equal quality.
+
+<!-- auto:lossy -->
+
+| Method | Output B | Saved | Encode s | Decode s | Mean S2 | Min S2 |
+|---|---:|---:|---:|---:|---:|---:|
+| MILC balanced Q80 | 1,391,666 | 90.96% | 2.189 | 2.445 | 74.46 | 67.85 |
+| JPEG Q76 | 1,626,565 | 89.43% | 0.217 | 0.072 | 74.90 | 69.93 |
+| MozJPEG Q79 | 1,416,585 | 90.80% | 0.796 | 0.076 | 74.15 | 70.82 |
+| Jpegli Q78 | 1,495,176 | 90.29% | 0.230 | 0.108 | 74.76 | 71.02 |
+| WebP Q80 | 1,362,184 | 91.15% | 2.080 | 0.202 | 73.78 | 66.88 |
+| WebP Q81 | 1,420,200 | 90.77% | 2.172 | 0.260 | 74.86 | 68.39 |
+| JPEG XL d2.2 | 1,216,218 | 92.10% | 3.532 | 0.260 | 74.52 | 69.62 |
+| AVIF 4:2:0 Q62 | 1,090,110 | 92.92% | 4.915 | 0.137 | 74.19 | 70.66 |
+| AVIF 4:4:4 Q61 | 1,077,891 | 93.00% | 5.863 | 0.166 | 74.05 | 71.27 |
+
+At the closest measured mean to MILC Q80, JPEG XL d2.2 used **12.61% fewer bytes** and took about 1.34 s longer to encode. AVIF 4:2:0 Q62 used **21.67% fewer bytes**, scored 0.27 lower on average and had a higher minimum. Both are strong options for standalone photos when size matters most. The standard MILC build used WebP here. The archived comparison includes full-build photo search.
+
+### 16-bit gradients · 162 data-carrying PNGs
+
+**3,457,723,050 B**, 2047 × 2046 RGBA16 each. Every method restored **162/162** relative paths, lengths and SHA-256 hashes. Four logical CPUs were available. MILC used up to four streams, 2,048 MiB and built-in verification. 7z used up to four threads and a 64 MiB dictionary at level 9. The tar + Zstd 3 run used three workers. Independent hash checks are outside the timers.
+
+<!-- auto:rgba16 -->
+
+| Method | Output B | Saved | Encode s | Decode s |
+|---|---:|---:|---:|---:|
+| MILC balanced | 2,713,154,405 | 21.53350% | 18.294 | 12.248 |
+| MILC high | 2,713,014,232 | 21.53755% | 20.779 | 11.820 |
+| tar + Zstd 3 | 3,457,927,213 | -0.00590% | 4.511 | 8.400 |
+| 7-Zip LZMA2 1 | 3,455,424,163 | 0.06649% | 62.343 | 14.830 |
+| 7-Zip LZMA2 9 | 3,407,264,939 | 1.45929% | 213.696 | 27.693 |
+
+**Use Balanced file mode for this batch.** High saved another 140,173 B, about 0.0052% of the Balanced archive. MILC regenerates the high-byte gradient from coordinates, retains the low-byte data and replays the original PNG stream. Balanced keeps chunk lengths. High can omit them after exact replay. The roughly 21.53% reduction came mainly from the PNG representation. We found no comparable gain in the low-byte payload. Other 16-bit images and ordinary photos can behave differently.
+
+### Bundled assets · A counterexample for file compression
+
+The `assets` directory contains two byte-identical PNGs, an ICO and an ICNS totaling **142,842 B**. We used `compare.py --auto` with one MILC stream and no CPU pinning. All methods restored the hashes of all four files.
+
+<!-- auto:assets -->
+
+| Method | Output B | Saved | Encode s | Decode s |
+|---|---:|---:|---:|---:|
+| MILC fast | 96,164 | 32.68% | 0.0236 | 0.0219 |
+| MILC balanced | 105,871 | 25.88% | 1.2424 | 0.3526 |
+| MILC high | 83,916 | 41.25% | 23.0646 | 15.2640 |
+| MILC max | 81,740 | 42.78% | 30.0361 | 26.1716 |
+| ZIP Deflate 9 | 133,602 | 6.47% | 0.0045 | 0.0052 |
+| 7-Zip LZMA2 9 | 72,339 | 49.36% | 0.0363 | 0.0268 |
+| 7-Zip PPMd | 93,938 | 34.24% | 0.0748 | 0.0695 |
+| tar + XZ 9 extreme | 72,224 | 49.44% | 0.0423 | 0.0124 |
+| tar + Zstd 22 | 72,538 | 49.22% | 0.1884 | 0.0113 |
+
+Here tar + XZ gave the smallest output, and MILC Fast beat Balanced on size. Presets change the search strategy. File types, group size and the location of repetition matter. Try a representative folder before estimating savings for a larger archive.
 
 <a id="design"></a>
 ## How MILC saves bytes and time
@@ -180,9 +218,9 @@ flowchart TD
 4. **Spend CPU time selectively.** Balanced mode uses the fast rANS stream both as a candidate and as input for replay. `--detail-pixels` adds whole-shard detail trials. `--detail-fast` samples complexity and encodes up to two central crops of at most 160 × 160 each. A strong signal can skip the ordinary full pass. A mixed shard that would otherwise miss the detail trial can switch predictors per image. The comparison includes signaling and checksums. Sampling can miss a smaller candidate while preserving the requested fidelity.
 5. **Check size and decoded quality.** Max speed can compare more models by actual stream length. Lossy mode can spend different amounts on text, edges, texture and smooth areas, then evaluate decoded results. Independent lossy frames can add header overhead and make shared patterns less alike. An original-pixel dictionary can therefore win even in lossy mode.
 
-### When fast detail selection pays off
+### Separate detail-selection study · 2026-12-23
 
-In this separate 2026-12-23 experiment, the same CLI ran both configurations with detail prediction enabled. **Compression time includes built-in verification.** Arrows show full detail search → fast detail selection. For the icon pixel test we alternated the order and report the median of two runs per configuration. Other rows have one run each. Memory is peak process working set, taking the maximum when repeated.
+The same CLI ran both configurations with detail prediction enabled. **Compression time includes built-in verification.** Arrows show full detail search → fast detail selection. For the icon pixel test we alternated the order and report the median of two runs per configuration. Other rows have one run each. Memory is peak process working set, taking the maximum when repeated.
 
 | Dataset and mode | Archive B | Encode s | Peak MiB |
 |---|---:|---:|---:|
@@ -208,11 +246,17 @@ Across 12 directories with 6,371 PNGs, total pixel-lossless size stayed at 19,09
 | Large folders and resume | `--threads` caps concurrent streams. One stream can extend shared history. `--memory-mib` is a planning budget, not a hard cap. `--block-mib` limits input per block. Small blocks can split shared history. Keep the `.partial` file and rerun with the same options to resume. Use `--no-resume` for benchmarks. |
 | GPU and compatibility | On Windows x64, `--gpu` can accelerate selected distance calculations and inference. CPU decoding is supported. Keep the matching build when using BDTL, BDMX, TXTR or optional native codecs. Older readers may reject new streams. |
 
-The following commands check published comparisons and measure detail search on your own static 8-bit PNG directory. The image benchmark needs Python and Pillow. Use a PNG-only directory, and use new paths for any outputs.
+`check_codec_comparison.py` recomputes the bilingual tables from group records with the Python standard library. Private inputs are unnecessary for that check. `compare.py --auto` actually packs and extracts the bundled sample, comparing paths, sizes and SHA-256. The full sample command requires Python 3.14, the built CLI and `7z` or `7zz` on PATH. Use `--seven` for a custom executable and choose a fresh JSON output path.
 
 ```powershell
 cargo test --release --locked --all-targets
 python benchmarks/check_codec_comparison.py
+python benchmarks/compare.py assets assets-run.json --label assets --auto --methods fast balanced high max zip 7z-lzma2 7z-ppmd tar-xz tar-zstd
+```
+
+For a quick test with your own folder, replace `assets` with its path and shorten the list to `--methods fast balanced zip`. This needs no 7-Zip. Keep output and temporary directories outside the input. Omitting `--auto` selects the historical CLI behavior. For the separate pixel predictor test below, use Pillow and a directory of static 8-bit PNGs.
+
+```powershell
 python benchmarks/detail_pixels.py .\icons --cli .\target\release\milc-cli.exe --level pixel --source-textures --compare-fast --repeat 2
 ```
 

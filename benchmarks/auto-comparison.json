@@ -1,0 +1,2065 @@
+{
+  "date": "2026-12-25",
+  "commit": "96ed9a6b5d92aef3955f931f59553a214e69660b",
+  "environment": {
+    "cpu": "Intel Core i5-14600K",
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "pillow": "13.0.0",
+    "webp": "1.6.0",
+    "imagecodecs": "2026.11.11",
+    "libavif": "libavif 1.4.2",
+    "libjxl": "libjxl 0.13.0",
+    "zstd": [
+      1,
+      6,
+      0
+    ],
+    "brotli": "1.2.0",
+    "tools": {
+      "oxipng.exe": "35ae3980ab831af64f4aecc98f69b81bfa146fa750a61d17ebbb12520128cbc8",
+      "milc-cli.exe": "d87b0afe67dc6cc24379864d54ea6ce906539c3ef3d4ee2a5fe23be3db142b86",
+      "compare_png.exe": "a55ca9e7343019f637f7338cfe6658e870ecf193799a971a1c10ede9cf7d9af8",
+      "7z.exe": "4a41aa37786c7eae7451e81c2c97458d5d1ae5a3a8154637a0d5f77adc05e619",
+      "ssimulacra2.exe": "6992794debd26006dfd38b5a1d55e8b540da445d56113ad377b6443f7c97db20"
+    },
+    "seven_zip": "26.00",
+    "oxipng": "10.2.1",
+    "libcaesium": "0.17.4",
+    "ssimulacra2": "libjxl 0.13.0"
+  },
+  "inputs": {
+    "dense": {
+      "n": 32,
+      "src": 1300489,
+      "manifest": "f9f3fb544dc888980d76e4ca2812e741475140af3f9de2a86ee47920733bd66e"
+    },
+    "kodak": {
+      "n": 6,
+      "src": 4620637,
+      "manifest": "a6bcf440230494666e69aefd2d00edd0bbd6aafaa45afab39f6a61678acc67b0"
+    },
+    "game": {
+      "n": 447,
+      "src": 159436,
+      "manifest": "afc318ab0631fe47840a80d60b35cefb2951dca4b01e2c5ab1f6c7b7a385629c"
+    },
+    "tone": {
+      "n": 150,
+      "src": 137392,
+      "manifest": "a6a116d279f4114b14367fe8b9a1afd39f9fbf516a413a0bc3e01c4166adea6c"
+    },
+    "heldout": {
+      "n": 18,
+      "src": 10773668,
+      "manifest": "e15a91d0da235edd4e37e4912543c865ccad6211b4b7b37737f76d548b6eec32"
+    },
+    "rgba16": {
+      "n": 162,
+      "src": 3457723050,
+      "manifest": "adddc860c2928651936c117ad4497f6dfe69f0f51acf6df1fd76c1ce8cd4d4c7"
+    },
+    "assets": {
+      "n": 4,
+      "src": 142842,
+      "manifest": "ce39ff88cc5ffe4462b25e102d905e8aadef1b50524148af1cb914d15104f609"
+    }
+  },
+  "protocol": {
+    "host": "Windows x64, standard Release CLI. Wall seconds, one run per group, sums before rounding. Different suites overlapped on the host. No throughput or significance claim.",
+    "manifest": "SHA-256 over compact UTF-8 JSON of sorted (relative path, size, SHA-256) triples. assets uses the path-keyed map in compare.py.",
+    "storage": "All archive bytes count. Raw external codecs use per-file little-endian uint16 UTF-8 path length, uint64 payload length, path and payload. Framing included in size. Atlas JXL uses a same-size grid and stores layout and paths.",
+    "milc": "--auto --level LEVEL --speed SPEED --threads 1 --memory-mib 2048 --no-resume --no-verify. Extract to disk with --memory-mib 2048. Q80 for lossy. Separate path and byte comparison or RGBA8, visible RGB plus alpha, or photo metrics. Settings for rgba16 below.",
+    "bytes": "Logical CPU 8. 7-Zip -mmt=1 -mx=9, solid for LZMA2 and PPMd (128 MiB, order 12). XZ 9 extreme, Zstd and Brotli use framed inputs. Includes extraction to disk.",
+    "pixel": "Logical CPU 8 for MILC, OxiPNG 6 (no strip option), libcaesium, WebP m6 and both JPEG XL e7 tests. Logical CPU 10 for the other pixel comparisons. OxiPNG -o 6 -r --threads 1, plus --strip safe for the safe row only. libcaesium optimization 6 with metadata kept and original fallback. PNG optimizer timings exclude staging and framing. Pillow WebP lossless quality 100, method 4 or 6, exact=true. libjxl lossless effort 7 or 10. AVIF identity matrix, YUV444, level 100 speed 6. PNG 9 via Pillow optimize=true. External images decode to memory. PNG payload excludes path framing.",
+    "visual": "Logical CPU 8. As pixel, except WebP exact=false. Check alpha everywhere and RGB wherever source alpha is nonzero.",
+    "lossy": "Logical CPU 10. Pillow JPEG optimized 4:2:0, WebP method 6. MozJPEG progressive and Jpegli 4:2:0. AVIF speed 6. JPEG XL effort 7. All photos opaque. Per-image SSIMULACRA2 computed outside timings. Auxiliary photo runs on logical CPU 8, only the CPU 10 comparison appears in the README.",
+    "rgba16": "Logical CPUs 0,2,4,6. MILC --auto --level bytes --threads 4 --memory-mib 2048 --no-resume, built-in verification enabled. 7z LZMA2 solid -mmt=4 -mx=1 or -mx=9 -md=64m. tar + Zstd 3 uses 3 workers. Relative paths, file sizes and SHA-256 compared after disk extraction.",
+    "assets": "benchmarks/compare.py assets <output.json> --label assets --auto --methods fast balanced high max zip 7z-lzma2 7z-ppmd tar-xz tar-zstd. No affinity. See compare.py for archive flags. Input includes two identical PNGs, one ICO and one ICNS. ZIP uses Python. tar-zstd uses Python compression.zstd 1.5.7."
+  },
+  "suites": {
+    "bytes": {
+      "groups": [
+        "dense",
+        "kodak",
+        "game",
+        "tone"
+      ],
+      "results": {
+        "MILC fast": [
+          {
+            "ds": "dense",
+            "size": 1259318,
+            "enc": 0.032734,
+            "dec": 0.035659,
+            "archive": "791eb854bd56b97385be074677b774db055495ce0cc8b2501d5c38f81173a930",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4620984,
+            "enc": 0.03557,
+            "dec": 0.025585,
+            "archive": "4cc3a0cb975ba2580e9dfe5308f93facf27f91b046d136950c8651262534d0f2",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 136175,
+            "enc": 0.069449,
+            "dec": 0.37096,
+            "archive": "c0862fb699c12ad6f448c0ac9e116dc313fc03c1d23291edd2e57dec043727d2",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 120189,
+            "enc": 0.043723,
+            "dec": 0.101166,
+            "archive": "2220395e966f5038583328df429ce261eed8e2ee9697ebfe726ac42866381e4a",
+            "exact": 150
+          }
+        ],
+        "MILC balanced": [
+          {
+            "ds": "dense",
+            "size": 649096,
+            "enc": 9.837697,
+            "dec": 2.217393,
+            "archive": "700d98c659b9d01d5c7c25550a548e276d30bc5e38c0b8f2209a838e5cb3f380",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 2712129,
+            "enc": 8.307288,
+            "dec": 6.837144,
+            "archive": "b594bdc856afacfbaac3ed062879859ca3f4753c45df5663d3397f01f0fe54f1",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 92850,
+            "enc": 1.300513,
+            "dec": 0.566804,
+            "archive": "18413cf24fd656107d19bce8772c6d4961bc4dc58f4a1371be9d3c1175840d5e",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 93610,
+            "enc": 1.290119,
+            "dec": 0.273515,
+            "archive": "82015efbb9873ff783ef2172a7c13dc3d27547c5cfe295225dc6b4e1b8d07720",
+            "exact": 150
+          }
+        ],
+        "MILC high": [
+          {
+            "ds": "dense",
+            "size": 634794,
+            "enc": 24.549964,
+            "dec": 9.47664,
+            "archive": "0352a0e852527268e46954c0fc98b0ab44ce219d6abbc1704133416bcd61e829",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 2527809,
+            "enc": 51.934517,
+            "dec": 33.820915,
+            "archive": "e5eba59a5ed251527f9d109ba89fcb1bdefc272e6dc4d5dca57b1dd82677274b",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 90815,
+            "enc": 9.551437,
+            "dec": 6.490226,
+            "archive": "486611dd39fea268b68acb64e6144d6769a0ba6681e0abe721a1a59b9dfaa076",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 85709,
+            "enc": 12.486107,
+            "dec": 2.126338,
+            "archive": "e8cf0450cd7c8827f7c57d538607f7dba11914e4eb3604ee120e7d9ae68874b8",
+            "exact": 150
+          }
+        ],
+        "MILC max": [
+          {
+            "ds": "dense",
+            "size": 580179,
+            "enc": 66.022108,
+            "dec": 27.308914,
+            "archive": "21e9e5e3993d8aff7f36add2a0c9ed442465ad7603a8c41dab1ab0364929a4f9",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 2137451,
+            "enc": 165.508131,
+            "dec": 95.702651,
+            "archive": "a38d0d7f072499e44cdbdbf50b4ef01d66f873663a7d59311d979d983ed87ba7",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 84577,
+            "enc": 51.464679,
+            "dec": 1.0039,
+            "archive": "c2f5e4468412d5062f9d234b466a32201d5e8344d2edc039b602f9a4cd23a722",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 62360,
+            "enc": 43.350001,
+            "dec": 0.768596,
+            "archive": "98ed76f5baae9b69d44932c5cc7a23242cbc4e25bd78d65ad93476f504814019",
+            "exact": 150
+          }
+        ],
+        "ZIP Deflate 9": [
+          {
+            "ds": "dense",
+            "size": 1295052,
+            "enc": 0.275777,
+            "dec": 0.06153,
+            "archive": "714f2c51dabbc7a49387d976961b657667e66134bc90337ab7c071ef1bb7a398",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4615748,
+            "enc": 0.844509,
+            "dec": 0.041574,
+            "archive": "4a560026c1a78e53971c5797ba972a9b3df319c8073a1a192f44b0bc2bf2fdb8",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 252604,
+            "enc": 0.072245,
+            "dec": 0.290575,
+            "archive": "a4101edb943b23384f155fa4bb3c633993632de04f1250641cfff85adf3dfb2e",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 155795,
+            "enc": 0.053411,
+            "dec": 0.08074,
+            "archive": "5f8de0eedac1eacc8da04d335f58eb09fd26017d0e5505c4cd07af39887edde9",
+            "exact": 150
+          }
+        ],
+        "7-Zip LZMA2 9": [
+          {
+            "ds": "dense",
+            "size": 1244995,
+            "enc": 0.238138,
+            "dec": 0.061859,
+            "archive": "2681c103dd917d152e1c07dc27528c327c83d265f29e3258160cd1eb2c46806e",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4605128,
+            "enc": 0.915874,
+            "dec": 0.071842,
+            "archive": "96856c45b8f175ea2ccfa071f0f3acfb03fe0ab53ec6af3450b879b1a88c2b4c",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 128151,
+            "enc": 0.072883,
+            "dec": 0.238971,
+            "archive": "c462241c049f97ab31eceaefa814ca18803d583e2f432382b36cac645a7eb587",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 115554,
+            "enc": 0.057048,
+            "dec": 0.072746,
+            "archive": "a864df8656f0d65372058b7da10b5b1aa6ac7449cf8d304a60435c960edd7d13",
+            "exact": 150
+          }
+        ],
+        "7-Zip PPMd": [
+          {
+            "ds": "dense",
+            "size": 1257811,
+            "enc": 0.272072,
+            "dec": 0.367856,
+            "archive": "fccc7af7afc88387186ef6592ad152b7bb169a33be246f62902d8b187a7d9f41",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4619818,
+            "enc": 1.293733,
+            "dec": 1.229474,
+            "archive": "141586c6c506e9298dd49e9856096da2aaeab1228f1c3420eea11b55f225cecc",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 132786,
+            "enc": 0.074099,
+            "dec": 0.304986,
+            "archive": "8b80e8971a87010347e0c75e650e847e3f722a9f6548c0ed20d3e4313151ace9",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 117481,
+            "enc": 0.06221,
+            "dec": 0.09225,
+            "archive": "246c6748b7fbce4280e73dfa5d35e85264620e19966a61b91695dc65853f6c20",
+            "exact": 150
+          }
+        ],
+        "Zstd 3": [
+          {
+            "ds": "dense",
+            "size": 1233915,
+            "enc": 0.010474,
+            "dec": 0.019126,
+            "archive": "9294d335473e77522350668cd20343bd78d8281d04ecdd854fe0856b0b6ac140",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4620881,
+            "enc": 0.011973,
+            "dec": 0.019295,
+            "archive": "3ddceac8f1c13717e0cf50ba137d3819319c406103f6de31e5af3c4e04ed92f0",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 132681,
+            "enc": 0.0592,
+            "dec": 0.185552,
+            "archive": "e43ac91ddf3cd0a9336b2ae00eb62a55a9374b26b0ef007876efaa93d3166010",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 117188,
+            "enc": 0.019133,
+            "dec": 0.067797,
+            "archive": "7aede52296e305dc9d5bf90a0096e61c3820ae5e5b510bc110a91852e4597840",
+            "exact": 150
+          }
+        ],
+        "Zstd 22": [
+          {
+            "ds": "dense",
+            "size": 1233162,
+            "enc": 0.171798,
+            "dec": 0.014794,
+            "archive": "623f13376a827f4fb9024d98105256420298212a663ea7a2595fe225be1a5b42",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4620889,
+            "enc": 0.438805,
+            "dec": 0.0167,
+            "archive": "17da831c00171d2fa7e1c8930033a78dcd4626c019af4faf8d520180ff4b5f36",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 129517,
+            "enc": 0.0713,
+            "dec": 0.194566,
+            "archive": "786bc06683db527d1bc92460c18fc3864f8fbe8cbecdfa4053b2b3a46babdfff",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 114312,
+            "enc": 0.036223,
+            "dec": 0.056077,
+            "archive": "9a3094b47449f1aba9c537ea51cf940177b59cb337a4a37d54e5e157132aaac4",
+            "exact": 150
+          }
+        ],
+        "XZ 9 extreme": [
+          {
+            "ds": "dense",
+            "size": 1245044,
+            "enc": 0.234302,
+            "dec": 0.064786,
+            "archive": "951372101275eec69748308ec1aa5971d11522207f674957b3258134f54e1036",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4607604,
+            "enc": 0.819845,
+            "dec": 0.10934,
+            "archive": "48119e9a83b149532cbb6cd7cefd59554f67695f3f44b3e81cbdd70134326081",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 126592,
+            "enc": 0.091436,
+            "dec": 0.189227,
+            "archive": "a97b14da1a85e211108d6c929f15bf0cde92f65f0cfea1bb4bfec65308f7c0eb",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 114996,
+            "enc": 0.060426,
+            "dec": 0.061666,
+            "archive": "d396c026692fcf6f6afd8cd211a73c9175c8ab4296493da1f40f6a76cb12fdae",
+            "exact": 150
+          }
+        ],
+        "Brotli 11": [
+          {
+            "ds": "dense",
+            "size": 1231860,
+            "enc": 2.176061,
+            "dec": 0.020299,
+            "archive": "ad8ec24fd048271f788608bd218f1e9aff0e5e6183a7088cab6a4b93f0ab2368",
+            "exact": 32
+          },
+          {
+            "ds": "kodak",
+            "size": 4620779,
+            "enc": 3.223105,
+            "dec": 0.02131,
+            "archive": "b6a7f2ad7d7354ed36dc59493cf88189f6ac2ceed85a4f1ad3f3c4146a96a494",
+            "exact": 6
+          },
+          {
+            "ds": "game",
+            "size": 126396,
+            "enc": 0.389092,
+            "dec": 0.160772,
+            "archive": "d49a46061b485de2f72083cf14b399ac724b0bcc0a293b4ab854a9979c43007d",
+            "exact": 447
+          },
+          {
+            "ds": "tone",
+            "size": 114313,
+            "enc": 0.341586,
+            "dec": 0.065019,
+            "archive": "2a8797e726cc43d8667dd0b20bb019660203610e39dc3e8847dab340d56b4825",
+            "exact": 150
+          }
+        ]
+      }
+    },
+    "pixel": {
+      "groups": [
+        "dense",
+        "kodak",
+        "game",
+        "tone"
+      ],
+      "results": {
+        "MILC balanced": [
+          {
+            "ds": "dense",
+            "size": 645575,
+            "enc": 2.14087,
+            "dec": 1.867565,
+            "archive": "0b2358c57304cab270912bae109f74d87e1b81be39c5766cff4911c18ab4d816",
+            "exact": 0,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 2673532,
+            "enc": 7.104052,
+            "dec": 6.443315,
+            "archive": "39b5a9f2e2ecd193c33a93e3247f441daa9eb73cf606fe4c46bdf6904759ab1c",
+            "exact": 0,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 80193,
+            "enc": 0.751521,
+            "dec": 0.631886,
+            "archive": "d02057b7a6f83393239af5f871988308756a131e547419cbcedaccab1830f4a9",
+            "exact": 0,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 38724,
+            "enc": 0.671096,
+            "dec": 0.216422,
+            "archive": "bed3d1f69a8ebec9d4cbcc4881b2c817e1a0d88a250b6c9e291047c8b7d359d3",
+            "exact": 0,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "OxiPNG 6": [
+          {
+            "ds": "dense",
+            "size": 1202802,
+            "enc": 9.376534,
+            "dec": 0.016417,
+            "archive": "861db5bb932f7d52c2391557a0fb8706b514c239ac67534232be887a1c834916",
+            "payload": 1201461,
+            "exact": 0,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 4385456,
+            "enc": 7.551434,
+            "dec": 0.038125,
+            "archive": "19aad7214026104efed62df3ef3b3afd046a5c1e4d158cca652b5b788e4c4a81",
+            "payload": 4385330,
+            "exact": 0,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 173028,
+            "enc": 3.273321,
+            "dec": 0.023366,
+            "archive": "b6d114af2beb5df922e857eb0f96be68406b1a9143d4ab0f1807fd499c632d59",
+            "payload": 148727,
+            "exact": 164,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 141651,
+            "enc": 2.615638,
+            "dec": 0.008475,
+            "archive": "ccc4df71a35b440e72601e27fe36bf298c4904b345ae7443751c79de7fca97ee",
+            "payload": 137181,
+            "exact": 92,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "OxiPNG 6 · strip safe": [
+          {
+            "ds": "dense",
+            "size": 1174703,
+            "enc": 9.417484,
+            "dec": 0.027843,
+            "archive": "1092ee63ae2b99a212a6349a93cf4de16d117c9e969a08f6b9deb266523b84f7",
+            "payload": 1173362,
+            "exact": 0,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 4385168,
+            "enc": 7.638836,
+            "dec": 0.040146,
+            "archive": "65c64e2052747993d19fefe7ac218f9f00aa87273a43c113c995c57641e662e3",
+            "payload": 4385042,
+            "exact": 0,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 173028,
+            "enc": 3.356472,
+            "dec": 0.019979,
+            "archive": "b6d114af2beb5df922e857eb0f96be68406b1a9143d4ab0f1807fd499c632d59",
+            "payload": 148727,
+            "exact": 164,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 141651,
+            "enc": 2.69861,
+            "dec": 0.010309,
+            "archive": "ccc4df71a35b440e72601e27fe36bf298c4904b345ae7443751c79de7fca97ee",
+            "payload": 137181,
+            "exact": 92,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "libcaesium PNG 6": [
+          {
+            "ds": "dense",
+            "size": 1202826,
+            "enc": 6.810897,
+            "dec": 0.01636,
+            "archive": "80b292405597ff387799dfc14c3fd46c3110209041a02300fc5fe6e0eabb08ca",
+            "payload": 1201485,
+            "exact": 0,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 4397344,
+            "enc": 6.121671,
+            "dec": 0.037527,
+            "archive": "3d0d5284f4ee6622db788fd0d383934fcd16f44ccc2bdc02ac4bdf02fbd67eff",
+            "payload": 4397218,
+            "exact": 0,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 173044,
+            "enc": 7.688582,
+            "dec": 0.024128,
+            "archive": "e1bd6ec03242517694fe321f675f304dc781e5e1b99dc02759dd61c1bd89181f",
+            "payload": 148743,
+            "exact": 159,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 141649,
+            "enc": 5.260048,
+            "dec": 0.008588,
+            "archive": "8f09f5fc56c23ca4900e435de5153b0468838a6e898c88cd3c01775b97d12b77",
+            "payload": 137179,
+            "exact": 92,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "PNG 9": [
+          {
+            "ds": "dense",
+            "size": 1202085,
+            "enc": 0.229112,
+            "dec": 0.028542,
+            "archive": "3fedeb75902c3e8099f7c23eb59bf656fad318aac04c43e939f30870a39087cb",
+            "payload": 1200744,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 4745563,
+            "enc": 0.451464,
+            "dec": 0.056579,
+            "archive": "aab73748e1b78340c9b94b56fc4721f24cb9e56e37e193434027de9de939088e",
+            "payload": 4745437,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 245603,
+            "enc": 0.107503,
+            "dec": 0.020862,
+            "archive": "31c7911dc2c0465e5eca7f15469a69af9c44d052e39efd777246763f1cb66865",
+            "payload": 221302,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 308557,
+            "enc": 0.224006,
+            "dec": 0.014716,
+            "archive": "738cdfaec4f05c9dbaeac207eeff04b2aef45d145fd83885346439e39a19505b",
+            "payload": 304087,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "WebP exact m4": [
+          {
+            "ds": "dense",
+            "size": 904995,
+            "enc": 1.766266,
+            "dec": 0.023426,
+            "archive": "f425fd8472d4bf39e89e6a7dbae1d040d07c1734d0673177a36da5dbbd10985a",
+            "payload": 903654,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 3289076,
+            "enc": 4.12931,
+            "dec": 0.074144,
+            "archive": "2d38cf4cc618e659dc03954870b9524d9d3a6ca2680550dd1f220ec39c5ce1e5",
+            "payload": 3288950,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 142545,
+            "enc": 0.344303,
+            "dec": 0.04776,
+            "archive": "ce4b6412f08fc4acaaa2cec40bdfb7ba2bd3f7bf64efd593d4b7f59a9f30b156",
+            "payload": 118244,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 126374,
+            "enc": 0.143869,
+            "dec": 0.016547,
+            "archive": "f60192bb6422ad2374a0cd7b8ef2923550071ea64a3fe83bd34a2399713a95f5",
+            "payload": 121904,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "WebP exact m6": [
+          {
+            "ds": "dense",
+            "size": 877507,
+            "enc": 38.883857,
+            "dec": 0.02288,
+            "archive": "f4f16ed7ddf094d1fc6fc5543ec0e496f54cb573d05152c9558929b09e26c78d",
+            "payload": 876166,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 3247312,
+            "enc": 38.884798,
+            "dec": 0.077747,
+            "archive": "efb5b0ae20c2626afd245b97cb10426010f01a35fd9c0617b320552805926290",
+            "payload": 3247186,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 136039,
+            "enc": 5.877654,
+            "dec": 0.036933,
+            "archive": "e7d6d851ca38c1a319b5e3d8f710ae864f946b8511812ca91a413b22ea952af3",
+            "payload": 111738,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 126040,
+            "enc": 8.627188,
+            "dec": 0.021676,
+            "archive": "ffd87782abd19a3b7162587aab2b61be15749d2a344cbceb44fbc862991736a3",
+            "payload": 121570,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "JPEG XL e7": [
+          {
+            "ds": "dense",
+            "size": 866060,
+            "enc": 1.161114,
+            "dec": 0.182297,
+            "archive": "13eac24028a4a6f4194c39e259273092b164174fac67a424c5434aa5fe1dc988",
+            "payload": 864719,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 2967601,
+            "enc": 3.098548,
+            "dec": 0.426294,
+            "archive": "8bc5522751fb5848d25c28692cfa39fd88d1fb217a72d4898cd03453db46c919",
+            "payload": 2967475,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 156694,
+            "enc": 0.456775,
+            "dec": 0.079334,
+            "archive": "c96af202265e1a146ff4839f797833e560dcdafaee17bca9bf4825facf2a8af5",
+            "payload": 132393,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 135641,
+            "enc": 0.368645,
+            "dec": 0.0523,
+            "archive": "18686aa7ab2bad812fb2cc1bf4c1eee0f0bf736e45b4974d85b45f9d931dd44b",
+            "payload": 131171,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "JPEG XL e10": [
+          {
+            "ds": "dense",
+            "size": 835837,
+            "enc": 32.585553,
+            "dec": 0.194345,
+            "archive": "58d903a572fd09a31e619bbbe88d7240f9d8550f23ba3aa6910724010b60846c",
+            "payload": 834496,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 2923802,
+            "enc": 50.032566,
+            "dec": 0.432826,
+            "archive": "cb392a59481c8498e1f54b79613df5a71f71588cfcaf753a27c8f0ec882c0748",
+            "payload": 2923676,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 141308,
+            "enc": 3.119436,
+            "dec": 0.080261,
+            "archive": "317221c83251c5ff1932467e677c6659c5a077b20a8738a8e8dbea2aeee67cb7",
+            "payload": 117007,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 119258,
+            "enc": 4.179336,
+            "dec": 0.053482,
+            "archive": "0b172b1982726ee738e822b6743bf99a592cf785a7fe153afd161d8200db1dd2",
+            "payload": 114788,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "Atlas JPEG XL e7": [
+          {
+            "ds": "dense",
+            "size": 871265,
+            "enc": 1.075961,
+            "dec": 0.187977,
+            "archive": "c8de649c20e7f548675dafdbaabb9c2c950a475e358a8d0e2ebe3d4480dde859",
+            "payload": null,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 3028997,
+            "enc": 2.863202,
+            "dec": 0.409955,
+            "archive": "71839f307bae84b666b17c5acf0d7616b8f6f1b236784f52cb300594156ff269",
+            "payload": null,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 209594,
+            "enc": 0.442687,
+            "dec": 0.058534,
+            "archive": "a8dccea09a5d112b396e46b8ff248d5336037a45acb4ca204a14ae552af2d61d",
+            "payload": null,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 167960,
+            "enc": 0.355342,
+            "dec": 0.05123,
+            "archive": "26d49220a28e064126f24857c2f740b53c0c77f35e7acd978e77a008d9dbe702",
+            "payload": null,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ],
+        "AVIF lossless s6": [
+          {
+            "ds": "dense",
+            "size": 1109951,
+            "enc": 1.606912,
+            "dec": 0.066817,
+            "archive": "3b40026f6e5d00bb52d88bc65248678417e8d67b50938b7d8fd386c7c63daa95",
+            "payload": 1108610,
+            "rgba": 32,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 0
+          },
+          {
+            "ds": "kodak",
+            "size": 3954233,
+            "enc": 2.560395,
+            "dec": 0.220423,
+            "archive": "3efab6c1d13a675d883d3feb9729a69bd9431ada1532f12a45aad0bacbb0efce",
+            "payload": 3954107,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 464895,
+            "enc": 1.503649,
+            "dec": 0.031276,
+            "archive": "934d14f58ca04e6108bcf1977e2555a021988cd5bfb8e762512e39b339fac9ab",
+            "payload": 440594,
+            "rgba": 447,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 0
+          },
+          {
+            "ds": "tone",
+            "size": 474011,
+            "enc": 1.790465,
+            "dec": 0.041128,
+            "archive": "bc2d48ca4929682b711f490bf9dd9a929eb2b17bfcbe90edef9db49b28c0ae9b",
+            "payload": 469541,
+            "rgba": 150,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 0
+          }
+        ]
+      }
+    },
+    "visual": {
+      "groups": [
+        "dense",
+        "kodak",
+        "game",
+        "tone"
+      ],
+      "results": {
+        "MILC balanced": [
+          {
+            "ds": "dense",
+            "size": 652670,
+            "enc": 1.750572,
+            "dec": 1.738681,
+            "archive": "dd30c381fe572943b9c71b1a60bff35d1e8ebe3b3633db524117ceca516fb9cd",
+            "exact": 0,
+            "rgba": 0,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 461352
+          },
+          {
+            "ds": "kodak",
+            "size": 2723355,
+            "enc": 6.629354,
+            "dec": 6.45804,
+            "archive": "29a577d6ec2f6e45344310f3143c3b217b0b200803e306067ea98cf0959c89ec",
+            "exact": 0,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 77963,
+            "enc": 0.409264,
+            "dec": 0.62822,
+            "archive": "4d3716c8c8e5f56de263b057f83c7c85244b76bbe18076006f6c48364c48a5cb",
+            "exact": 0,
+            "rgba": 337,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 16079
+          },
+          {
+            "ds": "tone",
+            "size": 60745,
+            "enc": 0.353117,
+            "dec": 0.478946,
+            "archive": "402f7adef98af62f947f2ecfaa7e9bc918c4f1c3081d23bf5ded467338e4af2b",
+            "exact": 0,
+            "rgba": 0,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 393727
+          }
+        ],
+        "WebP m6 · exact off": [
+          {
+            "ds": "dense",
+            "size": 818321,
+            "enc": 36.236317,
+            "dec": 0.021975,
+            "archive": "3128b60ecc9395ee152da42fe64e853bc745f192eae1516e4251e886e05a409c",
+            "payload": 816980,
+            "rgba": 0,
+            "visible": 32,
+            "alpha": 32,
+            "hidden": 464104
+          },
+          {
+            "ds": "kodak",
+            "size": 3247312,
+            "enc": 40.944195,
+            "dec": 0.079583,
+            "archive": "efb5b0ae20c2626afd245b97cb10426010f01a35fd9c0617b320552805926290",
+            "payload": 3247186,
+            "rgba": 6,
+            "visible": 6,
+            "alpha": 6,
+            "hidden": 0
+          },
+          {
+            "ds": "game",
+            "size": 133155,
+            "enc": 5.652665,
+            "dec": 0.03207,
+            "archive": "d34e3f8b8eec2b6c830ba925174ad4d2382674595e2a73d9eb441e2ac6a9cf29",
+            "payload": 108854,
+            "rgba": 332,
+            "visible": 447,
+            "alpha": 447,
+            "hidden": 30801
+          },
+          {
+            "ds": "tone",
+            "size": 124880,
+            "enc": 8.178271,
+            "dec": 0.014978,
+            "archive": "a4bb0fd9b557bb69fa40edfdcb2ed5e7b20a8c73c0d269ff6413d0304f9370a8",
+            "payload": 120410,
+            "rgba": 0,
+            "visible": 150,
+            "alpha": 150,
+            "hidden": 393727
+          }
+        ]
+      }
+    },
+    "lossy": {
+      "groups": [
+        "kodak",
+        "heldout"
+      ],
+      "results": {
+        "MILC balanced Q80": [
+          {
+            "ds": "kodak",
+            "size": 558364,
+            "enc": 0.667861,
+            "dec": 0.48106,
+            "archive": "831e66af2d3d741d87f4fe34b819f575d75ed4f73856e0da7b74f4e6211f194f",
+            "exact": 0,
+            "rgba": 0,
+            "visible": 0,
+            "alpha": 6,
+            "hidden": 0,
+            "q": 80,
+            "s2": [
+              77.91269,
+              79.19094,
+              78.4544,
+              78.79102,
+              75.06431,
+              77.50361
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 833302,
+            "enc": 1.520994,
+            "dec": 1.963706,
+            "archive": "61cd829fa7330a14d43a8d0b4f30547d2a0ed338cfbe09dfc9cebc3c4ba1ba90",
+            "exact": 0,
+            "rgba": 0,
+            "visible": 0,
+            "alpha": 18,
+            "hidden": 0,
+            "q": 80,
+            "s2": [
+              67.85477,
+              72.22963,
+              71.95766,
+              74.76263,
+              77.51823,
+              74.09453,
+              72.00465,
+              74.65062,
+              69.58313,
+              76.8522,
+              72.68062,
+              71.26268,
+              73.8767,
+              73.19212,
+              76.18448,
+              75.10704,
+              73.76844,
+              72.42949
+            ]
+          }
+        ],
+        "JPEG Q76": [
+          {
+            "ds": "kodak",
+            "size": 580330,
+            "enc": 0.059113,
+            "dec": 0.017766,
+            "archive": "aff20b370caac8290af0b93c7193a615e7f35ede89b73071cc39e8f8417cd8b6",
+            "payload": 580204,
+            "alpha": 6,
+            "q": 76,
+            "s2": [
+              74.97723,
+              76.02314,
+              75.48802,
+              73.76362,
+              73.42106,
+              74.37882
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 1046235,
+            "enc": 0.157938,
+            "dec": 0.054031,
+            "archive": "d94c73fde57558a5de1e85fdc1e922756e5cf507474caa0198f008991f9f307a",
+            "payload": 1045857,
+            "alpha": 18,
+            "q": 76,
+            "s2": [
+              70.345,
+              75.61511,
+              72.4502,
+              75.03399,
+              77.95615,
+              76.62654,
+              76.3178,
+              74.45655,
+              75.49179,
+              74.77837,
+              69.92629,
+              75.10853,
+              76.92478,
+              74.54669,
+              76.30356,
+              75.75676,
+              74.42389,
+              77.53533
+            ]
+          }
+        ],
+        "MozJPEG Q79": [
+          {
+            "ds": "kodak",
+            "size": 507705,
+            "enc": 0.257822,
+            "dec": 0.022941,
+            "archive": "11ea2dc4935344f2334c9e6d938b19735d2b329c42ea103ae1c6496a4fa563ab",
+            "payload": 507579,
+            "alpha": 6,
+            "q": 79,
+            "s2": [
+              74.22914,
+              76.13299,
+              74.84808,
+              72.4633,
+              72.68155,
+              74.04482
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 908880,
+            "enc": 0.538379,
+            "dec": 0.053553,
+            "archive": "70d9ad78369844d2205df2d3702a9be103b14e532d7effe55b6884e0aaca70e5",
+            "payload": 908502,
+            "alpha": 18,
+            "q": 79,
+            "s2": [
+              70.82184,
+              74.33218,
+              72.99326,
+              73.4023,
+              77.73141,
+              75.31051,
+              75.48937,
+              73.43537,
+              73.98402,
+              74.28768,
+              70.84183,
+              73.40425,
+              75.5981,
+              73.43161,
+              75.12297,
+              73.86891,
+              74.07847,
+              77.02191
+            ]
+          }
+        ],
+        "Jpegli Q78": [
+          {
+            "ds": "kodak",
+            "size": 547044,
+            "enc": 0.058222,
+            "dec": 0.024498,
+            "archive": "3378ad3ca58e9f3d76e6c903812cfcab31111c5affdf68a4e7236d9bcc2948de",
+            "payload": 546918,
+            "alpha": 6,
+            "q": 78,
+            "s2": [
+              74.16422,
+              76.26123,
+              74.831,
+              72.28056,
+              72.93511,
+              74.86603
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 948132,
+            "enc": 0.171791,
+            "dec": 0.083316,
+            "archive": "24355c9b487d700389c75cf5841f6a7143c72fd8b4fd0ccfd7e32e8adae1420c",
+            "payload": 947754,
+            "alpha": 18,
+            "q": 78,
+            "s2": [
+              71.01705,
+              76.18436,
+              73.03676,
+              74.29541,
+              79.22211,
+              76.74826,
+              76.79441,
+              73.82783,
+              75.10344,
+              74.53843,
+              72.37066,
+              74.08345,
+              76.12796,
+              73.13776,
+              75.23409,
+              75.0294,
+              74.20709,
+              77.99103
+            ]
+          }
+        ],
+        "WebP Q80": [
+          {
+            "ds": "kodak",
+            "size": 548030,
+            "enc": 0.701232,
+            "dec": 0.064011,
+            "archive": "1d2f1974eb9842bbd8131b726afe125aff959dee2f97600c44c1c3eab7e3e55c",
+            "payload": 547904,
+            "alpha": 6,
+            "q": 80,
+            "s2": [
+              77.62236,
+              78.35987,
+              77.85881,
+              78.15865,
+              74.46106,
+              75.84611
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 814154,
+            "enc": 1.378356,
+            "dec": 0.138197,
+            "archive": "f885ceeac5364f1f59135b7306748770529f38521e3a011b7f8441d3f1fd73e0",
+            "payload": 813776,
+            "alpha": 18,
+            "q": 80,
+            "s2": [
+              66.88088,
+              72.04226,
+              67.51823,
+              74.40299,
+              76.87291,
+              73.66726,
+              73.39113,
+              74.51901,
+              70.05247,
+              76.60801,
+              69.69056,
+              71.10754,
+              73.55107,
+              72.84575,
+              75.87268,
+              74.72662,
+              72.73808,
+              71.82791
+            ]
+          }
+        ],
+        "WebP Q81": [
+          {
+            "ds": "kodak",
+            "size": 570350,
+            "enc": 0.699068,
+            "dec": 0.065069,
+            "archive": "c0b215736a983af8c479d1af2b9cc9fb702e19eca01943c4308dc3996c947ada",
+            "payload": 570224,
+            "alpha": 6,
+            "q": 81,
+            "s2": [
+              78.71628,
+              78.83052,
+              79.22172,
+              78.95516,
+              75.52466,
+              76.46579
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 849850,
+            "enc": 1.472882,
+            "dec": 0.194714,
+            "archive": "193e4dd2267fc90f9bdb5bf42ba860d2ae63ad20286e7e60f82b548816fe3f85",
+            "payload": 849472,
+            "alpha": 18,
+            "q": 81,
+            "s2": [
+              68.39424,
+              72.7463,
+              70.51637,
+              75.71604,
+              77.65278,
+              74.57784,
+              74.30012,
+              75.23166,
+              72.03776,
+              77.36793,
+              70.84137,
+              72.5103,
+              74.26016,
+              74.09149,
+              76.85966,
+              75.74166,
+              73.40348,
+              72.7804
+            ]
+          }
+        ],
+        "JPEG XL d2.2": [
+          {
+            "ds": "kodak",
+            "size": 441445,
+            "enc": 0.983554,
+            "dec": 0.091271,
+            "archive": "0ba9e61d91a5653d259a7b0998b26a34b9860b6506438f18d66982942be52f6b",
+            "payload": 441319,
+            "alpha": 6,
+            "q": 2.2,
+            "s2": [
+              72.5898,
+              75.1002,
+              73.6676,
+              69.61688,
+              72.5576,
+              76.0197
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 774773,
+            "enc": 2.548867,
+            "dec": 0.168362,
+            "archive": "2d98b87ad1d0a2a36d3f73bedb6de36f0f56c4c624669a05fc272f7299e95a41",
+            "payload": 774395,
+            "alpha": 18,
+            "q": 2.2,
+            "s2": [
+              73.43097,
+              76.67059,
+              73.74831,
+              72.01777,
+              79.79452,
+              77.15977,
+              77.91578,
+              73.61188,
+              74.34823,
+              73.77722,
+              73.80979,
+              72.62221,
+              76.4322,
+              71.02757,
+              75.13926,
+              75.40322,
+              72.62896,
+              79.43025
+            ]
+          }
+        ],
+        "AVIF 4:2:0 Q62": [
+          {
+            "ds": "kodak",
+            "size": 396127,
+            "enc": 1.859611,
+            "dec": 0.046461,
+            "archive": "b7ff0d24fb2bca47fc4cb3d1dc471d3b81a7ef205a8c978a6c594d4b87830de6",
+            "payload": 396001,
+            "alpha": 6,
+            "q": 62,
+            "s2": [
+              71.80043,
+              75.04772,
+              73.49434,
+              72.62495,
+              72.49772,
+              74.87985
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 693983,
+            "enc": 3.055717,
+            "dec": 0.09004,
+            "archive": "763d949e31a132a3eaebaba0e8f287eeb9ff156b04b09fabef1f41c094eed82c",
+            "payload": 693605,
+            "alpha": 18,
+            "q": 62,
+            "s2": [
+              70.65595,
+              76.44233,
+              73.15097,
+              73.00464,
+              77.52534,
+              75.31224,
+              75.52381,
+              73.16311,
+              74.04399,
+              74.3512,
+              73.16711,
+              73.71905,
+              75.92789,
+              72.9358,
+              76.88629,
+              73.54498,
+              73.82187,
+              76.93668
+            ]
+          }
+        ],
+        "AVIF 4:4:4 Q61": [
+          {
+            "ds": "kodak",
+            "size": 388348,
+            "enc": 1.78517,
+            "dec": 0.056683,
+            "archive": "f7b11900f34f0f1fda72aecac93e992abe2cac1ab6838693294ace9151a3de06",
+            "payload": 388222,
+            "alpha": 6,
+            "q": 61,
+            "s2": [
+              71.55324,
+              75.15222,
+              73.56583,
+              72.25061,
+              72.08621,
+              74.91955
+            ]
+          },
+          {
+            "ds": "heldout",
+            "size": 689543,
+            "enc": 4.077967,
+            "dec": 0.109735,
+            "archive": "9ca3d0de62fb5bc0cad46dd33172ea509cf635346676c6a2a70b23ad4a4b6c4b",
+            "payload": 689165,
+            "alpha": 18,
+            "q": 61,
+            "s2": [
+              71.26661,
+              76.18765,
+              73.19312,
+              72.33213,
+              77.11125,
+              75.03692,
+              75.59161,
+              72.77701,
+              73.537,
+              74.2086,
+              73.61724,
+              73.0424,
+              75.77177,
+              72.49923,
+              77.18645,
+              73.34568,
+              73.74385,
+              77.27349
+            ]
+          }
+        ]
+      }
+    },
+    "rgba16": {
+      "groups": [
+        "rgba16"
+      ],
+      "results": {
+        "MILC balanced": [
+          {
+            "ds": "rgba16",
+            "size": 2713154405,
+            "enc": 18.293527,
+            "dec": 12.248408,
+            "archive": "d15c09eabd8ff0bef221409995dce75bef7b464b2666991e7c845ce8a936dda4",
+            "exact": 162
+          }
+        ],
+        "MILC high": [
+          {
+            "ds": "rgba16",
+            "size": 2713014232,
+            "enc": 20.77942,
+            "dec": 11.819669,
+            "archive": "18ad3700148613425e186065a15f73ca9208af9f899413736c909996d43d56b0",
+            "exact": 162
+          }
+        ],
+        "tar + Zstd 3": [
+          {
+            "ds": "rgba16",
+            "size": 3457927213,
+            "enc": 4.510629,
+            "dec": 8.400498,
+            "archive": "39380d574956ad93a99e536e5863aa19561c25dbb85e6f6f3b827417e631b87d",
+            "exact": 162
+          }
+        ],
+        "7-Zip LZMA2 1": [
+          {
+            "ds": "rgba16",
+            "size": 3455424163,
+            "enc": 62.343252,
+            "dec": 14.830036,
+            "archive": "e2c2500cf68a111c463ea8a160aa9eceeb9604c294ec79914ea7d0890093722c",
+            "exact": 162
+          }
+        ],
+        "7-Zip LZMA2 9": [
+          {
+            "ds": "rgba16",
+            "size": 3407264939,
+            "enc": 213.696349,
+            "dec": 27.693025,
+            "archive": "bff1b611067cca8887442f42300d41e6fe186a6cbbdb61010ad5116fbacae543",
+            "exact": 162
+          }
+        ]
+      }
+    },
+    "assets": {
+      "groups": [
+        "assets"
+      ],
+      "results": {
+        "MILC fast": [
+          {
+            "ds": "assets",
+            "size": 96164,
+            "enc": 0.0236,
+            "dec": 0.0219,
+            "exact": 4
+          }
+        ],
+        "MILC balanced": [
+          {
+            "ds": "assets",
+            "size": 105871,
+            "enc": 1.2424,
+            "dec": 0.3526,
+            "exact": 4
+          }
+        ],
+        "MILC high": [
+          {
+            "ds": "assets",
+            "size": 83916,
+            "enc": 23.0646,
+            "dec": 15.264,
+            "exact": 4
+          }
+        ],
+        "MILC max": [
+          {
+            "ds": "assets",
+            "size": 81740,
+            "enc": 30.0361,
+            "dec": 26.1716,
+            "exact": 4
+          }
+        ],
+        "ZIP Deflate 9": [
+          {
+            "ds": "assets",
+            "size": 133602,
+            "enc": 0.0045,
+            "dec": 0.0052,
+            "exact": 4
+          }
+        ],
+        "7-Zip LZMA2 9": [
+          {
+            "ds": "assets",
+            "size": 72339,
+            "enc": 0.0363,
+            "dec": 0.0268,
+            "exact": 4
+          }
+        ],
+        "7-Zip PPMd": [
+          {
+            "ds": "assets",
+            "size": 93938,
+            "enc": 0.0748,
+            "dec": 0.0695,
+            "exact": 4
+          }
+        ],
+        "tar + XZ 9 extreme": [
+          {
+            "ds": "assets",
+            "size": 72224,
+            "enc": 0.0423,
+            "dec": 0.0124,
+            "exact": 4
+          }
+        ],
+        "tar + Zstd 22": [
+          {
+            "ds": "assets",
+            "size": 72538,
+            "enc": 0.1884,
+            "dec": 0.0113,
+            "exact": 4
+          }
+        ]
+      }
+    }
+  },
+  "additional_photo_points": [
+    {
+      "codec": "MILC balanced",
+      "ds": "kodak",
+      "size": 558364,
+      "enc": 0.652573,
+      "dec": 0.485008,
+      "archive": "831e66af2d3d741d87f4fe34b819f575d75ed4f73856e0da7b74f4e6211f194f",
+      "exact": 0,
+      "rgba": 0,
+      "visible": 0,
+      "alpha": 6,
+      "hidden": 0,
+      "q": 80,
+      "s2": [
+        77.91269,
+        79.19094,
+        78.4544,
+        78.79102,
+        75.06431,
+        77.50361
+      ]
+    },
+    {
+      "codec": "MILC balanced",
+      "ds": "heldout",
+      "size": 833302,
+      "enc": 1.381608,
+      "dec": 1.971431,
+      "archive": "61cd829fa7330a14d43a8d0b4f30547d2a0ed338cfbe09dfc9cebc3c4ba1ba90",
+      "exact": 0,
+      "rgba": 0,
+      "visible": 0,
+      "alpha": 18,
+      "hidden": 0,
+      "q": 80,
+      "s2": [
+        67.85477,
+        72.22963,
+        71.95766,
+        74.76263,
+        77.51823,
+        74.09453,
+        72.00465,
+        74.65062,
+        69.58313,
+        76.8522,
+        72.68062,
+        71.26268,
+        73.8767,
+        73.19212,
+        76.18448,
+        75.10704,
+        73.76844,
+        72.42949
+      ]
+    },
+    {
+      "codec": "WebP",
+      "ds": "kodak",
+      "size": 548030,
+      "enc": 0.638476,
+      "dec": 0.061558,
+      "archive": "1d2f1974eb9842bbd8131b726afe125aff959dee2f97600c44c1c3eab7e3e55c",
+      "payload": 547904,
+      "alpha": 6,
+      "q": 80,
+      "s2": [
+        77.62236,
+        78.35987,
+        77.85881,
+        78.15865,
+        74.46106,
+        75.84611
+      ]
+    },
+    {
+      "codec": "WebP",
+      "ds": "heldout",
+      "size": 814154,
+      "enc": 1.396445,
+      "dec": 0.139462,
+      "archive": "f885ceeac5364f1f59135b7306748770529f38521e3a011b7f8441d3f1fd73e0",
+      "payload": 813776,
+      "alpha": 18,
+      "q": 80,
+      "s2": [
+        66.88088,
+        72.04226,
+        67.51823,
+        74.40299,
+        76.87291,
+        73.66726,
+        73.39113,
+        74.51901,
+        70.05247,
+        76.60801,
+        69.69056,
+        71.10754,
+        73.55107,
+        72.84575,
+        75.87268,
+        74.72662,
+        72.73808,
+        71.82791
+      ]
+    },
+    {
+      "codec": "JPEG",
+      "ds": "kodak",
+      "size": 756299,
+      "enc": 0.066879,
+      "dec": 0.018194,
+      "archive": "0b35548462932ee61425a99885e6609c78f23d34783ba5ccf41a6f1f80a08665",
+      "payload": 756173,
+      "alpha": 6,
+      "q": 85,
+      "s2": [
+        80.61794,
+        81.24201,
+        80.82243,
+        79.96701,
+        79.03178,
+        79.75561
+      ]
+    },
+    {
+      "codec": "JPEG",
+      "ds": "heldout",
+      "size": 1409533,
+      "enc": 0.148819,
+      "dec": 0.054884,
+      "archive": "1f19bc5839ace1529f5521a5ca1cefa6c24eec25ea47c8dbe63fce0aef873f4c",
+      "payload": 1409155,
+      "alpha": 18,
+      "q": 85,
+      "s2": [
+        77.02965,
+        80.9662,
+        78.41709,
+        80.64653,
+        82.3575,
+        81.32944,
+        81.39802,
+        79.88685,
+        80.51945,
+        80.05638,
+        76.08207,
+        80.73985,
+        81.35264,
+        80.23311,
+        80.58892,
+        80.80219,
+        80.09895,
+        82.05054
+      ]
+    },
+    {
+      "codec": "AVIF",
+      "ds": "kodak",
+      "size": 430002,
+      "enc": 1.478776,
+      "dec": 0.048619,
+      "archive": "d69502b54044f93e50730e198fb2b6069807f58820551960938d89d2deb8aba8",
+      "payload": 429876,
+      "alpha": 6,
+      "q": 64,
+      "s2": [
+        74.33653,
+        76.64696,
+        75.24823,
+        74.64455,
+        74.30362,
+        76.42456
+      ]
+    },
+    {
+      "codec": "AVIF",
+      "ds": "heldout",
+      "size": 751383,
+      "enc": 3.013112,
+      "dec": 0.097062,
+      "archive": "8c37f5a9515d401ccec8136cc25b02b4011853e3b08efecf62c92af38abfa23d",
+      "payload": 751005,
+      "alpha": 18,
+      "q": 64,
+      "s2": [
+        72.63463,
+        77.5341,
+        74.68844,
+        74.93117,
+        78.92238,
+        76.58742,
+        76.80611,
+        74.82301,
+        75.43392,
+        76.26973,
+        74.63068,
+        75.2231,
+        77.25218,
+        74.76675,
+        78.34479,
+        75.22157,
+        75.46917,
+        77.82744
+      ]
+    },
+    {
+      "codec": "AVIF",
+      "ds": "kodak",
+      "size": 448053,
+      "enc": 1.477505,
+      "dec": 0.049606,
+      "archive": "7ccafee37f76a2240b7dbae96c67cabaee34cbfc7c2e6a5a1d27ef088a1f53bb",
+      "payload": 447927,
+      "alpha": 6,
+      "q": 66,
+      "s2": [
+        75.43648,
+        77.54009,
+        76.08913,
+        75.50778,
+        75.09173,
+        77.23204
+      ]
+    },
+    {
+      "codec": "AVIF",
+      "ds": "heldout",
+      "size": 781274,
+      "enc": 2.916408,
+      "dec": 0.104959,
+      "archive": "3fd0db948c0bd8e95420dd98a8cd0de6a0e8e99d3fd8dbcc468242c851305241",
+      "payload": 780896,
+      "alpha": 18,
+      "q": 66,
+      "s2": [
+        73.53793,
+        78.31492,
+        75.48653,
+        75.7826,
+        79.55764,
+        77.06591,
+        77.31547,
+        75.68084,
+        76.14041,
+        76.78656,
+        75.25366,
+        75.98101,
+        77.89611,
+        75.52593,
+        79.06601,
+        76.06556,
+        76.11255,
+        78.54433
+      ]
+    },
+    {
+      "codec": "JXL",
+      "ds": "kodak",
+      "size": 588562,
+      "enc": 0.916213,
+      "dec": 0.060925,
+      "archive": "52ec328c5d0358068fe83ccb5231996e5d9179ce818eb51ebef63f962504731d",
+      "payload": 588436,
+      "alpha": 6,
+      "q": 1.5,
+      "s2": [
+        80.31877,
+        81.55246,
+        80.11021,
+        77.99151,
+        78.81745,
+        82.06389
+      ]
+    },
+    {
+      "codec": "JXL",
+      "ds": "heldout",
+      "size": 1069834,
+      "enc": 2.52412,
+      "dec": 0.169359,
+      "archive": "51720193578d5b24dc4bd70777fcbffd857ab6e4e1307853d09c5bbec11f299a",
+      "payload": 1069456,
+      "alpha": 18,
+      "q": 1.5,
+      "s2": [
+        80.66471,
+        82.78444,
+        80.6672,
+        79.38012,
+        84.6896,
+        82.04981,
+        82.8213,
+        80.29168,
+        80.74755,
+        80.37641,
+        79.92488,
+        80.42282,
+        81.58121,
+        79.10107,
+        81.57767,
+        81.36405,
+        80.14428,
+        83.62327
+      ]
+    }
+  ]
+}

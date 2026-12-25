@@ -57,8 +57,9 @@ def measure(root, entries, method, opts, stage):
         from compression import zstd
     start = time.perf_counter()
     if method in SPEEDS:
+        preset = ["--auto", "--no-resume"] if opts.auto else []
         run(opts.milc, "compress", root, arc, "--level", "bytes", "--speed", method,
-            "--threads", str(opts.threads), "--memory-mib", "2048", "--no-verify", cwd=stage)
+            "--threads", str(opts.threads), "--memory-mib", "2048", "--no-verify", *preset, cwd=stage)
     elif method in SEVEN:
         run(opts.seven, "a", "-t7z", "-mx=9", "-ms=on", "-mmt=1",
             "-m0=" + SEVEN[method], "-mtm=off", "-mta=off", "-mtc=off",
@@ -104,6 +105,8 @@ def main():
                         (".exe" if sys.platform == "win32" else "")))
     parser.add_argument("--seven", default=shutil.which("7z") or shutil.which("7zz"))
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--auto", action="store_true",
+                        help="Use MILC's GUI presets. The default keeps the historical manual CLI settings.")
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=["balanced", "zip"])
     opts = parser.parse_args()
     root = opts.source.resolve(strict=True)
@@ -117,6 +120,8 @@ def main():
     entries = manifest(root)
     meta = dict(python=platform.python_version(), os=platform.system(), arch=platform.machine(),
                 zlib=zlib.ZLIB_RUNTIME_VERSION, milc_sha256=sha(opts.milc), threads=opts.threads)
+    if opts.auto:
+        meta["milc_auto"] = True
     if "tar-zstd" in opts.methods:
         from compression import zstd
         meta["zstd"] = zstd.zstd_version

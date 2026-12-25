@@ -48,28 +48,78 @@ def main():
                 check(math.isclose(s2, result["s2"], abs_tol=0.0000051), tag)
                 fields.append(f"{result['s2']:.2f}")
             values[tuple(fields)] = tag
-    tables = []
+    archive = (ROOT / "docs/codec-comparison-history.md").read_text("utf-8")
+    found = []
+    for line in archive.splitlines():
+        cells = [v.strip() for v in line.strip("|").split("|")]
+        if not (line.startswith("| ") and len(cells) in (5, 6)
+                and re.fullmatch(r"[\d,]+", cells[1]) and cells[2].endswith("%")):
+            continue
+        tag = values.get(tuple(cells[1:]))
+        check(tag, line)
+        check((" · 12-23" in cells[0]) == (tag[0] == "current"), line)
+        found.append(tag)
+    check(len(found) == len(set(found)) == 42, "Historical comparison rows")
+
+    current = json.loads((ROOT / "benchmarks/auto-comparison.json").read_text("utf-8"))
+    for group, old in data["inputs"].items():
+        check(current["inputs"][group] == {k: v for k, v in old.items() if k != "ds"}, group)
+    check(set(current["suites"]) == set(METRICS), "Missing or unexpected comparison suite")
+    expected = {key: list(table_rows(current, key)) for key in METRICS}
     for name in ("README.md", "README-zh.md"):
         doc = (ROOT / name).read_text("utf-8")
-        found = []
-        for line in doc.splitlines():
-            cols = [v.strip() for v in line.strip("|").split("|")]
-            if not (line.startswith("| ") and len(cols) in (5, 6)
-                    and re.fullmatch(r"[\d,]+", cols[1]) and cols[2].endswith("%")):
-                continue
-            tag = values.get(tuple(cols[1:]))
-            check(tag, (name, line))
-            check((" · current" in cols[0] or " · 本轮" in cols[0]) == (tag[0] == "current"), line)
-            found.append((cols[0].split(" · current")[0].split(" · 本轮")[0], tag))
-        check(len(found) == 42 and len(set(found)) == 42, name)
-        tables.append(found)
+        check(current["commit"][:7] in doc and current["date"] in doc, name)
+        for key, rows in expected.items():
+            marker = f"<!-- auto:{key} -->\n"
+            check(doc.count(marker) == 1, (name, key))
+            table = doc.split(marker)[1].lstrip().split("\n\n", 1)[0].splitlines()
+            check(table[2:] == rows, (name, key, "README differs from group records"))
         for pair in detail["serial_summary"].values():
             row = " | ".join(("{:,}", "{:.2f}", "{:.2f}")[i].format(pair["full"][key])
                              + " → " + ("{:,}", "{:.2f}", "{:.2f}")[i].format(pair["fast"][key])
                              for i, key in enumerate(("size", "enc", "peak_mib")))
             check(row in doc, (name, row))
-    check(tables[0] == tables[1], "The README tables differ")
-    print(f"{len(values)} comparisons checked. Both READMEs match all 42 rows and 4 detail trials.")
+    count = sum(len(group) for group in expected.values())
+    print(f"Both READMEs match {count} current rows and 4 detail trials. "
+          f"Verified {len(found)} archived rows against {len(values)} historical comparisons.")
+
+
+METRICS = dict(bytes="exact", pixel="rgba", visual="visible", lossy="alpha",
+               rgba16="exact", assets="exact")
+
+
+def table_rows(data, suite):
+    """Derive output bytes, savings, total wall seconds and photo scores from group records."""
+    table = data["suites"][suite]
+    groups = table["groups"]
+    if suite in ("bytes", "pixel", "visual"):
+        check(groups == ["dense", "kodak", "game", "tone"], suite)
+    else:
+        check(groups == (["kodak", "heldout"] if suite == "lossy" else [suite]), suite)
+    source = sum(data["inputs"][g]["src"] for g in groups)
+    check(source > 0 and table["results"], suite)
+    for label, rows in table["results"].items():
+        tag = (suite, label)
+        check([r["ds"] for r in rows] == groups, tag)
+        scores = []
+        for row in rows:
+            n = data["inputs"][row["ds"]]["n"]
+            check(row[METRICS[suite]] == n and n > 0, tag)
+            check(row["size"] > 0 and all(math.isfinite(row[k]) and row[k] > 0
+                                          for k in ("enc", "dec")), tag)
+            if suite != "assets":
+                check(re.fullmatch("[0-9a-f]{64}", row["archive"]), tag)
+            if suite == "lossy":
+                check(len(row["s2"]) == n and all(map(math.isfinite, row["s2"])), tag)
+                scores.extend(row["s2"])
+        size = sum(r["size"] for r in rows)
+        savings = 1 - size / source
+        fields = [label, f"{size:,}", f"{savings:.5%}" if suite == "rgba16" else f"{savings:.2%}"]
+        digits = 4 if suite == "assets" else 3
+        fields.extend(f"{sum(r[k] for r in rows):.{digits}f}" for k in ("enc", "dec"))
+        if scores:
+            fields.extend([f"{sum(scores) / len(scores):.2f}", f"{min(scores):.2f}"])
+        yield "| " + " | ".join(fields) + " |"
 
 
 if __name__ == "__main__":
